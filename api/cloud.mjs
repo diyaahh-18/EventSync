@@ -110,7 +110,8 @@ export default async function handler(req, res) {
       const { username: email, password } = credentials.parse(req.body);
       const signup = op === "account/register";
       const path = signup
-        ? "/auth/v1/signup"
+        ? "/auth/v1/signup?redirect_to=" +
+          encodeURIComponent(SITE_ORIGIN + "/workspace")
         : "/auth/v1/token?grant_type=password";
       const auth = await call(path, json("POST", { email, password }), "");
       if (auth.status === 429) fail(429, "Please wait before trying again.");

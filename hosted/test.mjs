@@ -36,6 +36,8 @@ globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
   assert.equal(base, host);
   const auth = pathname.startsWith("/auth/");
   assert.equal(headers.apikey, auth ? "fixture" : "server-fixture");
+  if (pathname === "/auth/v1/signup")
+    assert.equal(q.get("redirect_to"), origin + "/workspace");
   if (auth) {
     if (pathname.endsWith("/user"))
       return Response.json(users.get(headers.Authorization) || null);
