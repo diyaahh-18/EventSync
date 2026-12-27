@@ -107,3 +107,14 @@ DATA_DIR="$work/recovered" HOST=127.0.0.1 PORT=4199 NODE_ENV=development node st
 ```
 
 Verify owner login, poster retrieval, the latest approval and stored checks on localhost. Stop the drill process. To cut over, stop the production writer, keep the existing volume for rollback and copy the complete restored directory including dotfiles into a new volume owned by the container's node user. Point the app mount at that volume and start one instance. Recheck attendee access before opening traffic because a snapshot may predate later revocations. On failure, stop the writer and return to the previous matching image and volume.
+
+### Email verification codes
+
+Keep email confirmation enabled. In Supabase Authentication → Emails →
+Confirm signup, set the subject to **Your EventSync verification code** and
+replace the body with [the email template](hosted/confirm-email.html).
+Save it before testing with a new account. The app accepts 6–10 digits,
+including leading zeros. Set the Site URL to the deployed workspace as
+described above for any remaining link flows. The email sender name and
+address require custom SMTP with an authorized sender. The template only
+controls the message. Keep SMTP credentials in Supabase.

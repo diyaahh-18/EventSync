@@ -42,6 +42,17 @@ globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
     if (pathname.endsWith("/user"))
       return Response.json(users.get(headers.Authorization) || null);
     const { email } = JSON.parse(body);
+    if (pathname.endsWith("/signup") && email === "pending@example.org")
+      return Response.json({ id: randomUUID() });
+    if (pathname.endsWith("/resend")) {
+      assert.deepEqual(JSON.parse(body), { type: "signup", email });
+      return Response.json({});
+    }
+    if (pathname.endsWith("/verify")) {
+      assert.equal(JSON.parse(body).type, "signup");
+      if (JSON.parse(body).token !== "012345")
+        return Response.json({}, { status: 403 });
+    }
     const token =
       "t." +
       Buffer.from(
@@ -103,6 +114,22 @@ const signup = (name) =>
     username: name + "@example.org",
     password: randomUUID(),
   });
+const pending = { username: "pending@example.org" };
+assert.deepEqual(await signup("pending"), { confirmation: true });
+assert.deepEqual(await run("account/resend", "", null, pending), {
+  confirmation: true,
+});
+await run("account/resend", "", null, pending, 429);
+for (const code of ["abc", "111111"])
+  assert.ok(
+    (await run("account/verify", "", null, { ...pending, code }, 400)).error,
+  );
+const verified = await run("account/verify", "", null, {
+  ...pending,
+  code: "012345",
+});
+assert.match(verified, /Secure; HttpOnly; SameSite=Strict/);
+assert.equal((await run("account", verified)).username, pending.username);
 const owner = await signup("one"),
   other = await signup("two");
 assert.match(owner, /Secure; HttpOnly; SameSite=Strict/);

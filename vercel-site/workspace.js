@@ -26,9 +26,13 @@ function hostedLogin(register) {
  <p role="alert"></p>
  <button class="primary">${register ? "Create account" : "Sign in"}</button></form>
  <button id="alternate">${register ? "Already registered? Sign in" : "Create an account"}</button>
+ ${register ? "" : '<button id="haveCode">Enter an email code</button>'}
  <p><a href="/checker">Check an invite without signing in</a></p></section>`;
   const form = $("#hostedLogin");
   const other = $("#alternate");
+  const haveCode = $("#haveCode");
+  if (haveCode)
+    haveCode.onclick = () => verifyEmail(form.elements.username.value);
   other.onclick = () => hostedLogin(!register);
   form.onsubmit = async (event) => {
     event.preventDefault();
@@ -36,6 +40,7 @@ function hostedLogin(register) {
     const button = form.querySelector("button");
     if (button.disabled) return;
     button.disabled = other.disabled = true;
+    if (haveCode) haveCode.disabled = true;
     message.textContent = "";
     try {
       const response = await fetch(
@@ -52,9 +57,7 @@ function hostedLogin(register) {
         return;
       }
       if (result.confirmation) {
-        hostedLogin(false);
-        $("#hostedLogin [role=alert]").textContent =
-          "Check your inbox for a confirmation link, then sign in.";
+        verifyEmail(form.elements.username.value);
         return;
       }
       forgetView();
@@ -63,6 +66,67 @@ function hostedLogin(register) {
         "Could not sign in. Check your connection and try again.";
     } finally {
       button.disabled = other.disabled = false;
+      if (haveCode) haveCode.disabled = false;
+    }
+  };
+}
+
+function verifyEmail(email) {
+  main.innerHTML = `<section class="trust workspaceIntro">
+ <small>Organizer workspace</small><h1>Verify your email</h1>
+ <p>Enter the code from your EventSync email. If you received a link instead, open it once, then return here to sign in.</p>
+ <form id="hostedLogin">
+ <label>Email<input name="username" type="email" autocomplete="email" maxlength="254" required></label>
+ <label>Verification code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" title="Enter the 6 to 10 digits from your email" required></label>
+ <p role="alert"></p><p role="status"></p>
+ <button class="primary">Verify email</button>
+ <button value="resend" formnovalidate>Resend code</button></form>
+ <button id="alternate">Back to sign in</button></section>`;
+  const form = $("#hostedLogin");
+  const { username, code } = form.elements;
+  username.value = email;
+  (email ? code : username).focus();
+  $("#alternate").onclick = () => hostedLogin(false);
+  const buttons = main.querySelectorAll("button");
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (buttons[0].disabled) return;
+    const resend = event.submitter?.value === "resend";
+    if (!username.reportValidity()) return;
+    const error = form.querySelector("[role=alert]");
+    const status = form.querySelector("[role=status]");
+    error.textContent = "";
+    status.textContent = resend ? "Requesting a new code…" : "Checking code…";
+    buttons.forEach((b) => (b.disabled = true));
+    username.readOnly = code.readOnly = true;
+    try {
+      const response = await fetch(
+        "/api/account/" + (resend ? "resend" : "verify"),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: username.value,
+            ...(!resend && { code: code.value }),
+          }),
+        },
+      );
+      const result = await response.json();
+      status.textContent = "";
+      if (!response.ok) {
+        error.textContent = result.error || "Please try again.";
+        return;
+      }
+      if (!resend) return forgetView();
+      status.textContent = "Check your inbox for the latest message.";
+      code.value = "";
+    } catch {
+      status.textContent = "";
+      error.textContent = "Check your connection and try again.";
+    } finally {
+      buttons.forEach((b) => (b.disabled = false));
+      username.readOnly = code.readOnly = false;
+      code.focus();
     }
   };
 }

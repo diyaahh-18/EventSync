@@ -25,6 +25,14 @@
       "destination": "/api/cloud?op=account/register"
     },
     {
+      "source": "/api/account/verify",
+      "destination": "/api/cloud?op=account/verify"
+    },
+    {
+      "source": "/api/account/resend",
+      "destination": "/api/cloud?op=account/resend"
+    },
+    {
       "source": "/api/account/logout",
       "destination": "/api/cloud?op=account/logout"
     },

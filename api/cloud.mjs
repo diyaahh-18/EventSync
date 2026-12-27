@@ -105,6 +105,46 @@ export default async function handler(req, res) {
         ).catch(() => {});
       return send({ ok: true });
     }
+    if (post && ["account/verify", "account/resend"].includes(op)) {
+      const resend = op === "account/resend";
+      throttle(op + ":" + ip, resend ? 2 : 6);
+      const fields = { username: credentials.shape.username };
+      const schema = resend
+        ? z.object(fields)
+        : z.object({ ...fields, code: z.string().regex(/^[0-9]{6,10}$/) });
+      const input = schema.strict().parse(req.body);
+      const email = input.username.toLowerCase();
+      throttle(
+        op + ":email:" + createHash("sha256").update(email).digest("hex"),
+        resend ? 1 : 6,
+      );
+      const path = resend
+        ? "/auth/v1/resend?redirect_to=" +
+          encodeURIComponent(SITE_ORIGIN + "/workspace")
+        : "/auth/v1/verify";
+      const auth = await call(
+        path,
+        json("POST", {
+          type: "signup",
+          email,
+          ...(!resend && { token: input.code }),
+        }),
+        "",
+      );
+      if (auth.status === 429) fail(429, "Please wait before trying again.");
+      if (!auth.ok)
+        fail(
+          400,
+          resend
+            ? "Could not resend. Try again later."
+            : "That code is invalid or expired. Enter the latest code or request a new one.",
+        );
+      if (resend) return send({ confirmation: true });
+      const result = await auth.json();
+      if (!result.access_token) fail(401, "Sign in again to continue.");
+      setSession(result.access_token, Math.min(3600, result.expires_in));
+      return send({ ok: true });
+    }
     if (post && ["account/register", "account/login"].includes(op)) {
       throttle("auth:" + ip, 10);
       const { username: email, password } = credentials.parse(req.body);
