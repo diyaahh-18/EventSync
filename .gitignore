@@ -19,3 +19,10 @@ backups/
 
 dist/
 deploy.env
+
+# Optional local performance diagnostics
+/perf/control.json
+/perf/shifts.json
+/perf/roundtrip.json
+/perf/dispatch.json
+/perf/campus1000/roundtrip-*.json

@@ -2,7 +2,7 @@
   <img src="eventsync.svg" width="70" alt="">
   <h1>EventSync</h1>
   <p><strong>Catch the wrong venue, date or time before someone leaves for the wrong place.</strong></p>
-  <p><a href="demo.mp4">Watch the walkthrough · 2:54</a> &nbsp; / &nbsp; <a href="#run-locally">Run locally</a> &nbsp; / &nbsp; <a href="study.pdf">Read the study</a> &nbsp; / &nbsp; <a href="LICENSE">MIT</a></p>
+  <p><a href="#run-locally">Run locally</a> &nbsp; / &nbsp; <a href="study.pdf">Read the study</a> &nbsp; / &nbsp; <a href="LICENSE">MIT</a></p>
 </div>
 
 ![Pulse Fest demo. The venue changed. Did every invite?](docs/venue.png)
