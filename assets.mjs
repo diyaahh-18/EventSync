@@ -5,7 +5,7 @@ const files = {
     "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2",
   "/guest.css": "guest.css",
   "/verify-invite.js": "verify-invite.js",
-  "/pilot": "pilot.html",
+  "/foundation.css": "foundation.css",
   "/pilot.css": "pilot.css",
   "/pilot.js": "pilot.js",
   "/study.pdf": "study.pdf",
@@ -75,23 +75,21 @@ export async function serve(path, req, res) {
   );
   res.setHeader(
     "Content-Type",
-    path === "/pilot"
-      ? "text/html; charset=utf-8"
-      : path === "/study.pdf"
-        ? "application/pdf"
-        : path.endsWith(".mp4")
-          ? "video/mp4"
-          : path.endsWith(".woff2")
-            ? "font/woff2"
-            : path.endsWith(".svg")
-              ? "image/svg+xml"
-              : path.endsWith(".gz")
-                ? "application/octet-stream"
-                : path.endsWith(".webp")
-                  ? "image/webp"
-                  : path.endsWith(".css")
-                    ? "text/css"
-                    : "text/javascript",
+    path === "/study.pdf"
+      ? "application/pdf"
+      : path.endsWith(".mp4")
+        ? "video/mp4"
+        : path.endsWith(".woff2")
+          ? "font/woff2"
+          : path.endsWith(".svg")
+            ? "image/svg+xml"
+            : path.endsWith(".gz")
+              ? "application/octet-stream"
+              : path.endsWith(".webp")
+                ? "image/webp"
+                : path.endsWith(".css")
+                  ? "text/css"
+                  : "text/javascript",
   );
   if (req.headers["if-none-match"] === tag) res.writeHead(304).end();
   else res.end(data);

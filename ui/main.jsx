@@ -497,19 +497,19 @@ function Audit({ b, refresh }) {
     for (const k of changed.length ? changed : ["profile"]) {
       rows.unshift(
         <tr key={e.entryId + k}>
-          <td>
+          <td data-label="Timestamp">
             <time>{stamp(e.at)}</time>
           </td>
-          <td>
+          <td data-label="Field">
             <b>{cap(k)}</b>
             <small>
               {e.actor || e.source}
               {e.reason ? " · " + e.reason : ""}
             </small>
           </td>
-          <td>{previous && k !== "profile" ? val(previous, k) : "—"}</td>
-          <td>{k === "profile" ? e.profile?.name : val(e.details, k)}</td>
-          <td>
+          <td data-label="Previous">{previous && k !== "profile" ? val(previous, k) : "—"}</td>
+          <td data-label="Approved">{k === "profile" ? e.profile?.name : val(e.details, k)}</td>
+          <td data-label="Irys hash">
             <details>
               <summary>{short(e.hash)}</summary>
               <code>{e.hash}</code>
@@ -928,7 +928,8 @@ function App() {
                 }}
               >
                 <Mark />
-                {label}
+                <span className="navFull">{label}</span>
+                <span className="navShort">{["Review", "Poster QR", "History"][n]}</span>
               </button>
             );
           })}

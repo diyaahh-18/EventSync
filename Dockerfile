@@ -9,7 +9,7 @@ FROM ${DEPS} AS dependencies
 FROM node:24-bookworm-slim
 WORKDIR /app
 COPY --chown=node:node --from=dependencies /app/node_modules ./node_modules
-COPY --chown=node:node package*.json *.mjs *.js index.html pilot.html pilot.css welcome.css study.pdf style.css guest.css demo.mp4 share.webp eventsync.svg ./
+COPY --chown=node:node package*.json *.mjs *.js index.html pilot.html pilot.css foundation.css welcome.css study.pdf style.css guest.css demo.mp4 share.webp eventsync.svg ./
 COPY --chown=node:node dist ./dist
 RUN mkdir /data /backups && chown node:node /data /backups
 ENV NODE_ENV=production DATA_DIR=/data HOST=0.0.0.0 PORT=4173

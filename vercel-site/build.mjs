@@ -1,3 +1,7 @@
+import { presentation } from "../presentation.mjs";
+const origin = new URL(
+  process.env.SITE_ORIGIN || "https://eventsync-snowy.vercel.app",
+).origin;
 import { mkdir, copyFile, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +14,10 @@ await mkdir(join(out, "checker"), { recursive: true });
 await mkdir(join(out, "about"), { recursive: true });
 
 const assets = {
+  "foundation.css": "foundation.css",
+  "mono.woff2":
+    "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+  "share.webp": "share.webp",
   "welcome.css": "welcome.css",
   "eventsync.svg": "eventsync.svg",
   "evidence.js": "evidence.js",
@@ -36,7 +44,12 @@ const memory = `<section class="memory" id="memory"><div class="wrap">
 <output id="receipt" aria-live="polite"></output></div></div></section>
 <div class="finish wrap"><h2>Check your own invite.</h2><a class="btn" href="/checker">Open checker →</a></div>`;
 let home = welcome(
-  '<title>EventSync | Event announcement checker</title><meta name="description" content="Try EventSync’s interactive event announcement demo and check invite details locally.">',
+  presentation(
+    origin,
+    "/",
+    "EventSync | Event announcement checker",
+    "Move a festival indoors and see which posters, emails, messages and web pages need a correction.",
+  ),
   false,
 )
   .replace('src="/welcome.js"', 'src="/demo.js"')
@@ -55,29 +68,33 @@ let home = welcome(
 await writeFile(join(out, "index.html"), home);
 
 const shell = (
+  route,
   title,
+  description,
   content,
   scripts = "",
 ) => `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | EventSync</title><link rel="icon" href="/eventsync.svg">
+${presentation(origin, route, title + " | EventSync", description)}<link rel="icon" href="/eventsync.svg">
 <link rel="stylesheet" href="/welcome.css"><link rel="stylesheet" href="/checker.css"></head>
-<body><header><div class="wrap bar"><a class="logo" href="/"><img src="/eventsync.svg" width="43" height="43" alt="">EventSync</a>
-<nav class="simple-nav"><a href="/">Home</a><a href="/checker">Checker</a><a href="/about">About</a></nav></div></header>
+<body class="simple"><header><div class="wrap bar"><a class="logo" href="/"><img src="/eventsync.svg" width="43" height="43" alt="">EventSync</a>
+<nav class="simple-nav" aria-label="Main"><a href="/">Home</a><a href="/checker">Checker</a><a href="/about">About</a></nav></div></header>
 <main class="wrap simple-page">${content}</main>${footer}${scripts}</body></html>`;
 await writeFile(
   join(out, "checker", "index.html"),
   shell(
+    "/checker",
     "Invite checker",
+    "Compare a message with the approved venue, date and time in your browser.",
     `
 <div class="eyebrow">Browser-only checker</div><h1>Check an invite.</h1>
 <p>Enter the approved details and paste the announcement. Your text stays in this browser.</p>
 <form id="checker"><fieldset><legend>Approved details</legend>
-<label>Venue <input name="venue" required maxlength="80" value="Central Arena"></label>
+<label>Venue <input name="venue" autocomplete="off" required maxlength="80" value="Central Arena"></label>
 <label>Date <input name="date" type="date" required value="2026-10-24"></label>
 <label>Time <input name="time" type="time" required value="18:00"></label></fieldset>
 <label>Announcement <textarea name="message" required maxlength="8000" rows="5">Pulse Fest at North Lawn on Oct 24, 2026 at 6 PM.</textarea></label>
-<button class="btn" type="submit">Check details →</button></form>
+<div id="formError" role="alert"></div><button class="btn" type="submit">Check details →</button></form>
 <section id="result" aria-live="polite" hidden></section>`,
     '<script src="/evidence.js"></script><script src="/checker.js"></script>',
   ),
@@ -85,7 +102,9 @@ await writeFile(
 await writeFile(
   join(out, "about", "index.html"),
   shell(
+    "/about",
     "About",
+    "See how EventSync helps organizers catch outdated invitations before guests travel.",
     `
 <div class="eyebrow">About EventSync</div><h1>Keep invites in sync.</h1>
 <p>EventSync helps organizers compare event announcements with approved venue, date and time details.</p>
@@ -93,4 +112,12 @@ await writeFile(
 <a class="btn" href="/#how">Try the demo →</a> <a class="btn alt" href="/checker">Check an invite →</a>`,
   ),
 );
-console.log("Built static EventSync site in", out);
+await writeFile(
+  join(out, "404.html"),
+  shell(
+    "/404",
+    "Page not found",
+    "This EventSync page is unavailable.",
+    '<h1>Page not found</h1><p>Check the address or return to the demo.</p><a class="btn" href="/">Return home</a>',
+  ),
+);

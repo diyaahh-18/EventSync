@@ -90,7 +90,7 @@ const story = `<section id="how" class="story"><div class="wrap">
 const cta = `<a class="btn" href="/checker">Open workspace ${icon("arrow")}</a>`;
 export function welcome(meta, about) {
   return `<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${meta}
-<link rel="icon" href="/eventsync.svg"><link rel=stylesheet href="/welcome.css"><script src="/welcome.js" defer></script></head><body>
+<link rel="preload" href="/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/eventsync.svg"><link rel=stylesheet href="/welcome.css"><script src="/welcome.js" defer></script></head><body>
 <header><div class="wrap bar">${brand}<button aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">${icon("menu")}</button>
 <nav id="nav"><a href="/" ${about ? "" : 'aria-current="page"'}>Home</a><a href="/#how">How it works</a><a href="/about" ${about ? 'aria-current="page"' : ""}>About</a></nav>${cta}</div></header>
 <main><div class="wrap hero"><div class="intro">

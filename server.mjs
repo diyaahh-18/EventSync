@@ -304,6 +304,7 @@ async function handle(req, res) {
       );
   if (["/pilot", "/study.pdf"].includes(path) && !authorized(req))
     return res.writeHead(303, { Location: "/login" }).end();
+  if (path === "/pilot") return html(res, path);
   if (path === "/demo.mp4") {
     if (!authorized(req))
       return res.writeHead(303, { Location: "/login" }).end();

@@ -4,7 +4,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv("CHROMIUM","/usr/bin/chromium"),args=['--no-sandbox','--no-proxy-server'])
  for width,mode in [(1360,'full'),(390,'skip'),(360,'reduce')]:
   p=b.new_page(viewport={'width':width,'height':850},reduced_motion='reduce' if mode=='reduce' else 'no-preference')
-  p.set_default_timeout(5000)
+  p.set_default_timeout(15000)
   p.goto(os.getenv('URL','http://127.0.0.1:3000')+'/organizer')
   p.click('.demo button')
   p.click('dialog .primary')

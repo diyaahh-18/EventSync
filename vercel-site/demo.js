@@ -28,6 +28,7 @@ const feedback = get("#feedback");
 const oldVenue = "North Lawn";
 const newVenue = "Central Arena";
 let phase = 0;
+let dismiss;
 
 function render() {
   const approved = phase ? newVenue : oldVenue;
@@ -93,6 +94,10 @@ function render() {
     phase === 3
       ? "Demo result · The late invite cannot change the approval."
       : "";
+  clearTimeout(dismiss);
+  dismiss = setTimeout(() => {
+    feedback.textContent = "";
+  }, 3200);
   feedback.textContent = [
     "",
     "Central Arena approved · 4 outdated invites",
@@ -103,13 +108,13 @@ function render() {
 function advance() {
   if (phase < 3) phase++;
   render();
-  get(phase === 3 ? "#memory" : "#how").scrollIntoView({ behavior: "smooth" });
+  get(phase === 3 ? "#memory" : "#how").scrollIntoView({ behavior: "auto" });
 }
 function restart() {
   phase = 0;
   render();
   move.focus({ preventScroll: true });
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 move.onclick = () => (phase ? get("#how").scrollIntoView() : advance());
 action.onclick = advance;

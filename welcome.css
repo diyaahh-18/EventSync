@@ -12,10 +12,10 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #301931;
-  --berry: #b52557;
-  --paper: #fffaf4;
-  --line: #ecdeda;
+  --ink: var(--plum);
+  --berry: var(--raspberry);
+  --paper: var(--cream);
+  --line: var(--rule);
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
@@ -23,14 +23,19 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    radial-gradient(ellipse 42% 37% at 73% 33%, #ffe1cb, transparent),
+    radial-gradient(
+      ellipse 46% 42% at 73% 33% in oklab,
+      #ffe1cb,
+      #ffecd9 45%,
+      var(--paper)
+    ),
     var(--paper);
   font:
     500 16px Inter,
     sans-serif;
 }
 .wrap {
-  width: min(87%, 1240px);
+  width: var(--measure);
   margin: auto;
 }
 header {
@@ -175,7 +180,7 @@ em {
 p {
   font-size: clamp(17px, 1.35vw, 20px);
   line-height: 1.56;
-  color: #61535c;
+  color: var(--stone);
   font-weight: 430;
   max-width: 26em;
   margin-bottom: 1em;
@@ -208,7 +213,6 @@ p {
   position: absolute;
   width: 100%;
   inset: 0;
-  animation: enter 1s both;
 }
 .ticket {
   position: absolute;
@@ -217,7 +221,6 @@ p {
   top: 5%;
   transform: rotate(9deg);
   filter: drop-shadow(4px 21px 19px #75273932);
-  animation: arrive 0.9s cubic-bezier(0.2, 0.85, 0.3, 1.18) both;
   transition: transform 0.5s;
 }
 .art:hover .ticket {
@@ -279,7 +282,7 @@ p {
   padding: 2.6cqw 3.3cqw;
   gap: 2cqw;
   border-radius: 2.6cqw;
-  background: #fffefa;
+  background: var(--porcelain);
   box-shadow:
     0 1.8cqw 5cqw #50143720,
     0 0 0 1px #44193609;
@@ -291,14 +294,13 @@ p {
   top: 44%;
   right: -4%;
   align-items: start;
-  animation: enter 0.66s 0.45s both;
 }
 .notice small {
   display: block;
   text-transform: none;
   font-size: 2.35cqw;
   letter-spacing: 0;
-  color: #65505c;
+  color: var(--stone);
   font-weight: 550;
 }
 .notice del {
@@ -311,7 +313,6 @@ p {
 .done {
   bottom: 17%;
   left: 0;
-  animation: enter 0.68s 1.1s both;
 }
 .art span,
 .symbol {
@@ -399,13 +400,7 @@ footer div {
     translate: 0 19px;
   }
 }
-@keyframes arrive {
-  from {
-    opacity: 0;
-    translate: 0 28px;
-    rotate: -13deg;
-  }
-}
+
 @keyframes draw {
   from {
     stroke-dashoffset: 24;
@@ -546,7 +541,7 @@ footer div {
     font-size: 12px;
   }
   .eyebrow {
-    font-size: 10px;
+    font-size: 12px;
   }
   .btn {
     padding: 0 12px;
@@ -607,7 +602,10 @@ main button {
   cursor: pointer;
   border: 0;
   font-family: inherit;
-  transition: 0.24s;
+  transition:
+    transform 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
 }
 main button:disabled {
   cursor: default;
@@ -799,7 +797,7 @@ main button:disabled {
 .footnote,
 .reset {
   font-size: 14px;
-  color: #65535b;
+  color: var(--stone);
 }
 .reset {
   background: none;
@@ -829,6 +827,7 @@ main button:disabled {
 }
 .memory .btn {
   background: #ffb696;
+  box-shadow: 0 4px 16px #ffb6961c;
   color: var(--ink);
   margin-top: 25px;
 }
@@ -878,7 +877,7 @@ main button:disabled {
   margin-top: 5px;
 }
 #receipt {
-  font: 13px/1.6 monospace;
+  font: 13px/1.6 var(--digits);
   overflow-wrap: anywhere;
   color: #f4cfc8;
 }
@@ -983,4 +982,122 @@ main button:disabled {
     margin: 14px 0;
   }
 }
-#aiNext:not([hidden]) {display:block;color:#ffb696;font-weight:650;margin-top:18px;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+#aiNext:not([hidden]) {
+  display: block;
+  color: #ffb696;
+  font-weight: 650;
+  margin-top: 18px;
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Composite the overlapping ticket and its notes as one layer. */
+.art {
+  animation: enter 0.48s ease-out both;
+}
+
+.art .notice,
+.art .done {
+  font-size: max(13px, 2.9cqw);
+}
+.art .notice :is(small, del) {
+  font-size: max(12px, 2.35cqw);
+}
+.buttons,
+.footnote,
+.finish,
+footer,
+footer div {
+  flex-wrap: wrap;
+}
+.buttons,
+.finish {
+  row-gap: 12px;
+}
+.btn {
+  flex-shrink: 0;
+}
+.bar .btn {
+  box-shadow: 0 4px 12px #3019311c;
+}
+#receipt {
+  font-variant-numeric: slashed-zero;
+}
+#feedback {
+  pointer-events: none;
+}
+@media (max-width: 560px) {
+  .line {
+    gap: 5px;
+  }
+  .sample {
+    overflow-wrap: anywhere;
+  }
+  .chapter .btn,
+  .buttons .btn,
+  .bar .btn {
+    font-size: 14px;
+  }
+  .buttons {
+    justify-content: center;
+  }
+  footer {
+    gap: 20px;
+  }
+  .finish {
+    justify-content: flex-start;
+  }
+  .bar .logo {
+    font-size: 20px;
+  }
+}
+@media (max-width: 370px) {
+  .bar .btn {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+  .bar .logo img {
+    width: 26px;
+    height: 26px;
+  }
+  .bar .logo {
+    font-size: 18px;
+  }
+  .bar {
+    gap: 4px;
+  }
+}
+.art .notice {
+  right: 0;
+}
+.bar button {
+  margin-right: 0;
+}
+.simple .eyebrow {
+  justify-content: flex-start;
+}
+@media (max-width: 560px) {
+  .intro .eyebrow::before {
+    display: none;
+  }
+  .intro .eyebrow {
+    letter-spacing: 1px;
+  }
+  .intro .buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 340px);
+    margin-inline: auto;
+  }
+  .intro .buttons > .btn {
+    width: 100%;
+  }
+  .chapter .eyebrow {
+    justify-content: flex-start;
+  }
+  .sample .state {
+    min-height: 3em;
+    line-height: 1.5;
+  }
+}

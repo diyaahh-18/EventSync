@@ -1,10 +1,10 @@
 body.attendee {
-  --text: #192137;
-  --gray: #555f70;
-  --brand: #2548cd;
-  --border: #dadad4;
+  --text: var(--plum);
+  --gray: var(--stone);
+  --brand: var(--raspberry);
+  --border: var(--rule);
   --success: #096651;
-  background: #f8f7f2;
+  background: var(--cream);
   color: var(--text);
   color-scheme: light;
   margin: 0;
@@ -19,7 +19,7 @@ body.attendee .wrap {
   margin: auto;
 }
 body.attendee header {
-  background: #fffefa;
+  background: var(--porcelain);
   border-radius: 0;
   border-bottom: 1px solid var(--border);
 }
@@ -47,7 +47,7 @@ body.attendee small {
 body.attendee .pass,
 body.attendee #attendScan,
 .attendee .inviteBox {
-  background: #fffefa;
+  background: var(--porcelain);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: clamp(16px, 4vw, 26px);
@@ -88,14 +88,14 @@ body.attendee h2 {
   font: inherit;
   color: inherit;
   resize: vertical;
-  background: #f8f7f2;
+  background: var(--cream);
   border: 1px solid #a7afbc;
   border-radius: 6px;
   margin: 10px 0;
 }
 body.attendee button:not(.primary) {
   color: var(--text);
-  background: #f1efe9;
+  background: var(--wash);
   border: 1px solid var(--border);
 }
 body.attendee button {
@@ -114,7 +114,7 @@ body.attendee button.primary {
   border: 0;
 }
 body.attendee button.primary:hover {
-  background: #1c36ad;
+  background: var(--wine);
 }
 .attendee button:disabled {
   opacity: 0.55;
@@ -146,7 +146,7 @@ body.attendee del,
 .attendee :is(del, ins) {
   font-weight: 600;
   padding: 1px 3px;
-  background: #f8f7f2;
+  background: var(--cream);
 }
 body.attendee .attendeeActions a {
   color: var(--brand);
@@ -166,9 +166,7 @@ body.attendee #verified {
   font-size: 13px;
 }
 body.attendee small {
-  font:
-    600 11px/1.5 ui-monospace,
-    monospace;
+  font: 600 13px/1.5 var(--digits);
   letter-spacing: 0.08em;
 }
 body.attendee .bar small {

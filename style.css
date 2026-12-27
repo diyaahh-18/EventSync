@@ -13,7 +13,7 @@ body {
     sans-serif;
 }
 .wrap {
-  width: min(1160px, 92%);
+  width: var(--measure);
   margin: auto;
 }
 header {
@@ -115,7 +115,7 @@ button {
   position: relative;
 }
 small {
-  font: bold 11px monospace;
+  font: bold 12px var(--digits);
   letter-spacing: 1.3px;
 }
 .hero small {
@@ -504,18 +504,18 @@ em {
     font-size: 18px;
   }
   .demo {
-    font-size: 10px;
+    font-size: 12px;
     padding: 4px;
   }
   #reset {
-    font-size: 11px;
+    font-size: 12px;
     padding: 8px;
   }
   .hero {
     margin: 18px 0 24px;
   }
   .hero small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .facts {
     font-size: 13px;
@@ -532,7 +532,7 @@ em {
   }
   .row span {
     padding: 5px 7px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .art {
     min-height: 135px;
@@ -542,7 +542,7 @@ em {
     max-width: 65cqw;
   }
   .art small {
-    font-size: 8px;
+    font-size: 12px;
   }
   em {
     display: block;
@@ -594,7 +594,7 @@ mark {
     padding: 5px;
   }
   .line {
-    font-size: 10px;
+    font-size: 12px;
     max-width: 69cqw;
     line-height: 1.4;
   }
@@ -611,7 +611,7 @@ mark {
 .demo button,
 .fix {
   color: var(--brand);
-  border-color: #c2ccef;
+  border-color: #dfb8c4;
   background: var(--raised);
 }
 button:disabled {
@@ -652,7 +652,7 @@ button:disabled {
 .guide {
   margin-bottom: 12px;
   background: var(--tint);
-  border-color: #c2ccef;
+  border-color: #dfb8c4;
   justify-content: space-between;
   color: var(--text);
   line-height: 1.5;
@@ -713,7 +713,7 @@ pre {
 .sources [aria-pressed="true"] {
   background: var(--tint);
   color: var(--brand);
-  border-color: #c2ccef;
+  border-color: #dfb8c4;
 }
 dialog:has(.scan) {
   width: min(600px, 96%);
@@ -857,7 +857,7 @@ header {
   letter-spacing: -1.2px;
 }
 .hero {
-  background: #182957;
+  background: var(--wine);
   color: white;
   --brand: #d8e6ff;
   border-color: #383544;
@@ -957,7 +957,7 @@ article {
     box-shadow 0.25s;
 }
 article:hover {
-  border-color: #96a5d0;
+  border-color: #b88394;
   box-shadow: 0 4px 12px #23345d0d;
 }
 .row {
@@ -1051,7 +1051,7 @@ button:focus-visible {
     mask-image: linear-gradient(90deg, #0001, #0004 55%, #000c);
   }
   .hero small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .hero h1 {
     font-size: 39px;
@@ -1063,7 +1063,7 @@ button:focus-visible {
     padding: 10px;
   }
   .tools button {
-    font-size: 11px;
+    font-size: 12px;
     padding: 9px 3px;
   }
   .tools button svg {
@@ -1176,7 +1176,7 @@ button:focus-visible {
   gap: 7px;
   margin-bottom: 5px;
   color: var(--success);
-  font-size: 10px;
+  font-size: 12px;
 }
 .decision {
   display: flex;
@@ -1204,7 +1204,7 @@ button:focus-visible {
     gap: 9px;
   }
   .decision small {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.4px;
   }
   .decision strong,
@@ -1237,7 +1237,7 @@ dialog:has(.memory) {
   background: var(--tint);
   padding: 12px;
   border-radius: 10px;
-  font: 13px monospace;
+  font: 13px var(--digits);
 }
 .route i {
   height: 2px;
@@ -1591,7 +1591,7 @@ select:focus-visible {
   }
 }
 .posterWidget {
-  border: 1px dashed #c2ccef;
+  border: 1px dashed #dfb8c4;
   border-radius: 14px;
   margin: 15px 0;
   background: var(--tint);
@@ -1734,7 +1734,7 @@ dialog:has(.posterEditor) {
 .savePoster {
   color: var(--brand);
   background: var(--tint);
-  border-color: #c2ccef;
+  border-color: #dfb8c4;
 }
 .patchList > div {
   background: var(--raised);
@@ -1790,7 +1790,7 @@ dialog:has(.posterEditor) {
   font-size: 22px;
   letter-spacing: -1px;
 }
-/* Paper and cobalt */
+/* Paper and berry */
 @font-face {
   font-family: Fraunces;
   src: url(/fraunces.woff2) format("woff2");
@@ -1810,22 +1810,22 @@ dialog:has(.posterEditor) {
   font-display: swap;
 }
 :root {
-  --bg: #fffaf4;
-  --surface: #fffdfa;
-  --raised: #f6ece7;
-  --brand: #b52557;
-  --accent: #92244c;
-  --tint: #fbe6ed;
-  --text: #301931;
-  --gray: #655762;
-  --border: #e7d9d6;
+  --bg: var(--cream);
+  --surface: var(--porcelain);
+  --raised: var(--wash);
+  --brand: var(--raspberry);
+  --accent: var(--wine);
+  --tint: var(--rose);
+  --text: var(--plum);
+  --gray: var(--stone);
+  --border: var(--rule);
   --success: #096651;
   --danger: #ad3327;
   --headline: Fraunces, Georgia, serif;
   --radius: 10px;
   --control: 7px;
   --gap: 16px;
-  --shadow: 0 1px 2px #1a253808;
+  --shadow: 0 1px 2px #3019310b;
   --display: Inter, Arial, sans-serif;
 }
 body,
@@ -1873,7 +1873,7 @@ button {
 button:hover:not(:disabled) {
   filter: none;
   transform: translateY(-1px);
-  border-color: #96a5d0;
+  border-color: #b88394;
 }
 button:active:not(:disabled) {
   transform: scale(0.98);
@@ -1914,7 +1914,7 @@ input[aria-invalid] {
 }
 [role="status"]:not(:empty) {
   z-index: 15;
-  background: #182957;
+  background: var(--wine);
   color: white;
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
@@ -1930,7 +1930,7 @@ input[aria-invalid] {
 }
 .primary:hover:not(:disabled),
 .focused .eventBar button:hover {
-  background: #1c36ad;
+  background: var(--wine);
   box-shadow: none;
 }
 .focused {
@@ -1940,7 +1940,7 @@ input[aria-invalid] {
   line-height: 1.55;
 }
 .focused .wrap {
-  max-width: 1120px;
+  max-width: 1180px;
 }
 .focused header {
   position: sticky;
@@ -2002,7 +2002,7 @@ input[aria-invalid] {
   cursor: pointer;
 }
 .focused button:not(.primary, [data-action="create"]) {
-  background: #f4f5fa;
+  background: var(--wash);
 }
 .focused
   :is(
@@ -2011,8 +2011,8 @@ input[aria-invalid] {
     textarea,
     input
   ):hover:not(:disabled) {
-  border-color: #96a5d0;
-  background-color: #f4f5fa;
+  border-color: #b88394;
+  background-color: var(--wash);
 }
 .reference,
 .checker section {
@@ -2034,7 +2034,7 @@ input[aria-invalid] {
 .approvedName small {
   text-transform: uppercase;
   color: var(--success);
-  font: 650 11px Inter;
+  font: 650 13px Inter;
   letter-spacing: 0.1em;
   gap: 6px;
 }
@@ -2363,7 +2363,7 @@ dialog:has(.drawer) {
     font-size: 18px;
   }
   .approvedName small {
-    font-size: 10px;
+    font-size: 12px;
   }
   .checker {
     grid-template-columns: minmax(0, 1fr);
@@ -2438,7 +2438,7 @@ dialog:has(.drawer) {
     gap: 5px;
   }
   .currentKind {
-    font-size: 11px;
+    font-size: 12px;
   }
   .pitch h1 {
     font-size: 32px;
@@ -2495,7 +2495,7 @@ dialog:has(.drawer) {
   border-color: #f0b3a9;
 }
 .channelGrid article:hover {
-  border-color: #96a5d0;
+  border-color: #b88394;
 }
 .channelGrid .row {
   gap: 8px;
@@ -2514,7 +2514,7 @@ dialog:has(.drawer) {
   flex: none;
 }
 .channelGrid .row span {
-  font-size: 11px;
+  font-size: 12px;
   padding: 5px 8px;
   gap: 4px;
   flex: none;
@@ -2530,7 +2530,7 @@ dialog:has(.drawer) {
   min-width: 0;
 }
 .channelGrid .art small {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   line-height: 1.25;
 }
@@ -2557,7 +2557,7 @@ dialog:has(.drawer) {
   font-size: 13px;
 }
 .channelGrid .a3 p {
-  font-size: 11px;
+  font-size: 12px;
 }
 .channelGrid .bottom {
   flex-direction: column;
@@ -2575,7 +2575,7 @@ dialog:has(.drawer) {
 }
 .channelGrid article:has(.bad) .bottom button {
   background: var(--tint);
-  border-color: #c2ccef;
+  border-color: #dfb8c4;
 }
 #draftTitle {
   margin-top: 34px;
@@ -2705,7 +2705,7 @@ dialog p[role="alert"]:not(:empty) {
 .focused .liveBar #openLive {
   color: var(--brand);
   background: var(--tint);
-  border-color: #c2ccef;
+  border-color: #dfb8c4;
 }
 .liveBar #quickDemo {
   margin-left: auto;
@@ -2858,7 +2858,7 @@ body:not(.attendee) .bar strong img,
 .focused #reviewChanges[aria-expanded="true"],
 .focused .reviewOptions button[aria-pressed="true"] {
   background: var(--tint);
-  border-color: #c2ccef;
+  border-color: #dfb8c4;
   color: var(--brand);
 }
 #changeReview {
@@ -2978,8 +2978,8 @@ dialog.liveScan {
   padding: 18px 8px 14px;
   border: 1px solid var(--border);
   background:
-    radial-gradient(ellipse at 50% 0%, #284ac711, transparent 64%),
-    radial-gradient(#2445ad18 0.8px, transparent 1px) 0 0/14px 14px,
+    radial-gradient(ellipse at 50% 0%, #b5255711, transparent 64%),
+    radial-gradient(#b5255718 0.8px, transparent 1px) 0 0/14px 14px,
     var(--raised);
   border-radius: 16px;
   container-type: inline-size;
@@ -2995,7 +2995,7 @@ dialog.liveScan {
   max-width: 100%;
   padding: 9px 18px;
   text-align: left;
-  border: 1px solid #c2ccef;
+  border: 1px solid #dfb8c4;
   background: var(--tint);
   color: var(--brand);
   font-size: 12px;
@@ -3151,7 +3151,7 @@ dialog.liveScan {
   min-width: 12px;
   height: 10px;
   border-radius: 8px;
-  background: linear-gradient(#96a5d0, #96a5d0) center/100% 1px no-repeat;
+  background: linear-gradient(#b88394, #b88394) center/100% 1px no-repeat;
   stroke: var(--brand);
   stroke-width: 3;
   stroke-dasharray: 12 100;
@@ -3372,7 +3372,7 @@ body.focused:not(.attendee) {
     gap: 8px;
   }
   .eventHeading small {
-    font-size: 10px;
+    font-size: 12px;
   }
   .channelTop h2 {
     font-size: 19px;
@@ -3567,11 +3567,11 @@ dialog:has(.replay) {
 }
 body .hero {
   color: white;
-  --brand: #e1e8ff;
-  --gray: #d9e0ed;
+  --brand: #fff2ee;
+  --gray: #f8e9ec;
 }
 .hero .primary {
-  background: #fffdfa;
+  background: var(--porcelain);
   color: #982347;
 }
 .hero .primary:hover {
@@ -3579,7 +3579,7 @@ body .hero {
 }
 body .hero .facts {
   color: white;
-  text-shadow: 0 1px 4px #131731;
+  text-shadow: 0 1px 4px var(--plum);
 }
 body .facts div + div {
   border-color: var(--border);
@@ -3592,7 +3592,7 @@ body .hero .facts div + div {
   color: var(--brand);
 }
 body :is(a, button, select, textarea, input):focus-visible {
-  outline: 2px solid #b52557;
+  outline: 2px solid var(--raspberry);
   outline-offset: 3px;
 }
 body :is(input, textarea)::placeholder {
@@ -3613,7 +3613,7 @@ body .scenarios label:has(:checked),
 .posterWidget,
 .tools .scanOpen {
   background: var(--tint);
-  border-color: #c8d1f5;
+  border-color: #e2beca;
 }
 .focused .eventBar button:hover:not(:disabled) {
   color: var(--brand);
@@ -3641,9 +3641,7 @@ body .scenarios label:has(:checked),
   font-weight: 500;
 }
 .eventHeading small {
-  font:
-    600 11px/1.4 ui-monospace,
-    monospace;
+  font: 600 13px/1.4 var(--digits);
   letter-spacing: 0.14em;
   color: var(--brand);
 }
@@ -3705,7 +3703,7 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 dialog {
-  box-shadow: 0 16px 44px #151e3e1a;
+  box-shadow: 0 16px 44px #3019311a;
 }
 body .slideFrame:before {
   color: white;
@@ -3721,7 +3719,7 @@ body .netHub {
 }
 .irysNet {
   background:
-    radial-gradient(#2445ad19 0.8px, transparent 1px) 0 0/13px 13px,
+    radial-gradient(#b5255719 0.8px, transparent 1px) 0 0/13px 13px,
     #f5f6fb;
 }
 .irysNet .scanSteps i {
@@ -3818,7 +3816,7 @@ body .liveScan small,
   color: #805519;
 }
 .row .pending {
-  font-size: 11px;
+  font-size: 12px;
   margin-left: auto;
 }
 .channelCounts {
@@ -3944,14 +3942,14 @@ article:has(.captured) .bottom button:focus-visible::after {
   border-radius: 10px;
 }
 .studyStats {
-  border-left: 3px solid #b52557;
+  border-left: 3px solid var(--raspberry);
   background: #fbeaf0;
   color: #233253;
   line-height: 1.55;
   padding: 12px 16px;
 }
 .studyStats strong {
-  color: #2343bf;
+  color: var(--raspberry);
 }
 .channelTop .fixDownload {
   margin-left: auto;
@@ -4172,7 +4170,7 @@ body.focused .bar > :is(nav, #reset, .demo) {
   font:
     500 23px/1.3 Georgia,
     serif;
-  color: #301931;
+  color: var(--plum);
 }
 .aiNote {
   background: #fff7e6;
@@ -4204,7 +4202,7 @@ body.focused .bar > :is(nav, #reset, .demo) {
   background: #fff;
   padding: 12px;
   border-radius: 9px;
-  color: #301931;
+  color: var(--plum);
 }
 .aiNote summary {
   cursor: pointer;
@@ -4248,5 +4246,47 @@ body.focused .bar > :is(nav, #reset, .demo) {
   }
   .aiHistoryRow span {
     grid-column: 1/-1;
+  }
+}
+.aiLab blockquote::before,
+.aiLab blockquote::after {
+  position: absolute;
+  color: var(--wine);
+}
+.aiLab blockquote::before {
+  content: open-quote;
+  transform: translateX(-100%);
+}
+.aiLab blockquote::after {
+  content: close-quote;
+}
+body :is(code, pre, samp, time, .hash) {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+body .legal {
+  width: var(--measure);
+  margin-inline: auto;
+  flex-wrap: wrap;
+}
+.focused .channelGrid .bottom button {
+  white-space: nowrap;
+}
+button.primary {
+  box-shadow: 0 3px 8px #b525571c;
+}
+@media (max-width: 600px) {
+  dialog button {
+    padding-inline: 10px;
+  }
+  .aiLab blockquote {
+    margin-inline: 0.45em;
+  }
+}
+@media (max-width: 410px) {
+  .tools button {
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 44px;
+    font-size: 14px;
   }
 }

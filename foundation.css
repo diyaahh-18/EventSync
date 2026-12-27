@@ -1,0 +1,79 @@
+/* Shared brand, reading and keyboard defaults across both builds. */
+@font-face {
+  font-family: TicketMono;
+  src: url("/mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  font-feature-settings: "zero" 1;
+}
+:root {
+  --plum: #301931;
+  --raspberry: #b52557;
+  --wine: #92244c;
+  --cream: #fffaf4;
+  --porcelain: #fffdfa;
+  --rose: #fbe6ed;
+  --stone: #655762;
+  --rule: #e7d9d6;
+  --wash: #f6ece7;
+  --measure: min(91%, 1180px);
+  --digits: TicketMono, ui-monospace, monospace;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+html body :focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--porcelain);
+}
+:where(button, .btn, input, select, textarea, fieldset, dialog) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+:where(button, .btn, [type="submit"]) {
+  white-space: nowrap;
+}
+:where(p, li, dd, pre, blockquote, output, code, h1, h2, h3) {
+  overflow-wrap: anywhere;
+}
+:where(code, kbd, pre, samp, time) {
+  font-family: var(--digits);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+:where(blockquote, q, p) {
+  hanging-punctuation: first last;
+}
+:where(blockquote, q) {
+  quotes: "“" "”" "‘" "’";
+}
+:where(q)::before {
+  position: absolute;
+  transform: translateX(-100%);
+}
+:where(q)::after {
+  position: absolute;
+}
+:where(pre) {
+  white-space: pre-wrap;
+}
+:where(input, textarea)::placeholder {
+  color: var(--stone);
+  opacity: 1;
+}
+@media (max-width: 680px) {
+  html
+    body
+    :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body *,
+  body *::before,
+  body *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

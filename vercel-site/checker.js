@@ -1,5 +1,12 @@
 const form = document.querySelector("#checker");
 const result = document.querySelector("#result");
+const error = document.querySelector("#formError");
+form.addEventListener("input", (event) => {
+  result.hidden = true;
+  error.textContent = "";
+  event.target.removeAttribute("aria-invalid");
+  event.target.removeAttribute("aria-describedby");
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const fields = new FormData(form);
@@ -8,7 +15,19 @@ form.addEventListener("submit", (event) => {
     date: String(fields.get("date")),
     time: String(fields.get("time")),
   };
-  if (!approved.venue) return;
+  for (const name of ["venue", "message"]) {
+    if (!String(fields.get(name)).trim()) {
+      const input = form.elements.namedItem(name);
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", "formError");
+      error.textContent =
+        name === "venue"
+          ? "Enter the approved venue."
+          : "Paste an announcement to check.";
+      input.focus();
+      return;
+    }
+  }
   const text = String(fields.get("message"));
   const { samples } = checkSamples(text, { approved, events: [] });
   const detected = normalizeEvidence(samples, approved);
@@ -26,6 +45,11 @@ form.addEventListener("submit", (event) => {
   const list = document.createElement("ul");
   for (const key of keys) {
     const row = document.createElement("li");
+    row.className = !detected[key]
+      ? "review"
+      : changed.includes(key)
+        ? "conflict"
+        : "match";
     row.textContent =
       key[0].toUpperCase() +
       key.slice(1) +

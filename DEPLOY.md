@@ -7,6 +7,11 @@ It includes the interactive Pulse Fest demo and a text invite checker that
 runs entirely in the browser. Run `npm ci --ignore-scripts` followed by
 `node vercel-site/build.mjs` to generate `vercel-site/dist`.
 
+Set `SITE_ORIGIN` to the public HTTPS origin if you use a different domain.
+After building, run `python vercel-site/test_ui.py` with the Playwright
+prerequisites in [Operations](OPERATIONS.md). It starts a temporary loopback
+server and checks both the content and the interactive flows.
+
 The preview does not provide accounts, persistent Irys history, poster
 uploads, or live sharing. The full organizer workspace still requires the
 persistent Node deployment described below. The Vercel build leaves the

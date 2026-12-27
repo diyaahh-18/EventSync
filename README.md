@@ -2,7 +2,7 @@
   <img src="eventsync.svg" width="70" alt="">
   <h1>EventSync</h1>
   <p><strong>Catch the wrong venue, date or time before someone leaves for the wrong place.</strong></p>
-  <p><a href="#run-locally">Run locally</a> &nbsp; / &nbsp; <a href="study.pdf">Read the study</a> &nbsp; / &nbsp; <a href="LICENSE">MIT</a></p>
+  <p><a href="https://eventsync-snowy.vercel.app/">Try the live demo</a> &nbsp; / &nbsp; <a href="docs/LOCAL.md">Run locally</a> &nbsp; / &nbsp; <a href="study.pdf">Read the study</a> &nbsp; / &nbsp; <a href="LICENSE">MIT</a></p>
 </div>
 
 ![Pulse Fest demo. The venue changed. Did every invite?](docs/venue.png)
@@ -13,7 +13,7 @@ EventSync gives organizers one place to approve the change, check four announcem
 
 ## Try the rain plan
 
-Run the app and open [Pulse Fest](http://127.0.0.1:4173/). This synthetic demo runs separately from personal events.
+[Start EventSync locally](docs/LOCAL.md) and open Pulse Fest on the homepage. This synthetic demo runs separately from personal events.
 
 1. **Move to Central Arena.** Approve the change and watch the Instagram poster, website, WhatsApp invite and email flag North Lawn.
 2. **Fix all four.** Review the corrected copies. In a personal event, Fix All downloads a ZIP. Verify the actual replacements separately.
@@ -40,19 +40,13 @@ A small local classifier reads the wording before seeing the approved venue. It 
 | Central Arena | The destination matches. Keep the wording. |
 | North Lawn, after reversing the move | Flag Central Arena and ask the organizer to review. |
 
-Try [the wording check](http://127.0.0.1:4173/checker#ai) and reverse the decision. On [24 synthetic examples](perf/context.json), the model picked the right destination in 12 of 16 directional messages and deferred the other four. It left all eight ambiguous messages for review. Its suggestions never change an approval.
+After [local setup](docs/LOCAL.md), open `/checker#ai` and reverse the decision. On [24 synthetic examples](perf/context.json), the model picked the right destination in 12 of 16 directional messages and deferred the other four. It left all eight ambiguous messages for review. Its suggestions never change an approval.
 
 ## Run locally
 
-Use Node.js 24, npm and Bash on Linux, macOS or WSL. The synthetic demo needs no account or API key.
+[Open the local setup guide](docs/LOCAL.md) for Windows, macOS or Linux. You’ll need Node.js 24. The synthetic demo works without an account or API key.
 
-```sh
-npm ci --ignore-scripts
-npm run build
-npm start
-```
-
-Open [the interactive demo](http://127.0.0.1:4173/) or [the organizer workspace](http://127.0.0.1:4173/checker). Use synthetic data on shared boards. See [.env.example](.env.example) for optional configuration and [Operations](OPERATIONS.md) for private events, local OCR, QR sharing and backups.
+Use synthetic data on shared boards. See [.env.example](.env.example) for optional configuration and [Operations](OPERATIONS.md) for private events, local OCR, QR sharing and backups.
 
 ## What we measured
 

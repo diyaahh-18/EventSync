@@ -6,8 +6,8 @@ body {
     16px/1.55 system-ui,
     sans-serif;
   margin: 0;
-  background: #f8f7f2;
-  color: #192441;
+  background: var(--cream);
+  color: var(--plum);
 }
 header,
 footer,
@@ -29,7 +29,7 @@ footer {
   padding: 22px 0;
 }
 header {
-  border-bottom: 1px solid #d7d9de;
+  border-bottom: 1px solid var(--rule);
 }
 header b {
   font-size: 22px;
@@ -38,7 +38,7 @@ header b {
 b span,
 small,
 strong {
-  color: #2343bf;
+  color: var(--raspberry);
 }
 small {
   font-weight: 660;
@@ -83,15 +83,15 @@ button {
   font-weight: 650;
 }
 button:hover {
-  background: #e7ecfc;
+  background: var(--rose);
 }
 button.blue {
-  background: #2447ca;
+  background: var(--raspberry);
   color: white;
   border-color: transparent;
 }
 button.blue:hover {
-  background: #1336aa;
+  background: var(--wine);
 }
 button:disabled {
   opacity: 0.5;
@@ -105,14 +105,14 @@ input:focus-visible {
 section,
 .facts {
   padding: 21px;
-  border: 1px solid #d7d9de;
-  background: #fffefa;
+  border: 1px solid var(--rule);
+  background: var(--porcelain);
   border-radius: 13px;
   margin: 20px 0;
 }
 .facts {
-  background: #e7edff;
-  color: #162567;
+  background: var(--rose);
+  color: var(--plum);
   border: 0;
   font-weight: 640;
 }
@@ -127,16 +127,16 @@ input[type="checkbox"] {
   width: 21px;
   height: 21px;
   flex-shrink: 0;
-  accent-color: #2246cf;
+  accent-color: var(--raspberry);
 }
 .line label {
-  border: 1px solid #c8cfe0;
+  border: 1px solid var(--rule);
   border-radius: 9px;
   padding: 11px 16px;
   flex: 1;
 }
 label:has(:checked) {
-  background: #edf1ff;
+  background: var(--rose);
 }
 .copy {
   font-size: 20px;
@@ -146,19 +146,19 @@ label:has(:checked) {
 }
 .tip {
   font-weight: 600;
-  color: #2441a1;
+  color: var(--wine);
 }
 .muted,
 footer {
   font-size: 14px;
-  color: #526079;
+  color: var(--stone);
 }
 footer {
-  border-top: 1px solid #d7d9de;
+  border-top: 1px solid var(--rule);
   margin-top: 32px;
 }
-main:focus {
-  outline: none;
+main:focus-visible {
+  outline-offset: 4px;
 }
 .actions {
   display: flex;
