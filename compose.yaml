@@ -11,7 +11,6 @@ services:
       PUBLIC_ORIGIN: https://${EVENTSYNC_DOMAIN:?Set the domain}
       CONTACT_EMAIL: ${CONTACT_EMAIL:?Set the support mailbox}
       ACCESS_MODE: personal
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set the Google Web client ID}
       TRUST_PROXY: "1"
       BACKUP_KEY: ${BACKUP_KEY:?Set a unique encryption key}
       BACKUP_DIR: /backups

@@ -1,12 +1,7 @@
 import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { isIP } from "node:net";
-import {
-  organizerGate,
-  production,
-  origin,
-  googleClientId,
-} from "./config.mjs";
+import { organizerGate, production, origin } from "./config.mjs";
 export const details = z
   .object({
     venue: z
@@ -112,19 +107,10 @@ export class Failure extends Error {
     this.status = status;
   }
 }
-// Google Identity Services injects a button stylesheet and an SVG clip path.
-// Allow only those styles on sign-in pages. Keep arbitrary inline CSS blocked.
-const googleButtonStyles =
-  " https://accounts.google.com/gsi/style 'sha256-88QphsXJQwxKP9xXR175ZSMzpaq6Swzj9u3QQ+G2Wig='" +
-  "; style-src-attr 'unsafe-hashes' 'sha256-qhuPdMIyitsie5l+rVqi1rLMM5kKX8GH2i6ece7IvkY='";
 const headerSets = new Map();
 export function headers(req, res) {
-  const google =
-    googleClientId &&
-    ["/organizer", "/checker"].includes(req.url.split("?")[0]);
-  const gis = google ? " https://accounts.google.com/gsi/" : "";
   const worker = req.url.startsWith("/ocr/");
-  const variant = (google ? 2 : 0) + Number(worker);
+  const variant = worker;
   if (!headerSets.has(variant))
     headerSets.set(
       variant,
@@ -133,21 +119,15 @@ export function headers(req, res) {
         "X-Content-Type-Options": "nosniff",
         "X-Frame-Options": "DENY",
         "Cross-Origin-Resource-Policy": "same-origin",
-        "Referrer-Policy": google ? "strict-origin" : "no-referrer",
+        "Referrer-Policy": "no-referrer",
         "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
         "Content-Security-Policy":
           "default-src 'none'; script-src 'self'" +
-          (google ? " https://accounts.google.com/gsi/client" : "") +
           (worker ? " 'wasm-unsafe-eval'" : "") +
           "; font-src 'self'; style-src 'self'" +
-          (google ? googleButtonStyles : "") +
           "; img-src 'self' blob: data:; connect-src 'self'" +
-          gis +
-          (google ? "; frame-src" + gis : "") +
           "; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
-        "Cross-Origin-Opener-Policy": google
-          ? "same-origin-allow-popups"
-          : "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin",
         ...(production
           ? { "Strict-Transport-Security": "max-age=31536000" }
           : {}),

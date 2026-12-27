@@ -23,7 +23,6 @@ Object.assign(process.env, {
   PUBLIC_ORIGIN: origin,
   ORGANIZER_PASSWORD: "",
   CONTACT_EMAIL: "test@example.org",
-  GOOGLE_CLIENT_ID: "123456789-synthetic.apps.googleusercontent.com",
 });
 const { backup, restore } = await import("./backups.mjs");
 let server;
@@ -70,7 +69,18 @@ try {
   await start(data);
   assert.equal((await request("/")).status, 200);
   assert.equal((await request("/api/login", {})).status, 404);
-  assert.ok((await valid("/api/account")).googleEnabled);
+  assert.deepEqual(await valid("/api/account"), {
+    username: null,
+    expires: null,
+  });
+  for (const path of ["/api/account/google/start", "/api/account/google"]) {
+    assert.equal((await request(path, {})).status, 404);
+  }
+  const checker = await request("/checker");
+  assert.doesNotMatch(
+    checker.headers.get("content-security-policy"),
+    /accounts\.google\.com/,
+  );
   assert.equal((await request("/api/metrics")).status, 404);
   assert.equal((await request("/api/errors", { url: "secret" })).status, 400);
   assert.equal((await request("/api/errors", "ui_failure")).status, 202);

@@ -157,8 +157,6 @@ async function handle(req, res) {
       [
         "/api/account",
         "/api/account/login",
-        "/api/account/google/start",
-        "/api/account/google",
         "/api/account/register",
         "/api/account/logout",
       ].includes(path)

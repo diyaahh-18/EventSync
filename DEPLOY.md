@@ -37,14 +37,14 @@ Compose validation checks interpolation and syntax. The example placeholders del
 ## Configure the future host
 
 1. Prepare one Linux host with durable storage, encrypted disks and a restricted operator account. Run one application replica per volume. Back up the encryption key in a separate secret store. Restrict direct access to the Docker daemon.
-2. Copy `deploy.env.example` to `.env.production` with permissions 0600. Supply a bare production domain, a monitored support address and a Google OAuth **Web application** client ID. Generate each of BACKUP_KEY and METRICS_TOKEN independently using `openssl rand -hex 32`. Keep them out of source control. No Google client secret is used.
-3. Register the exact HTTPS origin in Google Auth Platform. Keep the app in testing until the consent screen, domain ownership, terms, privacy policy and support details are reviewed. Test with two authorized Google users in separate browsers. Check login, ownership isolation, logout and re-login. Move the audience to production only after approval and complete any verification required by Google.
+2. Copy `deploy.env.example` to `.env.production` with permissions 0600. Supply a bare production domain and a monitored support address. Generate each of BACKUP_KEY and METRICS_TOKEN independently using `openssl rand -hex 32`. Keep them out of source control.
+3. Register two test accounts with distinct usernames and passwords in separate browsers. Check login, ownership isolation, logout and re-login.
 4. Compose uses ACCESS_MODE=personal. The seeded examples are readable, Judge Demo is session-specific, and each private event requires its creator’s session. Local password registration remains available. If access must be invite-only, use a separate access policy or the optional organizer gate in [Operations](OPERATIONS.md) before exposing the service.
 5. Use the supplied Caddy configuration only on a host authorized to accept public traffic. It terminates TLS and rewrites X-Real-IP. Keep the Node port inaccessible from outside this isolated network. Do not enable TRUST_PROXY if untrusted clients can reach Node directly.
 
 ## Only after launch approval
 
-Provision DNS, inbound 80 and 443, outbound HTTPS for Google public keys and ACME, and persistent volumes. Run `docker compose --env-file .env.production up -d --build` on that host. Verify HTTPS, /api/health and the support contact. Check signs of startup failure with `docker compose --env-file .env.production logs --tail=50 app`. Do not remove volumes during an upgrade.
+Provision DNS, inbound 80 and 443, outbound HTTPS for ACME, and persistent volumes. Run `docker compose --env-file .env.production up -d --build` on that host. Verify HTTPS, /api/health and the support contact. Check signs of startup failure with `docker compose --env-file .env.production logs --tail=50 app`. Do not remove volumes during an upgrade.
 
 Use disposable events to test all four cards. Explicitly enable one attendee link. Scan the printed QR on a signed-out phone, confirm the venue changes at the same URL, revoke it and check the previous link returns 404. An archived event needs a new link even after restoration. QR URLs are bearer links. Offline QR copies contain plain text and cannot be recalled.
 

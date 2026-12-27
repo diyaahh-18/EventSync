@@ -3,9 +3,8 @@ import { promisify } from "node:util";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
-import { data, production, preview, googleClientId } from "./config.mjs";
+import { data, production, preview } from "./config.mjs";
 import { Failure, limit, input } from "./security.mjs";
-import { beginGoogle, verifyGoogle, cancelGoogle } from "./google.mjs";
 const dir = path.join(data, ".board.accounts");
 const derive = promisify(scrypt);
 const credentials = z
@@ -83,7 +82,6 @@ function setCookie(res, value, age) {
   res.appendHeader("Set-Cookie", header);
 }
 export function clearPersonal(req, res) {
-  cancelGoogle(req, res);
   sessions.delete(key(req));
   setCookie(res, "", 0);
 }
@@ -115,24 +113,9 @@ export async function account(req, res, route) {
   if (route === "/api/account" && req.method === "GET") {
     const session = identity(req);
     return {
-      username: session?.email ?? session?.username ?? null,
-      googleEnabled: Boolean(googleClientId),
-      googleSetup: !production && !googleClientId,
+      username: session?.username ?? null,
       expires: session?.until ?? null,
     };
-  }
-  if (route === "/api/account/google/start") {
-    limit(req, "google-start", 24);
-    z.object({})
-      .strict()
-      .parse(await input(req));
-    return beginGoogle(req, res);
-  }
-  if (route === "/api/account/google") {
-    limit(req, "personal", 12);
-    const user = await verifyGoogle(req, res, await input(req, 9000));
-    issue(req, res, user);
-    return { username: user.email };
   }
   const body = await input(req);
   if (route === "/api/account/logout") {
@@ -144,7 +127,6 @@ export async function account(req, res, route) {
     route === "/api/account/register"
       ? await registerAccount(body)
       : await authenticate(body);
-  cancelGoogle(req, res);
   issue(req, res, user);
   return { username: user.username };
 }

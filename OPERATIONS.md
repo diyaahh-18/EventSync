@@ -63,7 +63,6 @@ Node loads .env when present. Existing environment values take precedence. Copy 
 | --- | --- |
 | NODE_ENV | development by default. Set exactly production to enable organizer authentication, HTTPS origin checks, HSTS and production limits. |
 | ORGANIZER_PASSWORD | Required only for gated production. Use a unique random secret with 32–256 non-whitespace characters, for example the output of openssl rand -hex 32. Rotate by replacing the secret and restarting. |
-| GOOGLE_CLIENT_ID | Optional public Google OAuth Web client ID. Enables Sign in with Google for personal workspaces. No OAuth client secret or redirect URI is used. |
 | PUBLIC_ORIGIN | Required in production. Exact HTTPS site origin without a trailing slash or path. Development defaults to the local URL. Used for same-origin checks and metadata. |
 | CONTACT_EMAIL | Production support mailbox. Required in production and visible on /contact. |
 | HOST | 127.0.0.1 by default. Production containers listen on 0.0.0.0 inside the container. |
@@ -87,7 +86,7 @@ Node loads .env when present. Existing environment values take precedence. Copy 
 
 ## Deployment
 
-Use [DEPLOY.md](DEPLOY.md) for private preflight, the future Caddy and Compose deployment, Google audience checks, metrics and a restore drill. [LAUNCH.md](LAUNCH.md) lists remaining checks. No public deployment is required for local testing.
+Use [DEPLOY.md](DEPLOY.md) for private preflight, the future Caddy and Compose deployment, metrics and a restore drill. [LAUNCH.md](LAUNCH.md) lists remaining checks. No public deployment is required for local testing.
 
 ## Verification
 
@@ -98,19 +97,6 @@ npm test runs the real ID-only recovery test and production HTTP controls on tem
 For the full suite install Python 3, Pillow, Playwright, DejaVu Sans and Chromium. Set CHROMIUM to the browser executable when it is outside /usr/bin/chromium. Run npm run verify. This starts disposable local services on ports 4201–4205. Install zxing-cpp and set DECODE_QR=1 to test live and offline QR decoding, including an additional service on 4205. Do not point browser.py or ISOLATED=1 tests at live data. The workflow in .github/workflows/verify.yml runs verification and builds the image. It does not deploy.
 
 Automated axe checks cover the seeded dashboard. Manual screen-reader testing, real-device checks, production load tests and field Core Web Vitals remain launch tasks. Each process holds board data in memory and returns complete event histories. The app caps active demo sessions and board revisions. Before moving to multiple writers or tenants, add shared rate limits, transactional coordination, paginated reads and a supported durable shared Blackboard service. Never run multiple replicas against independent copies of the same event.
-
-## Google sign-in for personal accounts
-
-1. In [Google Auth Platform](https://console.cloud.google.com/auth/clients), select a project, finish Branding and Audience, and add test users if your external app is in testing.
-2. Under Clients, create a Web application client. Add the **exact dashboard origin** under Authorized JavaScript origins, including a non-default port. Use `http://127.0.0.1:4173` for local development. For a Cloud preview, copy the origin from **Sign in → Set up Google sign-in**. Leave redirect URIs empty for this popup flow.
-3. Add `GOOGLE_CLIENT_ID=your-web-client-id.apps.googleusercontent.com` to the server's existing `.env` or deployment configuration. Use the entire client ID from Google. Keep the client secret out of the app. Restart the server, open **Sign in** and select **Continue with Google**. Open the dashboard in a standalone browser tab and allow popups. Origin changes can take time to propagate.
-4. Verify with an authorized Google account. Create a synthetic event, sign out and sign back in with that account. Verify that a second Google account cannot see the event. If Google is unavailable, existing password accounts remain usable.
-
-Google login creates a separate personal workspace on first use. It does not link existing password accounts, bypass the production organizer gate or change the Cloud preview access policy. EventSync loads Google Identity Services on demand in the account dialog. The server needs HTTPS access to Google's public signing keys at `www.googleapis.com/oauth2/v3/certs`. It validates the signature, issuer, client, token age, verified email and a one-time browser challenge. Event ownership uses a stable Google subject hash. The email is held in the one-hour session and the board records “Google organizer”. EventSync does not request access to Gmail, Drive or Calendar.
-
-`npm test` verifies the Google identity checks with ephemeral keys and simulated tokens. A live account test requires a registered client ID.
-
-Run `python google_button_test.py` against a running local preview with Google enabled to check the real Google button on desktop and mobile. This optional check downloads the Google SDK and tests the initial button with and without its stylesheet. It does not sign anyone in. If the SDK changes, review its new CSS before refreshing the two CSP hashes in security.mjs.
 
 ## Managing multiple events
 

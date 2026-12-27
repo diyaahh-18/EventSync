@@ -38,10 +38,3 @@ if (
   );
 if (!production && host !== "127.0.0.1")
   throw Error("Development requires loopback");
-
-export const googleClientId = env.GOOGLE_CLIENT_ID?.trim() || "";
-if (
-  googleClientId &&
-  !/^[0-9]+-[a-z0-9_-]+\.apps\.googleusercontent\.com$/i.test(googleClientId)
-)
-  throw Error("GOOGLE_CLIENT_ID must be a Google OAuth Web client ID");

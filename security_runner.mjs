@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-const tests = ["production_test.mjs", "google_test.mjs", "launch_test.mjs"];
+const tests = ["production_test.mjs", "launch_test.mjs"];
 if (process.argv.includes("--all"))
   tests.unshift("test.mjs", "archive_test.mjs");
 const root = await mkdtemp(join(tmpdir(), "eventsync-checks-"));
