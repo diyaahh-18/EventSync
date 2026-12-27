@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
+  "buildCommand": "node vercel-site/build.mjs",
+  "outputDirectory": "vercel-site/dist"
+}

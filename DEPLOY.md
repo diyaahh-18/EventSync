@@ -1,5 +1,17 @@
 # EventSync deployment and recovery
 
+## Vercel preview
+
+The Vercel configuration builds a static site from `vercel-site/build.mjs`.
+It includes the interactive Pulse Fest demo and a text invite checker that
+runs entirely in the browser. Run `npm ci --ignore-scripts` followed by
+`node vercel-site/build.mjs` to generate `vercel-site/dist`.
+
+The preview does not provide accounts, persistent Irys history, poster
+uploads, or live sharing. The full organizer workspace still requires the
+persistent Node deployment described below. The Vercel build leaves the
+local server and Docker workflow unchanged.
+
 This package starts with empty storage. It excludes preview credentials, accounts, approvals and private posters. The private preview and the synthetic Pulse Fest replica are separate from this deployment. No DNS changes, audience changes or public deployment are part of preparing these files.
 
 ## Private preflight

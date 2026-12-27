@@ -1,0 +1,61 @@
+.simple-page {
+  max-width: 800px;
+  min-height: 70vh;
+  padding-top: 55px;
+  padding-bottom: 70px;
+}
+.simple-page h1 {
+  font-size: clamp(42px, 8vw, 80px);
+  line-height: 1.05;
+  margin: 18px 0;
+}
+.simple-page p,
+.simple-page li {
+  line-height: 1.6;
+}
+.simple-nav,
+#checker fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+#checker {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+}
+#checker fieldset,
+#result {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+#checker label {
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+  flex: 1;
+}
+#checker input,
+#checker textarea {
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #b9a6ad;
+  border-radius: 8px;
+  padding: 10px;
+  min-width: 0;
+}
+#checker button {
+  justify-self: start;
+}
+#result {
+  margin-top: 24px;
+  background: white;
+}
+@media (max-width: 650px) {
+  .simple-nav {
+    display: flex;
+    position: static;
+  }
+}
