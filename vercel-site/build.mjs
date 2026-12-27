@@ -2,7 +2,8 @@ import { presentation } from "../presentation.mjs";
 const origin = new URL(
   process.env.SITE_ORIGIN || "https://eventsync-snowy.vercel.app",
 ).origin;
-import { mkdir, copyFile, writeFile, rm } from "node:fs/promises";
+import { files } from "../assets.mjs";
+import { mkdir, copyFile, writeFile, rm, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { welcome } from "../welcome.mjs";
@@ -32,7 +33,13 @@ const assets = {
 for (const [name, source] of Object.entries(assets))
   await copyFile(join(root, source), join(out, name));
 
-const footer = `<footer class="wrap"><a class="logo" href="/"><img src="/eventsync.svg" width="43" height="43" alt="">EventSync</a><div><a href="/about">About</a><a href="/checker">Invite checker</a></div></footer>`;
+const enabled = Boolean(
+  process.env.SUPABASE_URL &&
+  process.env.SUPABASE_PUBLISHABLE_KEY &&
+  process.env.SUPABASE_SECRET_KEY,
+);
+const signIn = enabled ? '<a href="/workspace">Sign in</a>' : "";
+const footer = `<footer class="wrap"><a class="logo" href="/"><img src="/eventsync.svg" width="43" height="43" alt="">EventSync</a><div>${signIn}<a href="/about">About</a><a href="/checker">Invite checker</a></div></footer>`;
 const memory = `<section class="memory" id="memory"><div class="wrap">
 <div><div class="eyebrow">02 / Demo history</div><h2 tabindex="-1">Yesterday’s invite<br>arrives <em>today.</em></h2>
 <p>A volunteer forwards the old WhatsApp invite. The approved venue stays the same.</p>
@@ -58,7 +65,10 @@ let home = welcome(
     memory + "</main>",
   )
   .replace(/<footer class="wrap">[\s\S]*?<\/footer>/, footer)
-  .replace("Open workspace", "Open checker")
+  .replace(
+    'href="/checker">Open workspace',
+    enabled ? 'href="/workspace">Sign in' : 'href="/checker">Open checker',
+  )
   .replace(
     "EventSync catches outdated details on posters, websites, WhatsApp and email.",
     "EventSync helps spot outdated details in event announcements.",
@@ -78,7 +88,7 @@ const shell = (
 ${presentation(origin, route, title + " | EventSync", description)}<link rel="icon" href="/eventsync.svg">
 <link rel="stylesheet" href="/welcome.css"><link rel="stylesheet" href="/checker.css"></head>
 <body class="simple"><header><div class="wrap bar"><a class="logo" href="/"><img src="/eventsync.svg" width="43" height="43" alt="">EventSync</a>
-<nav class="simple-nav" aria-label="Main"><a href="/">Home</a><a href="/checker">Checker</a><a href="/about">About</a></nav></div></header>
+<nav class="simple-nav" aria-label="Main"><a href="/">Home</a><a href="/checker">Checker</a><a href="/about">About</a>${signIn}</nav></div></header>
 <main class="wrap simple-page">${content}</main>${footer}${scripts}</body></html>`;
 await writeFile(
   join(out, "checker", "index.html"),
@@ -108,7 +118,7 @@ await writeFile(
     `
 <div class="eyebrow">About EventSync</div><h1>Keep invites in sync.</h1>
 <p>EventSync helps organizers compare event announcements with approved venue, date and time details.</p>
-<p>This website offers a synthetic interactive demo and a browser-only text checker. The full organizer workspace, persistent Irys history, accounts and poster tools are available in the locally hosted server version.</p>
+<p>This website offers a synthetic interactive demo and a browser-only text checker. ${enabled ? "Sign in with email and password to manage private events and review Irys Blackboard history." : "Run the server locally for organizer accounts and poster tools."}</p>
 <a class="btn" href="/#how">Try the demo →</a> <a class="btn alt" href="/checker">Check an invite →</a>`,
   ),
 );
@@ -121,3 +131,44 @@ await writeFile(
     '<h1>Page not found</h1><p>Check the address or return to the demo.</p><a class="btn" href="/">Return home</a>',
   ),
 );
+await mkdir(join(out, "workspace"), { recursive: true });
+let workspace = shell(
+  "/workspace",
+  "Organizer workspace",
+  "Private organizer workspace.",
+  '<h1>Workspace unavailable</h1><p>Hosted accounts have not been configured yet. You can still check an invitation without saving it.</p><a class="btn" href="/checker">Check an invite</a>',
+);
+if (enabled) {
+  const template = await readFile(join(root, "index.html"), "utf8");
+  workspace = template
+    .replace(
+      /<title>.*?<\/title>/,
+      presentation(
+        origin,
+        "/workspace",
+        "Your events | EventSync",
+        "Sign in to verify private event announcements.",
+      ) +
+        '<meta name="robots" content="noindex,nofollow"><script defer src="/workspace.js"></script>',
+    )
+    .replace("<header>", '<body class="focused"><header>')
+    .replace("href=style.css", 'href="/style.css"')
+    .replaceAll("<script src=", "<script defer src=/")
+    .replace("Connecting to Irys Blackboard…", "Opening workspace…");
+  await copyFile(
+    join(root, "vercel-site/workspace.js"),
+    join(out, "workspace.js"),
+  );
+  for (const [url, source] of Object.entries(files)) {
+    if (
+      !workspace.includes(url) &&
+      !url.startsWith("/ocr/") &&
+      !["/scanner.js", "/zip.js", "/space.woff2"].includes(url)
+    )
+      continue;
+    if (url.startsWith("/ocr/"))
+      await mkdir(join(out, "ocr"), { recursive: true });
+    await copyFile(join(root, source), join(out, url));
+  }
+}
+await writeFile(join(out, "workspace/index.html"), workspace);

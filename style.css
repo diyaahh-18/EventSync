@@ -4207,3 +4207,31 @@ button.primary {
     font-size: 14px;
   }
 }
+.workspaceIntro {
+  max-width: 34rem;
+  margin: clamp(24px, 8vh, 84px) auto;
+}
+.workspaceIntro h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  margin: 12px 0;
+}
+.workspaceIntro p {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.workspaceIntro button {
+  margin: 8px 8px 8px 0;
+  min-height: 44px;
+}
+.workspaceIntro label {
+  display: grid;
+  gap: 5px;
+  margin: 14px 0;
+}
+.workspaceIntro input {
+  width: 100%;
+  min-height: 46px;
+}
+.workspaceIntro [role="alert"] {
+  color: var(--danger);
+}

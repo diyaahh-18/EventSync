@@ -2,5 +2,64 @@
   "framework": null,
   "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
   "buildCommand": "node vercel-site/build.mjs",
-  "outputDirectory": "vercel-site/dist"
+  "outputDirectory": "vercel-site/dist",
+  "rewrites": [
+    {
+      "source": "/api",
+      "destination": "/api/cloud?op=board"
+    },
+    {
+      "source": "/api/events",
+      "destination": "/api/cloud?op=events"
+    },
+    {
+      "source": "/api/account",
+      "destination": "/api/cloud?op=account"
+    },
+    {
+      "source": "/api/account/login",
+      "destination": "/api/cloud?op=account/login"
+    },
+    {
+      "source": "/api/account/register",
+      "destination": "/api/cloud?op=account/register"
+    },
+    {
+      "source": "/api/account/logout",
+      "destination": "/api/cloud?op=account/logout"
+    },
+    {
+      "source": "/api/history",
+      "destination": "/api/cloud?op=history"
+    },
+    {
+      "source": "/api/current",
+      "destination": "/api/cloud?op=current"
+    },
+    {
+      "source": "/api/poster",
+      "destination": "/api/cloud?op=poster"
+    }
+  ],
+  "functions": {
+    "api/cloud.mjs": {
+      "maxDuration": 30,
+      "includeFiles": "{hosted/worker.mjs,board.mjs,config.mjs,evidence.js,history-codec.mjs,schemas.mjs,security.mjs,ledger-*.mjs,node_modules/**}"
+    }
+  },
+  "headers": [
+    {
+      "source": "/workspace/:path*",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ]
 }

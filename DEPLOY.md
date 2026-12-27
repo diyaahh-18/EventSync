@@ -12,10 +12,46 @@ After building, run `python vercel-site/test_ui.py` with the Playwright
 prerequisites in [Operations](OPERATIONS.md). It starts a temporary loopback
 server and checks both the content and the interactive flows.
 
-The preview does not provide accounts, persistent Irys history, poster
-uploads, or live sharing. The full organizer workspace still requires the
-persistent Node deployment described below. The Vercel build leaves the
-local server and Docker workflow unchanged.
+### Optional hosted sign-in with Supabase
+
+The public demo and browser-only checker run without credentials. Adding the
+following configuration enables the private workspace at `/workspace`.
+
+1. Create a **dedicated** Supabase Free project. Use the SQL Editor to run
+   [hosted/schema.sql](hosted/schema.sql) once. It creates the boards table
+   and a private poster bucket. Do not add public Storage policies.
+2. Under Authentication, enable Email and set Site URL to
+   `https://eventsync-snowy.vercel.app/workspace` or your equivalent.
+   Configure SMTP before inviting external users. The default email service
+   restricts delivery to authorized project team addresses.
+3. In Vercel → EventSync → Settings → Environment Variables, add
+   `SUPABASE_URL` (project HTTPS origin without a trailing slash),
+   `SUPABASE_PUBLISHABLE_KEY` (sb_publishable_…) and
+   `SUPABASE_SECRET_KEY` (sb_secret_…, mark Sensitive) for Production.
+   Get both keys from Supabase project settings. Never commit them or put
+   them in browser code. Keep production secrets out of preview deployments.
+4. Redeploy the main branch. Open the homepage and choose **Sign in**.
+   Register a test address, confirm it, create a synthetic event and upload a
+   test poster. Reopen it after signing out and signing back in. Check with a
+   second account that the first event is absent and its URL returns 404.
+
+Hosted accounts use email and password. Local username accounts and data stay
+separate. Supabase verifies the user on each request. Only the server can
+access the database and private bucket. The function scopes reads and writes
+to the verified user ID and conditionally updates the previous revision.
+Each read restores a private snapshot into a temporary directory and runs the
+official Blackboard MCP. A failure returns an error instead of a successful
+verification. The public demo remains synthetic. Live attendee sharing is
+available only on the standalone Node deployment.
+
+Run `node hosted/test.mjs` to check the API with a simulated Supabase HTTP
+service and the real MCP. This does not test a live database or email delivery.
+The hosted version has a 2 MiB poster limit and a snapshot size guard.
+Rate limits are per function instance. Monitor project usage and configure
+provider limits before inviting a large audience. Ensure backups and review
+orphaned poster objects after interrupted uploads. Free quotas can change.
+
+## Standalone Node deployment
 
 This package starts with empty storage. It excludes preview credentials, accounts, approvals and private posters. The private preview and the synthetic Pulse Fest replica are separate from this deployment. No DNS changes, audience changes or public deployment are part of preparing these files.
 

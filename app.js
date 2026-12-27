@@ -81,8 +81,8 @@ async function sync(action, params = {}) {
           body: JSON.stringify({
             action,
             ...params,
-            id: s.id,
-            revision: s.revision,
+            id: s?.id ?? "00000000",
+            revision: s?.revision ?? 1,
           }),
         }
       : {};
@@ -90,7 +90,7 @@ async function sync(action, params = {}) {
     // Reuse the original revision so stale writes still fail.
     let r = await fetch(url, options);
     for (const delay of [120, 250, 450, 850]) {
-      if (r.status !== 409) break;
+      if (r.status !== 409 || action === "create") break;
       const current = await fetch(endpoint());
       if (!current.ok) break;
       const latest = await current.json();
@@ -104,6 +104,7 @@ async function sync(action, params = {}) {
     }
     if (r.status === 409) {
       modal.close();
+      if (action === "create") return toast("Please retry creating the event.");
       toast("Board changed. Review the latest details.");
       return sync();
     }
@@ -113,6 +114,7 @@ async function sync(action, params = {}) {
     }
     if (r.status === 404 && selectedEvent && !judge) {
       selectEvent("");
+      if (window.hostedWorkspace) return location.reload();
       return sync();
     }
     if (!r.ok && (params.poster || action === "check") && modal.open) {
@@ -528,21 +530,23 @@ if (focused) {
   main.innerHTML =
     '<div class="waiting" aria-live="polite">Loading approved details…</div>';
 }
-sync().then(() => {
-  if (!focused || !s) return;
-  const entry = location.hash;
-  if (entry) history.replaceState(null, "", location.pathname);
-  if (entry === "#ai") ($("#tryContext") || $("#quickDemo"))?.click();
-  if (entry === "#draft") $("#startCheck")?.click();
-  if (entry === "#account") accountDialog();
-  if (entry === "#create") actions.create();
-  if (entry === "#replay") replayMemory(s);
-  if (s.checks && /^#check[0-3]$/.test(entry))
-    openChannel(Number(entry.at(-1)));
-  if (entry === "#poster") preview(0);
-  if (entry === "#review") $("#reviewChanges").click();
-  if (entry === "#brief") projectBrief();
-  if (entry === "#demo") $("#quickDemo")?.click();
-  if (entry === "#qr") $("#openLive")?.click();
-  if (entry === "#pack") $("#exportLive")?.click();
-});
+if (window.hostedWorkspace) window.hostedWorkspace();
+else
+  sync().then(() => {
+    if (!focused || !s) return;
+    const entry = location.hash;
+    if (entry) history.replaceState(null, "", location.pathname);
+    if (entry === "#ai") ($("#tryContext") || $("#quickDemo"))?.click();
+    if (entry === "#draft") $("#startCheck")?.click();
+    if (entry === "#account") accountDialog();
+    if (entry === "#create") actions.create();
+    if (entry === "#replay") replayMemory(s);
+    if (s.checks && /^#check[0-3]$/.test(entry))
+      openChannel(Number(entry.at(-1)));
+    if (entry === "#poster") preview(0);
+    if (entry === "#review") $("#reviewChanges").click();
+    if (entry === "#brief") projectBrief();
+    if (entry === "#demo") $("#quickDemo")?.click();
+    if (entry === "#qr") $("#openLive")?.click();
+    if (entry === "#pack") $("#exportLive")?.click();
+  });

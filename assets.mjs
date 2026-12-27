@@ -1,4 +1,4 @@
-const files = {
+export const files = {
   "/welcome.css": "welcome.css",
   "/welcome.js": "welcome.js",
   "/fraunces.woff2":

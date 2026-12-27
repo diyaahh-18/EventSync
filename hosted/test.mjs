@@ -1,0 +1,133 @@
+// Supabase HTTP contract fixture. All board operations use the actual local MCP.
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import handler from "../api/cloud.mjs";
+const host = "https://example.supabase.co";
+const origin = "https://example.org";
+Object.assign(process.env, {
+  SUPABASE_URL: host,
+  SUPABASE_PUBLISHABLE_KEY: "fixture",
+  SUPABASE_SECRET_KEY: "server-fixture",
+  SITE_ORIGIN: origin,
+});
+const users = new Map(),
+  rows = [],
+  objects = new Map();
+globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
+  const { origin: base, pathname, searchParams: q } = new URL(url);
+  assert.equal(base, host);
+  const auth = pathname.startsWith("/auth/");
+  assert.equal(headers.apikey, auth ? "fixture" : "server-fixture");
+  if (auth) {
+    if (pathname.endsWith("/user"))
+      return Response.json(users.get(headers.Authorization) || null);
+    const { email } = JSON.parse(body);
+    const token =
+      "t." +
+      Buffer.from(
+        JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }),
+      ).toString("base64url") +
+      "." +
+      randomUUID();
+    users.set("Bearer " + token, { email, id: randomUUID() });
+    return Response.json({ access_token: token, expires_in: 3600 });
+  }
+  if (pathname.startsWith("/storage/")) {
+    if (method === "POST") objects.set(pathname, body);
+    if (method === "DELETE") objects.delete(pathname);
+    return new Response(objects.get(pathname));
+  }
+  assert.equal(pathname, "/rest/v1/eventsync_boards");
+  if (method === "POST") {
+    rows.push(JSON.parse(body));
+    return Response.json([{}]);
+  }
+  const found = rows.filter((row) =>
+    ["id", "owner", "revision"].every(
+      (k) => !q.has(k) || q.get(k) === "eq." + row[k],
+    ),
+  );
+  if (method === "PATCH")
+    found.forEach((row) => Object.assign(row, JSON.parse(body)));
+  return Response.json(
+    found.map((row) =>
+      Object.fromEntries(
+        q
+          .get("select")
+          ?.split(",")
+          .map((k) => [k, row[k]]) || [],
+      ),
+    ),
+  );
+};
+async function run(op, cookie = "", event, body, status = 200) {
+  const req = {
+    method: body ? "POST" : "GET",
+    query: { op, event },
+    body,
+    headers: { origin, cookie, "content-type": "application/json" },
+  };
+  const headers = {};
+  let result;
+  const res = {
+    statusCode: 200,
+    setHeader: (k, v) => (headers[k] = v),
+    end: (v) => (result = Buffer.isBuffer(v) ? v : JSON.parse(v)),
+  };
+  await handler(req, res);
+  assert.equal(res.statusCode, status, JSON.stringify(result)?.slice(0, 130));
+  return headers["Set-Cookie"] || result;
+}
+const signup = (name) =>
+  run("account/register", "", null, {
+    username: name + "@example.org",
+    password: randomUUID(),
+  });
+const owner = await signup("one"),
+  other = await signup("two");
+assert.match(owner, /Secure; HttpOnly; SameSite=Strict/);
+const details = { venue: "North Lawn", date: "2027-10-24", time: "18:00" };
+const profile = {
+  name: "Test festival",
+  organizer: "Student union",
+  description: "",
+  contact: "",
+};
+const poster = "UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA";
+const { id, revision } = await run("events", owner, null, {
+  action: "create",
+  id: "00000000",
+  revision: 1,
+  details,
+  profile,
+  poster,
+  samples: details,
+});
+assert.deepEqual(await run("events", other), []);
+await run("board", other, id, null, 404);
+await run("poster", other, id, null, 404);
+await run("board", "", id, null, 401);
+assert.equal((await run("poster", owner, id)).toString("base64"), poster);
+const update = {
+  id,
+  revision,
+  action: "manage",
+  profile,
+  details: { ...details, venue: "Central Arena" },
+};
+const current = await run("board", owner, id, update);
+await run("board", owner, id, update, 409);
+await run("board", owner, id, {
+  id,
+  revision: current.revision,
+  action: "check",
+  index: 2,
+  samples: details,
+});
+const again = await run("board", owner, id);
+assert.equal(again.approved.venue, "Central Arena");
+assert.equal(again.cards[2].venue, "North Lawn");
+assert.equal(again.events.length, 4);
+process.stdout.write(
+  "PASS simulated Supabase HTTP, owner isolation, private poster, stale write, real MCP fresh reads and late invitation\n",
+);

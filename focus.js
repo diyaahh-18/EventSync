@@ -1,4 +1,6 @@
-const focused = ["/", "/checker"].includes(location.pathname);
+const focused =
+  Boolean(window.hostedWorkspace) ||
+  ["/", "/checker"].includes(location.pathname);
 let draftBoard,
   pendingCheck,
   checkVersion = 0;
@@ -102,7 +104,12 @@ function renderFocus() {
     $("#result").scrollIntoView({ block: "start" });
   };
   input.oninput = () => queueCheck(350);
-  $("#quickDemo").onclick = quickDemo;
+  if (window.hostedWorkspace) {
+    $("#quickDemo").remove();
+    $("#brief").remove();
+    $(".footnote span:nth-child(2)").textContent =
+      "Private event · Nothing is published";
+  } else $("#quickDemo").onclick = quickDemo;
   $("#tryDemo").onclick = () => {
     const run = () => {
       modal.close();

@@ -26,7 +26,7 @@ function liveTools() {
  <div class=liveBar>
  <button id=reviewChanges aria-expanded=false aria-controls=changeReview>${ic("grid")} Review changes</button>
  <button id=historyLive>${ic("history")} Change history</button>
- ${s.archived ? "" : `${s.checks ? "" : `<button id=exportLive>${ic("copy")} Correction pack</button>`}<button id=openLive>${ic(liveToken() ? "qr" : "lock")} Attendee QR${liveToken() ? "" : " · Private"}</button>`}
+ ${s.archived ? "" : `${s.checks ? "" : `<button id=exportLive>${ic("copy")} Correction pack</button>`}${window.hostedWorkspace ? "" : `<button id=openLive>${ic(liveToken() ? "qr" : "lock")} Attendee QR${liveToken() ? "" : " · Private"}</button>`}`}
 </div><section id=changeReview aria-labelledby=reviewTitle hidden></section>`;
 }
 function bindLive() {
