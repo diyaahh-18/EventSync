@@ -1,0 +1,210 @@
+{
+  "synthetic": true,
+  "text": "Rain update! We moved from North Lawn to Central Arena for tonight's show.",
+  "histories": [
+    {
+      "board": "7437ddf4",
+      "decision": {
+        "choice": "Central Arena",
+        "other": "North Lawn",
+        "approved": "Central Arena",
+        "entry": "e2",
+        "status": "consistent"
+      },
+      "late": "North Lawn",
+      "lastEntry": "e7",
+      "verifiedFullRecovery": true
+    },
+    {
+      "board": "9ee346ba",
+      "decision": {
+        "choice": "Central Arena",
+        "other": "North Lawn",
+        "approved": "North Lawn",
+        "entry": "e10",
+        "status": "conflict"
+      },
+      "late": "North Lawn",
+      "lastEntry": "e11",
+      "verifiedFullRecovery": true
+    }
+  ],
+  "metrics": {
+    "correct": 20,
+    "total": 24,
+    "correctDirectional": 12,
+    "wrongDirection": 0,
+    "deferredDirectional": 4,
+    "deferredAmbiguous": 8
+  },
+  "rows": [
+    {
+      "text": "Rain update! We moved from North Lawn to Central Arena for tonight's show.",
+      "expected": "Central Arena",
+      "suggestion": "Central Arena",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "The team switched from Central Arena to North Lawn this morning.",
+      "expected": "North Lawn",
+      "suggestion": "North Lawn",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Our meet moved to North Lawn from Central Arena last night.",
+      "expected": "North Lawn",
+      "suggestion": "North Lawn",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "The keynote shifted to Central Arena from North Lawn yesterday.",
+      "expected": "Central Arena",
+      "suggestion": "Central Arena",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Please use Central Arena instead of North Lawn today.",
+      "expected": "Central Arena",
+      "suggestion": "Central Arena",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Join us at North Lawn rather than Central Arena tonight.",
+      "expected": "North Lawn",
+      "suggestion": "North Lawn",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Old venue: North Lawn. Final venue: Central Arena.",
+      "expected": "Central Arena",
+      "suggestion": "Central Arena",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "New venue: North Lawn. Previously at Central Arena.",
+      "expected": "North Lawn",
+      "suggestion": "North Lawn",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Don't go to North Lawn. Head to Central Arena.",
+      "expected": "Central Arena",
+      "suggestion": null,
+      "correct": false,
+      "mentions": 2
+    },
+    {
+      "text": "Central Arena is closed. North Lawn is confirmed.",
+      "expected": "North Lawn",
+      "suggestion": "North Lawn",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Doors open at Central Arena, not North Lawn.",
+      "expected": "Central Arena",
+      "suggestion": "Central Arena",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Skip Central Arena. Meet at North Lawn for registration.",
+      "expected": "North Lawn",
+      "suggestion": "North Lawn",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "North Lawn is no longer available. Please report to Central Arena.",
+      "expected": "Central Arena",
+      "suggestion": null,
+      "correct": false,
+      "mentions": 2
+    },
+    {
+      "text": "Forget North Lawn. Everyone should gather in Central Arena.",
+      "expected": "Central Arena",
+      "suggestion": null,
+      "correct": false,
+      "mentions": 2
+    },
+    {
+      "text": "No longer at Central Arena. We are now at North Lawn.",
+      "expected": "North Lawn",
+      "suggestion": "North Lawn",
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Central Arena is the backup. We are staying at North Lawn.",
+      "expected": "North Lawn",
+      "suggestion": null,
+      "correct": false,
+      "mentions": 2
+    },
+    {
+      "text": "North Lawn or Central Arena?",
+      "expected": null,
+      "suggestion": null,
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "North Lawn and Central Arena",
+      "expected": null,
+      "suggestion": null,
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Choose either Central Arena or North Lawn.",
+      "expected": null,
+      "suggestion": null,
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "Venue pending. Could move from Central Arena to North Lawn.",
+      "expected": null,
+      "suggestion": null,
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "If it rains, we move from North Lawn to Central Arena.",
+      "expected": null,
+      "suggestion": null,
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "North Lawn for breakfast. Central Arena for dinner.",
+      "expected": null,
+      "suggestion": null,
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "North Lawn and Central Arena are both confirmed.",
+      "expected": null,
+      "suggestion": null,
+      "correct": true,
+      "mentions": 2
+    },
+    {
+      "text": "We might shift from Central Arena to North Lawn.",
+      "expected": null,
+      "suggestion": null,
+      "correct": true,
+      "mentions": 2
+    }
+  ]
+}

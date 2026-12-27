@@ -1,0 +1,9 @@
+{$EVENTSYNC_DOMAIN} {
+    encode zstd gzip
+    request_body {
+        max_size 3MB
+    }
+    reverse_proxy app:4173 {
+        header_up X-Real-IP {remote_host}
+    }
+}

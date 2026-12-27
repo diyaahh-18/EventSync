@@ -1,0 +1,26 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: npm run audit:security
+      - run: pip install playwright Pillow zxing-cpp
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          export CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; print(sync_playwright().start().chromium.executable_path)')"
+          DECODE_QR=1 npm run verify
+      - run: docker compose --env-file deploy.env.example config -q
+      - run: docker build -t eventsync:ci .

@@ -1,0 +1,242 @@
+[
+  {
+    "width": 1360,
+    "route": "/",
+    "ready": 1638,
+    "lcp": 1288,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 1360,
+    "route": "/",
+    "ready": 1293.1000000014901,
+    "lcp": 1036,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 1360,
+    "route": "/",
+    "ready": 1092,
+    "lcp": 660,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 1360,
+    "route": "/",
+    "ready": 1161.699999999255,
+    "lcp": 968,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 1360,
+    "route": "/",
+    "ready": 1096.5,
+    "lcp": 996,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 1360,
+    "route": "/checker",
+    "ready": 1219.7999999970198,
+    "lcp": 1116,
+    "cls": 0.00019014858538571138,
+    "bytes": 235100
+  },
+  {
+    "width": 1360,
+    "route": "/checker",
+    "ready": 1319.3999999985099,
+    "lcp": 1036,
+    "cls": 0,
+    "bytes": 235100
+  },
+  {
+    "width": 1360,
+    "route": "/checker",
+    "ready": 1827.0999999977648,
+    "lcp": 1628,
+    "cls": 0,
+    "bytes": 235100
+  },
+  {
+    "width": 1360,
+    "route": "/checker",
+    "ready": 1370.6000000014901,
+    "lcp": 1260,
+    "cls": 0.0005278603958884592,
+    "bytes": 235100
+  },
+  {
+    "width": 1360,
+    "route": "/checker",
+    "ready": 1292.9000000022352,
+    "lcp": 1152,
+    "cls": 0,
+    "bytes": 235100
+  },
+  {
+    "width": 1360,
+    "route": "/live/pulse",
+    "ready": 1108.199999999255,
+    "lcp": 904,
+    "cls": 0.00505460373785111,
+    "bytes": 107773
+  },
+  {
+    "width": 1360,
+    "route": "/live/pulse",
+    "ready": 820.2000000029802,
+    "lcp": 600,
+    "cls": 0.00505460373785111,
+    "bytes": 107773
+  },
+  {
+    "width": 1360,
+    "route": "/live/pulse",
+    "ready": 746.9000000022352,
+    "lcp": 620,
+    "cls": 0.00505460373785111,
+    "bytes": 107773
+  },
+  {
+    "width": 1360,
+    "route": "/live/pulse",
+    "ready": 864.1999999992549,
+    "lcp": 724,
+    "cls": 0.00505460373785111,
+    "bytes": 107773
+  },
+  {
+    "width": 1360,
+    "route": "/live/pulse",
+    "ready": 1210.1000000014901,
+    "lcp": 836,
+    "cls": 0.00505460373785111,
+    "bytes": 107773
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "ready": 1237.199999999255,
+    "lcp": 1036,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "ready": 1071.0999999977648,
+    "lcp": 724,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "ready": 1144,
+    "lcp": 836,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "ready": 1371,
+    "lcp": 1148,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "ready": 1263.8999999985099,
+    "lcp": 552,
+    "cls": 0,
+    "bytes": 40120
+  },
+  {
+    "width": 390,
+    "route": "/checker",
+    "ready": 1472.8999999985099,
+    "lcp": 1264,
+    "cls": 0.10469544849614053,
+    "bytes": 235100
+  },
+  {
+    "width": 390,
+    "route": "/checker",
+    "ready": 1489.699999999255,
+    "lcp": 1204,
+    "cls": 0.1033498784491172,
+    "bytes": 235100
+  },
+  {
+    "width": 390,
+    "route": "/checker",
+    "ready": 1311.300000000745,
+    "lcp": 1096,
+    "cls": 0.10459422234051992,
+    "bytes": 235100
+  },
+  {
+    "width": 390,
+    "route": "/checker",
+    "ready": 1448.199999999255,
+    "lcp": 1144,
+    "cls": 0.10298939934344778,
+    "bytes": 235100
+  },
+  {
+    "width": 390,
+    "route": "/checker",
+    "ready": 1433.5,
+    "lcp": 1296,
+    "cls": 0.10384753792919882,
+    "bytes": 235100
+  },
+  {
+    "width": 390,
+    "route": "/live/pulse",
+    "ready": 833,
+    "lcp": 384,
+    "cls": 0,
+    "bytes": 107773
+  },
+  {
+    "width": 390,
+    "route": "/live/pulse",
+    "ready": 877.8999999985099,
+    "lcp": 484,
+    "cls": 0,
+    "bytes": 107773
+  },
+  {
+    "width": 390,
+    "route": "/live/pulse",
+    "ready": 824,
+    "lcp": 428,
+    "cls": 0,
+    "bytes": 107773
+  },
+  {
+    "width": 390,
+    "route": "/live/pulse",
+    "ready": 1083,
+    "lcp": 516,
+    "cls": 0,
+    "bytes": 107773
+  },
+  {
+    "width": 390,
+    "route": "/live/pulse",
+    "ready": 937.6999999992549,
+    "lcp": 540,
+    "cls": 0,
+    "bytes": 107773
+  }
+]

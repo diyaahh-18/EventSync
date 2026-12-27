@@ -1,0 +1,3687 @@
+{
+  "summary": [
+    {
+      "route": "warm",
+      "clients": 1,
+      "codes": {
+        "200": 15
+      },
+      "ok_per_sec": 239.4,
+      "n": 15,
+      "median": 3.016,
+      "p95": 19.738,
+      "maximum": 19.738
+    },
+    {
+      "route": "/",
+      "clients": 1,
+      "codes": {
+        "200": 45
+      },
+      "ok_per_sec": 364.9,
+      "n": 45,
+      "median": 2.545,
+      "p95": 4.713,
+      "maximum": 5.612
+    },
+    {
+      "route": "/api",
+      "clients": 1,
+      "codes": {
+        "200": 45
+      },
+      "ok_per_sec": 365.8,
+      "n": 45,
+      "median": 2.567,
+      "p95": 5.291,
+      "maximum": 5.415
+    },
+    {
+      "route": "/api/live/pulse",
+      "clients": 1,
+      "codes": {
+        "200": 45
+      },
+      "ok_per_sec": 383.1,
+      "n": 45,
+      "median": 2.119,
+      "p95": 5.44,
+      "maximum": 5.772
+    },
+    {
+      "route": "/",
+      "clients": 5,
+      "codes": {
+        "200": 45
+      },
+      "ok_per_sec": 340.3,
+      "n": 45,
+      "median": 9.868,
+      "p95": 22.956,
+      "maximum": 26.053
+    },
+    {
+      "route": "/api",
+      "clients": 5,
+      "codes": {
+        "200": 45
+      },
+      "ok_per_sec": 330.8,
+      "n": 45,
+      "median": 10.22,
+      "p95": 31.011,
+      "maximum": 37.547
+    },
+    {
+      "route": "/api/live/pulse",
+      "clients": 5,
+      "codes": {
+        "200": 45
+      },
+      "ok_per_sec": 381.8,
+      "n": 45,
+      "median": 9.495,
+      "p95": 24.388,
+      "maximum": 34.791
+    },
+    {
+      "route": "/",
+      "clients": 15,
+      "codes": {
+        "200": 45
+      },
+      "ok_per_sec": 350.1,
+      "n": 45,
+      "median": 22.817,
+      "p95": 38.4,
+      "maximum": 41.757
+    },
+    {
+      "route": "/api",
+      "clients": 15,
+      "codes": {
+        "200": 45
+      },
+      "ok_per_sec": 418.8,
+      "n": 45,
+      "median": 23.563,
+      "p95": 33.239,
+      "maximum": 36.182
+    },
+    {
+      "route": "/api/live/pulse",
+      "clients": 15,
+      "codes": {
+        "200": 45
+      },
+      "ok_per_sec": 390.9,
+      "n": 45,
+      "median": 22.778,
+      "p95": 34.515,
+      "maximum": 35.658
+    },
+    {
+      "route": "same-IP burst",
+      "clients": 15,
+      "codes": {
+        "200": 60
+      },
+      "ok_per_sec": 395.7,
+      "n": 60,
+      "median": 18.441,
+      "p95": 91.104,
+      "maximum": 112.701
+    }
+  ],
+  "writes": {
+    "n": 20,
+    "median": 6.643,
+    "p95": 9.248,
+    "maximum": 10.283
+  },
+  "race": {
+    "200": 1,
+    "409": 7
+  },
+  "write_ms": [
+    7.295187999261543,
+    10.28330600092886,
+    6.677372999547515,
+    8.1932249959209,
+    5.4780540012870915,
+    6.60935600171797,
+    6.28001300356118,
+    3.692981001222506,
+    9.018752993142698,
+    7.174639998993371,
+    3.2158249960048124,
+    6.004920993291307,
+    9.248392998415511,
+    4.20366799517069,
+    5.221065999648999,
+    8.28874099534005,
+    6.946179993974511,
+    7.582739999634214,
+    5.395759995735716,
+    5.248973997368012
+  ],
+  "rows": [
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 19.73849099886138,
+      "bytes": 13454
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 2.162106000469066,
+      "bytes": 13454
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 3.13068999821553,
+      "bytes": 13454
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 3.953075996832922,
+      "bytes": 13454
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 2.8779470012523234,
+      "bytes": 13454
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 3.5510500019881874,
+      "bytes": 2448
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 3.520637001201976,
+      "bytes": 2448
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 1.8502960010664538,
+      "bytes": 2448
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 2.83308100188151,
+      "bytes": 2448
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 3.015577996848151,
+      "bytes": 2448
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 2.750913001364097,
+      "bytes": 153
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 1.5024809981696308,
+      "bytes": 153
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 3.348935002577491,
+      "bytes": 153
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 3.7015190027887,
+      "bytes": 153
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "status": 200,
+      "ms": 2.255731000332162,
+      "bytes": 153
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.7889949997188523,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.8835369996377267,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.7135549933300354,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.5451159963267855,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.1890499992878176,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 5.611681001028046,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.1272049964172766,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.3582210012828,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.3497299955342896,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.0388530028867535,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.4233170042862184,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.6459969996940345,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.7795970017905347,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.6305110038956627,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.3954420030349866,
+      "bytes": 13454
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.3893370016594417,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.953274000901729,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.9288859984953888,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.3975600013509393,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.5993939960026182,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.6558290046523325,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.3933109987410717,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.585294994583819,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.2390919946483336,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 3.8413560032495297,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.886593996663578,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.5455879984074272,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.5665680004749447,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 5.033059002016671,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 3.159396997943986,
+      "bytes": 2448
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.4422620044788346,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 5.771707998064812,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.3698420007131062,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.8723979956121184,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.2716860001091845,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.33469400316244,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 5.470652002259158,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.220123995153699,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.0755360019393265,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.4499330063699745,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.8795920006814413,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 4.588046998833306,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.4205510015017353,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 3.961244998208713,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.8927560013253242,
+      "bytes": 153
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 8.772834997216705,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 4.670137997891288,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 17.180640999868046,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 18.21112699690275,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 20.686355004727375,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 21.746287995483726,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 12.122570005885791,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 18.89439699880313,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 16.386019997298717,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 22.886283994012047,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 19.90576699608937,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 11.267731999396347,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 10.549092003202531,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 11.965395002334844,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 25.587222997273784,
+      "bytes": 13454
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 24.284220999106765,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 25.666421999630984,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 25.685934000648558,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 31.01064400107134,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 13.846002002537716,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 37.54729500360554,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 11.025027000869159,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 10.219780000625178,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 12.051834004523698,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 33.20583599997917,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 13.331499001651537,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 18.86329700209899,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 15.866693000134546,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 6.2252420029835775,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 6.791733001591638,
+      "bytes": 2448
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 7.221636005851906,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 9.390860002895351,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 13.753965002251789,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 11.863718005770352,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 22.1439110027859,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 13.674199006345589,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 10.533553999266587,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 9.599520999472588,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 8.176128001650795,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 8.266304001153912,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 9.226823000062723,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 34.79057199729141,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 6.710738001856953,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 2.574869999079965,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 4.137634998187423,
+      "bytes": 153
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 11.733735998859629,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 12.831005995394662,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 17.415793998225126,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 17.68445900233928,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 18.66122399951564,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 21.218611997028347,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 23.542814000393264,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 20.852205001574475,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 24.409604993707035,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 32.47687200200744,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 36.62501400685869,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 31.660246997489594,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 35.595635999925435,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 38.39962399797514,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 39.5918790018186,
+      "bytes": 13454
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 9.323698999651242,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 12.467825996282045,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 15.24519600206986,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 20.49754199833842,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 21.60692599863978,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 20.9149360016454,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 22.019827003532555,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 21.00125199649483,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 25.198573996021878,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 28.43076099816244,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 32.41176799929235,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 32.63437999703456,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 36.181555995426606,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 33.23888199520297,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 34.617161996720824,
+      "bytes": 2448
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 11.723263996827882,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 12.24784900114173,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 13.243850000435486,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 19.96654499816941,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 17.383106001943815,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 19.878899001923855,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 21.044330998847727,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 21.634700999129564,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 27.388148999307305,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 30.06962399376789,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 29.08525400562212,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 33.200902995304205,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 35.1420799997868,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 35.65796499606222,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 34.51460599899292,
+      "bytes": 153
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 5.3121140008443035,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 8.348294002644252,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 6.409387999156024,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 6.227448997378815,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 15.873429998464417,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 9.802715001569595,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 10.13290999981109,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 9.628997999243438,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 26.05311100342078,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 10.749897002824582,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 9.873602000880055,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 9.867863002000377,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 4.875311002251692,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 5.439830994873773,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 2.967565000290051,
+      "bytes": 13454
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 5.035073001636192,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 7.929767998575699,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 8.987366003566422,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 15.08697000099346,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 11.15923100587679,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 19.815415995253716,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 9.831752002355643,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 5.55869699746836,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 6.189154999447055,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 15.63445200008573,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 5.956306005828083,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 8.980343998700846,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 10.21444200159749,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 8.137078999425285,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 5.652113999531139,
+      "bytes": 2448
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 9.561345999827608,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 9.495482001511846,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 9.262554005545098,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 10.789220999868121,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 12.16482299787458,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 9.052347995748278,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 8.024723996641114,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 12.439367004844826,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 8.990741000161506,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 18.3266750027542,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 12.694799996097572,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 12.27689700317569,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 24.38801400421653,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 4.113659000722691,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 1.588257000548765,
+      "bytes": 153
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 10.194520000368357,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 10.936211998341605,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 13.205753006332088,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 14.517269999487326,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 16.312718005792703,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 19.354189003934152,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 20.609307000995614,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 21.112402995640878,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 22.817019002104644,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 23.568739998154342,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 29.41189199918881,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 33.26066199952038,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 32.16326600522734,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 34.112797999114264,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 34.7978170029819,
+      "bytes": 13454
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 12.43742200313136,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 12.367315997835249,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 13.535341000533663,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 16.297574999043718,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 17.208088996994775,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 20.402658003149554,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 18.575781999970786,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 20.155750004050788,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 23.95698399777757,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 24.331953994987998,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 26.785005997226108,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 31.72683500451967,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 29.09945799910929,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 28.900928002258297,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 31.324096002208535,
+      "bytes": 2448
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 12.746314001560677,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 11.643717996776104,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 13.547030997870024,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 14.767656997719314,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 17.358277000312228,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 20.717147999675944,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 21.41929500066908,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 22.54493500367971,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 25.276804000895936,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 31.688991002738476,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 28.041853998729493,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 29.341856003156863,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 33.3364120015176,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 31.7882829986047,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 34.31708800053457,
+      "bytes": 153
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.622190997703001,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.566450995800551,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.3234870022861287,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.2648709962377325,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.724051995552145,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 4.961051003192551,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.4146560026565567,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.809980997175444,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.989266999065876,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.8906760014942847,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.9757880038232543,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.5041530025191605,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.026567996130325,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.4187449996825308,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.0305429972941056,
+      "bytes": 13454
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 3.199288999894634,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.863808003894519,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 4.273455000657123,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.4762249993509613,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.0069060046807863,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 5.414848004875239,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.5763720002723858,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.7883010004879907,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.2349319988279603,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.5181880007730797,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.4372919942834415,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 3.4823030000552535,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.5427799992030486,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.8034040040220134,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 5.3192810009932145,
+      "bytes": 2448
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 5.439879001642112,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.3680429983651266,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.4426590025541373,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.897974001825787,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 3.392370002984535,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.6133570024976507,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.6877329981070943,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 3.629585000453517,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.6397490035160445,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.1036260004621,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.4779260018258356,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.2541469986899756,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.5232859950629063,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 4.028291994472966,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.7314070030115545,
+      "bytes": 153
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 11.267649999354035,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 13.60924199980218,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 15.60515099845361,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 22.13062900409568,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 21.91626800049562,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 22.317832997941878,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 22.21296099742176,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 24.34912799799349,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 29.061404005915392,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 27.696265002305154,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 27.279632005956955,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 35.111797995341476,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 33.733611999196,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 35.09882900107186,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "status": 200,
+      "ms": 41.75713199947495,
+      "bytes": 13454
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 7.120467998902313,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 7.761344997561537,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 13.75230399571592,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 14.445360000536311,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 16.860418996657245,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 20.50251900072908,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 23.827921999327373,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 23.563383998407517,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 23.88179699482862,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 26.90331199846696,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 26.025038001534995,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 27.139420999446884,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 30.546014997526072,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 30.41108800243819,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "status": 200,
+      "ms": 30.32650700333761,
+      "bytes": 2448
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 10.132449002412613,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 11.8334849976236,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 15.42267699551303,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 16.41906699660467,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 24.898888004827313,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 22.77806799975224,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 22.345110999594908,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 20.632877000025474,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 26.129514000786003,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 23.8095609965967,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 27.770031003456097,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 30.70773299987195,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 26.85157099767821,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 28.96553699974902,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "status": 200,
+      "ms": 32.48450600221986,
+      "bytes": 153
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.757973001280334,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.2131410039728507,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.2331020009005442,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.359587997489143,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.9116609983029775,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.8327160069020465,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.120128996670246,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 4.235200001858175,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.1325809977715835,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.8931200029328465,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 3.458644001511857,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 4.71335300244391,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.2948940056958236,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 2.6409749989397824,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "status": 200,
+      "ms": 1.8728630020632409,
+      "bytes": 13454
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 3.5642340008052997,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 3.1640419983887114,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.781449002213776,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.7596720063011162,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 3.3397340012015775,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.660677993844729,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.4317140012281016,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 3.6607180009013973,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.658493001945317,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.8317620017332956,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.3868639982538298,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.8528920045355335,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 5.2905409975210205,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 2.653300005476922,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "status": 200,
+      "ms": 1.5219160050037317,
+      "bytes": 2448
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 3.0314989999169484,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.1192710046307184,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 3.1368870040751062,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.7845160036813468,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 5.119779001688585,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.1217499995836988,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.4049370001885109,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.711948000069242,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.830825003911741,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 4.960238002240658,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.746602003753651,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 2.5335879981867038,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.2249490027897991,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 1.2615189989446662,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "status": 200,
+      "ms": 4.09105700236978,
+      "bytes": 153
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 3.6417679948499426,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 7.2904030021163635,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 9.554839998600073,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 11.501029002829455,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 8.77462700009346,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 17.904327003634535,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 8.520946001226548,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 5.566048996115569,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 22.95595699979458,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 8.352060001925565,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 8.540593997167889,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 11.178119995747693,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 7.230053000967018,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 4.395294999994803,
+      "bytes": 13454
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "status": 200,
+      "ms": 1.7182060037157498,
+      "bytes": 13454
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 7.531958995969035,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 9.73948799946811,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 10.66484199691331,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 9.532755000691395,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 10.244052005873527,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 20.4854850017,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 10.810384002979845,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 10.041481000371277,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 26.548068002739456,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 10.437636999995448,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 8.026395997148938,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 7.395152002573013,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 7.581101002870128,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 4.641665000235662,
+      "bytes": 2448
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "status": 200,
+      "ms": 1.9684660001075827,
+      "bytes": 2448
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 8.030946999497246,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 9.504807996563613,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 6.819662005000282,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 14.879987000313122,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 10.025677998783067,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 10.380132996942848,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 13.238530998933129,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 7.984092000697274,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 4.864729999098927,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 27.08946000348078,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 8.964713997556828,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 17.32340899616247,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 2.638899997691624,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 4.716470000857953,
+      "bytes": 153
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "status": 200,
+      "ms": 4.12700299784774,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 14.459760997851845,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 14.703216002089903,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 19.892919997801073,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 17.07636700302828,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 21.960291000141297,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 21.584731002803892,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 7.9262900035246275,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 28.97460300300736,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 30.16465400287416,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 14.747542998520657,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 14.144786000542808,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 14.783327998884488,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 35.119969994411804,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 44.960110004467424,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 53.82564599858597,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 16.007480000553187,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 32.64705999754369,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 62.27207100164378,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 12.572647996421438,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 12.55269200191833,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 26.04424399760319,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 21.61156800138997,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 66.38075000228127,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 11.650149994238745,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 15.647649997845292,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 26.338971001678146,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 26.121898998098914,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 40.36646999884397,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 24.437420994217973,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 18.069353995088022,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 18.289255000127014,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 88.0157310020877,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 91.104022001673,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 17.346962995361537,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 32.35891100484878,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 11.034442999516614,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 9.804241999518126,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 16.394746999139898,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 17.79365899710683,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 34.31979999731993,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 78.98926200141432,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 13.497474006726407,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 49.00407399691176,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 112.70070399768883,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 106.63338200538419,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 18.591868996736594,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 9.900328004732728,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 9.237806996679865,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 34.09069500048645,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 94.66211999824736,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 20.727494993479922,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 21.861583001737017,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 9.536208002828062,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 7.037732997559942,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 12.962982000317425,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 12.288230005651712,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 3.0809400050202385,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 5.160886998055503,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 4.048190996400081,
+      "bytes": 153
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "status": 200,
+      "ms": 6.203108998306561,
+      "bytes": 153
+    }
+  ],
+  "batches": [
+    {
+      "label": "warm",
+      "level": 1,
+      "seconds": 0.03375703400524799
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "seconds": 0.015216305997455493
+    },
+    {
+      "label": "warm",
+      "level": 1,
+      "seconds": 0.013679710995347705
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "seconds": 0.04237086899956921
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "seconds": 0.03800958899955731
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "seconds": 0.03946575499867322
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "seconds": 0.06363969299854944
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "seconds": 0.06620030599879101
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "seconds": 0.04299230100150453
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "seconds": 0.04739865000010468
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "seconds": 0.038070344999141525
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "seconds": 0.038845292998303194
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "seconds": 0.03586951499892166
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "seconds": 0.032752860002801754
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "seconds": 0.03649590900022304
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "seconds": 0.03800756100099534
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "seconds": 0.036211662998539396
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "seconds": 0.04053261099761585
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "seconds": 0.04135254200082272
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "seconds": 0.04267403799894964
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "seconds": 0.03752011100004893
+    },
+    {
+      "label": "/",
+      "level": 15,
+      "seconds": 0.0431189800001448
+    },
+    {
+      "label": "/api",
+      "level": 15,
+      "seconds": 0.03316227900359081
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 15,
+      "seconds": 0.03575259499484673
+    },
+    {
+      "label": "/",
+      "level": 1,
+      "seconds": 0.039605748002941255
+    },
+    {
+      "label": "/api",
+      "level": 1,
+      "seconds": 0.04232775200216565
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 1,
+      "seconds": 0.04047585399530362
+    },
+    {
+      "label": "/",
+      "level": 5,
+      "seconds": 0.03273096199700376
+    },
+    {
+      "label": "/api",
+      "level": 5,
+      "seconds": 0.03709537300164811
+    },
+    {
+      "label": "/api/live/pulse",
+      "level": 5,
+      "seconds": 0.03838003299460979
+    },
+    {
+      "label": "same-IP burst",
+      "level": 15,
+      "seconds": 0.15162403100111987
+    }
+  ]
+}

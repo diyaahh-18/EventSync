@@ -1,0 +1,1472 @@
+[
+  {
+    "visitor": 0,
+    "stage": "page",
+    "start": 0.0005385449985624291,
+    "ms": 22.51043200158165,
+    "status": 200
+  },
+  {
+    "visitor": 0,
+    "stage": "decision",
+    "start": 0.023054736000631237,
+    "ms": 9.037132000230486,
+    "status": 200
+  },
+  {
+    "visitor": 1,
+    "stage": "page",
+    "start": 0.25155472999904305,
+    "ms": 7.694951000303263,
+    "status": 200
+  },
+  {
+    "visitor": 1,
+    "stage": "decision",
+    "start": 0.2592543270002352,
+    "ms": 4.433740999957081,
+    "status": 200
+  },
+  {
+    "visitor": 2,
+    "stage": "page",
+    "start": 0.5021876289974898,
+    "ms": 9.716038002807181,
+    "status": 200
+  },
+  {
+    "visitor": 2,
+    "stage": "decision",
+    "start": 0.5119096290000016,
+    "ms": 10.481303997948999,
+    "status": 200
+  },
+  {
+    "visitor": 3,
+    "stage": "page",
+    "start": 0.75680602400098,
+    "ms": 37.29371800000081,
+    "status": 200
+  },
+  {
+    "visitor": 3,
+    "stage": "decision",
+    "start": 0.794112416999269,
+    "ms": 5.1682189987332094,
+    "status": 200
+  },
+  {
+    "visitor": 4,
+    "stage": "page",
+    "start": 1.0017210330006492,
+    "ms": 6.139099998108577,
+    "status": 200
+  },
+  {
+    "visitor": 4,
+    "stage": "decision",
+    "start": 1.007864707000408,
+    "ms": 8.944690998760052,
+    "status": 200
+  },
+  {
+    "visitor": 5,
+    "stage": "page",
+    "start": 1.2512958939987584,
+    "ms": 4.457766000996344,
+    "status": 200
+  },
+  {
+    "visitor": 5,
+    "stage": "decision",
+    "start": 1.2557581159999245,
+    "ms": 5.9404639978311025,
+    "status": 200
+  },
+  {
+    "visitor": 6,
+    "stage": "page",
+    "start": 1.5021969909976178,
+    "ms": 6.225486002222169,
+    "status": 200
+  },
+  {
+    "visitor": 6,
+    "stage": "decision",
+    "start": 1.5084276070010674,
+    "ms": 5.596252998657292,
+    "status": 200
+  },
+  {
+    "visitor": 7,
+    "stage": "page",
+    "start": 1.7524750989978202,
+    "ms": 4.599380001309328,
+    "status": 200
+  },
+  {
+    "visitor": 7,
+    "stage": "decision",
+    "start": 1.7570793239974591,
+    "ms": 5.44361400170601,
+    "status": 200
+  },
+  {
+    "visitor": 8,
+    "stage": "page",
+    "start": 2.0020021729978907,
+    "ms": 5.54390700199292,
+    "status": 200
+  },
+  {
+    "visitor": 8,
+    "stage": "decision",
+    "start": 2.0075514989985095,
+    "ms": 10.124202999577392,
+    "status": 200
+  },
+  {
+    "visitor": 9,
+    "stage": "page",
+    "start": 2.251132001998485,
+    "ms": 4.345511999417795,
+    "status": 200
+  },
+  {
+    "visitor": 9,
+    "stage": "decision",
+    "start": 2.255482350999955,
+    "ms": 2.8067499988537747,
+    "status": 200
+  },
+  {
+    "visitor": 10,
+    "stage": "page",
+    "start": 2.5017544429974805,
+    "ms": 3.8995960021566134,
+    "status": 200
+  },
+  {
+    "visitor": 10,
+    "stage": "decision",
+    "start": 2.5056585380007164,
+    "ms": 11.19312899754732,
+    "status": 200
+  },
+  {
+    "visitor": 11,
+    "stage": "page",
+    "start": 2.7559574029983196,
+    "ms": 102.5215930021659,
+    "status": 200
+  },
+  {
+    "visitor": 11,
+    "stage": "decision",
+    "start": 2.8584848049977154,
+    "ms": 6.952280000405153,
+    "status": 200
+  },
+  {
+    "visitor": 12,
+    "stage": "page",
+    "start": 3.0008182159981516,
+    "ms": 5.51290800285642,
+    "status": 200
+  },
+  {
+    "visitor": 12,
+    "stage": "decision",
+    "start": 3.006335489997582,
+    "ms": 12.802179000573233,
+    "status": 200
+  },
+  {
+    "visitor": 13,
+    "stage": "page",
+    "start": 3.251622943000257,
+    "ms": 4.185015997791197,
+    "status": 200
+  },
+  {
+    "visitor": 13,
+    "stage": "decision",
+    "start": 3.2558125629984715,
+    "ms": 4.658904999814695,
+    "status": 200
+  },
+  {
+    "visitor": 14,
+    "stage": "page",
+    "start": 3.502417271000013,
+    "ms": 5.4692869998689275,
+    "status": 200
+  },
+  {
+    "visitor": 14,
+    "stage": "decision",
+    "start": 3.5078911269993114,
+    "ms": 6.181525001011323,
+    "status": 200
+  },
+  {
+    "visitor": 15,
+    "stage": "page",
+    "start": 3.753358470999956,
+    "ms": 5.273728998872684,
+    "status": 200
+  },
+  {
+    "visitor": 15,
+    "stage": "decision",
+    "start": 3.7586384099995485,
+    "ms": 6.712698999763234,
+    "status": 200
+  },
+  {
+    "visitor": 16,
+    "stage": "page",
+    "start": 4.002879513998778,
+    "ms": 4.423997001140378,
+    "status": 200
+  },
+  {
+    "visitor": 16,
+    "stage": "decision",
+    "start": 4.007308362997719,
+    "ms": 2.829608001775341,
+    "status": 200
+  },
+  {
+    "visitor": 17,
+    "stage": "page",
+    "start": 4.251643617000809,
+    "ms": 4.631943997082999,
+    "status": 200
+  },
+  {
+    "visitor": 17,
+    "stage": "decision",
+    "start": 4.256280374000198,
+    "ms": 6.251643997529754,
+    "status": 200
+  },
+  {
+    "visitor": 18,
+    "stage": "page",
+    "start": 4.50250679400051,
+    "ms": 10.17419599884306,
+    "status": 200
+  },
+  {
+    "visitor": 18,
+    "stage": "decision",
+    "start": 4.512687039998127,
+    "ms": 3.2539280000492,
+    "status": 200
+  },
+  {
+    "visitor": 19,
+    "stage": "page",
+    "start": 4.757177812000009,
+    "ms": 35.216045998822665,
+    "status": 200
+  },
+  {
+    "visitor": 19,
+    "stage": "decision",
+    "start": 4.792408534998685,
+    "ms": 9.394543001690181,
+    "status": 200
+  },
+  {
+    "visitor": 20,
+    "stage": "page",
+    "start": 5.014875745000609,
+    "ms": 54.51279499902739,
+    "status": 200
+  },
+  {
+    "visitor": 20,
+    "stage": "decision",
+    "start": 5.069406737999088,
+    "ms": 13.497829000698403,
+    "status": 200
+  },
+  {
+    "visitor": 21,
+    "stage": "page",
+    "start": 5.253338129998156,
+    "ms": 9.183789999951841,
+    "status": 200
+  },
+  {
+    "visitor": 21,
+    "stage": "decision",
+    "start": 5.262527504997706,
+    "ms": 9.730511002999265,
+    "status": 200
+  },
+  {
+    "visitor": 22,
+    "stage": "page",
+    "start": 5.501711589000479,
+    "ms": 4.961870999977691,
+    "status": 200
+  },
+  {
+    "visitor": 22,
+    "stage": "decision",
+    "start": 5.506677737997961,
+    "ms": 11.275262000708608,
+    "status": 200
+  },
+  {
+    "visitor": 23,
+    "stage": "page",
+    "start": 5.751402412999596,
+    "ms": 5.139278000569902,
+    "status": 200
+  },
+  {
+    "visitor": 23,
+    "stage": "decision",
+    "start": 5.756546422999236,
+    "ms": 2.9905709998274688,
+    "status": 200
+  },
+  {
+    "visitor": 24,
+    "stage": "page",
+    "start": 6.002326882000489,
+    "ms": 5.251123999187257,
+    "status": 200
+  },
+  {
+    "visitor": 24,
+    "stage": "decision",
+    "start": 6.007582721998915,
+    "ms": 2.7695050011971034,
+    "status": 200
+  },
+  {
+    "visitor": 25,
+    "stage": "page",
+    "start": 6.251825306997489,
+    "ms": 4.150541000853991,
+    "status": 200
+  },
+  {
+    "visitor": 25,
+    "stage": "decision",
+    "start": 6.255980367997836,
+    "ms": 3.6128880019532517,
+    "status": 200
+  },
+  {
+    "visitor": 26,
+    "stage": "page",
+    "start": 6.501054719999956,
+    "ms": 6.349307997879805,
+    "status": 200
+  },
+  {
+    "visitor": 26,
+    "stage": "decision",
+    "start": 6.507451574998413,
+    "ms": 9.97379700129386,
+    "status": 200
+  },
+  {
+    "visitor": 27,
+    "stage": "page",
+    "start": 6.75089880700034,
+    "ms": 4.217617999529466,
+    "status": 200
+  },
+  {
+    "visitor": 27,
+    "stage": "decision",
+    "start": 6.755120772999362,
+    "ms": 3.41997400028049,
+    "status": 200
+  },
+  {
+    "visitor": 28,
+    "stage": "page",
+    "start": 7.0010002509989135,
+    "ms": 5.414453000412323,
+    "status": 200
+  },
+  {
+    "visitor": 28,
+    "stage": "decision",
+    "start": 7.00641935800013,
+    "ms": 3.4863189976022113,
+    "status": 200
+  },
+  {
+    "visitor": 29,
+    "stage": "page",
+    "start": 7.2564566069995635,
+    "ms": 43.95905500132358,
+    "status": 200
+  },
+  {
+    "visitor": 29,
+    "stage": "decision",
+    "start": 7.30042850999962,
+    "ms": 6.166193001263309,
+    "status": 200
+  },
+  {
+    "visitor": 30,
+    "stage": "page",
+    "start": 7.5010044560003735,
+    "ms": 4.567990999930771,
+    "status": 200
+  },
+  {
+    "visitor": 30,
+    "stage": "decision",
+    "start": 7.505576658000791,
+    "ms": 5.0860109986388125,
+    "status": 200
+  },
+  {
+    "visitor": 31,
+    "stage": "page",
+    "start": 7.751122893998399,
+    "ms": 3.851837002002867,
+    "status": 200
+  },
+  {
+    "visitor": 31,
+    "stage": "decision",
+    "start": 7.754979155997717,
+    "ms": 8.280492002086248,
+    "status": 200
+  },
+  {
+    "visitor": 32,
+    "stage": "page",
+    "start": 8.002722043998801,
+    "ms": 5.464918998768553,
+    "status": 200
+  },
+  {
+    "visitor": 32,
+    "stage": "decision",
+    "start": 8.008193702000426,
+    "ms": 7.518524998886278,
+    "status": 200
+  },
+  {
+    "visitor": 33,
+    "stage": "page",
+    "start": 8.252235371997813,
+    "ms": 4.16914400193491,
+    "status": 200
+  },
+  {
+    "visitor": 33,
+    "stage": "decision",
+    "start": 8.256409404999431,
+    "ms": 4.31112300066161,
+    "status": 200
+  },
+  {
+    "visitor": 34,
+    "stage": "page",
+    "start": 8.502794177999021,
+    "ms": 8.260087000962812,
+    "status": 200
+  },
+  {
+    "visitor": 34,
+    "stage": "decision",
+    "start": 8.511059281998314,
+    "ms": 5.830362999404315,
+    "status": 200
+  },
+  {
+    "visitor": 35,
+    "stage": "page",
+    "start": 8.751340394999715,
+    "ms": 6.362470998283243,
+    "status": 200
+  },
+  {
+    "visitor": 35,
+    "stage": "decision",
+    "start": 8.757707508000749,
+    "ms": 6.30511399867828,
+    "status": 200
+  },
+  {
+    "visitor": 36,
+    "stage": "page",
+    "start": 9.003050919000088,
+    "ms": 6.2243309985206,
+    "status": 200
+  },
+  {
+    "visitor": 36,
+    "stage": "decision",
+    "start": 9.009279459998652,
+    "ms": 4.644184002245311,
+    "status": 200
+  },
+  {
+    "visitor": 37,
+    "stage": "page",
+    "start": 9.253280991000793,
+    "ms": 19.98423599798116,
+    "status": 200
+  },
+  {
+    "visitor": 37,
+    "stage": "decision",
+    "start": 9.273287251999136,
+    "ms": 112.21320899858256,
+    "status": 200
+  },
+  {
+    "visitor": 38,
+    "stage": "page",
+    "start": 9.500998899999104,
+    "ms": 7.326473998546135,
+    "status": 200
+  },
+  {
+    "visitor": 38,
+    "stage": "decision",
+    "start": 9.508330934000696,
+    "ms": 4.7116499990806915,
+    "status": 200
+  },
+  {
+    "visitor": 39,
+    "stage": "page",
+    "start": 9.752499843998521,
+    "ms": 5.164066998986527,
+    "status": 200
+  },
+  {
+    "visitor": 39,
+    "stage": "decision",
+    "start": 9.757668245998502,
+    "ms": 5.467417002364527,
+    "status": 200
+  },
+  {
+    "visitor": 40,
+    "stage": "page",
+    "start": 10.002611872998386,
+    "ms": 5.351683001208585,
+    "status": 200
+  },
+  {
+    "visitor": 40,
+    "stage": "decision",
+    "start": 10.007968714999151,
+    "ms": 4.514607000601245,
+    "status": 200
+  },
+  {
+    "visitor": 41,
+    "stage": "page",
+    "start": 10.251949443998456,
+    "ms": 3.8371410009858664,
+    "status": 200
+  },
+  {
+    "visitor": 41,
+    "stage": "decision",
+    "start": 10.255790687999252,
+    "ms": 5.870426000910811,
+    "status": 200
+  },
+  {
+    "visitor": 42,
+    "stage": "page",
+    "start": 10.503669677000289,
+    "ms": 5.660405997332418,
+    "status": 200
+  },
+  {
+    "visitor": 42,
+    "stage": "decision",
+    "start": 10.509335015998658,
+    "ms": 7.171581000875449,
+    "status": 200
+  },
+  {
+    "visitor": 43,
+    "stage": "page",
+    "start": 10.750999431998935,
+    "ms": 5.155965001904406,
+    "status": 200
+  },
+  {
+    "visitor": 43,
+    "stage": "decision",
+    "start": 10.756187899998622,
+    "ms": 4.752569999254774,
+    "status": 200
+  },
+  {
+    "visitor": 44,
+    "stage": "page",
+    "start": 11.001412800000253,
+    "ms": 5.257335000351304,
+    "status": 200
+  },
+  {
+    "visitor": 44,
+    "stage": "decision",
+    "start": 11.006674676998955,
+    "ms": 3.0324079998536035,
+    "status": 200
+  },
+  {
+    "visitor": 45,
+    "stage": "page",
+    "start": 11.251181011000881,
+    "ms": 3.7252969996188767,
+    "status": 200
+  },
+  {
+    "visitor": 45,
+    "stage": "decision",
+    "start": 11.254911481999443,
+    "ms": 3.1447830006072763,
+    "status": 200
+  },
+  {
+    "visitor": 46,
+    "stage": "page",
+    "start": 11.509712497998407,
+    "ms": 36.72637999989092,
+    "status": 200
+  },
+  {
+    "visitor": 46,
+    "stage": "decision",
+    "start": 11.546444551000604,
+    "ms": 7.437444997776765,
+    "status": 200
+  },
+  {
+    "visitor": 47,
+    "stage": "page",
+    "start": 11.751331441999355,
+    "ms": 3.783316999033559,
+    "status": 200
+  },
+  {
+    "visitor": 47,
+    "stage": "decision",
+    "start": 11.75511914999879,
+    "ms": 3.9524089988844935,
+    "status": 200
+  },
+  {
+    "visitor": 48,
+    "stage": "page",
+    "start": 12.001554424998176,
+    "ms": 4.728050000267103,
+    "status": 200
+  },
+  {
+    "visitor": 48,
+    "stage": "decision",
+    "start": 12.006286957999691,
+    "ms": 7.614108999405289,
+    "status": 200
+  },
+  {
+    "visitor": 49,
+    "stage": "page",
+    "start": 12.25219545499931,
+    "ms": 5.793741998786572,
+    "status": 200
+  },
+  {
+    "visitor": 49,
+    "stage": "decision",
+    "start": 12.257994151997991,
+    "ms": 5.454513000586303,
+    "status": 200
+  },
+  {
+    "visitor": 50,
+    "stage": "page",
+    "start": 12.502771501000097,
+    "ms": 7.000916997640161,
+    "status": 200
+  },
+  {
+    "visitor": 50,
+    "stage": "decision",
+    "start": 12.50977748600053,
+    "ms": 4.90383699798258,
+    "status": 200
+  },
+  {
+    "visitor": 51,
+    "stage": "page",
+    "start": 12.752213101000962,
+    "ms": 4.529030997218797,
+    "status": 200
+  },
+  {
+    "visitor": 51,
+    "stage": "decision",
+    "start": 12.75674697499926,
+    "ms": 6.3786489990889095,
+    "status": 200
+  },
+  {
+    "visitor": 52,
+    "stage": "page",
+    "start": 13.002666240998224,
+    "ms": 4.145843002334004,
+    "status": 200
+  },
+  {
+    "visitor": 52,
+    "stage": "decision",
+    "start": 13.006816455999797,
+    "ms": 2.6179509986832272,
+    "status": 200
+  },
+  {
+    "visitor": 53,
+    "stage": "page",
+    "start": 13.251685475999693,
+    "ms": 6.677640998532297,
+    "status": 200
+  },
+  {
+    "visitor": 53,
+    "stage": "decision",
+    "start": 13.258368652997888,
+    "ms": 4.325444002461154,
+    "status": 200
+  },
+  {
+    "visitor": 54,
+    "stage": "page",
+    "start": 13.50213407100091,
+    "ms": 4.633541997463908,
+    "status": 200
+  },
+  {
+    "visitor": 54,
+    "stage": "decision",
+    "start": 13.506773166998755,
+    "ms": 8.306042000185698,
+    "status": 200
+  },
+  {
+    "visitor": 55,
+    "stage": "page",
+    "start": 13.75729906199922,
+    "ms": 33.238225001696264,
+    "status": 200
+  },
+  {
+    "visitor": 55,
+    "stage": "decision",
+    "start": 13.790542393999203,
+    "ms": 6.6790310011128895,
+    "status": 200
+  },
+  {
+    "visitor": 56,
+    "stage": "page",
+    "start": 14.001619572998607,
+    "ms": 3.6027120004291646,
+    "status": 200
+  },
+  {
+    "visitor": 56,
+    "stage": "decision",
+    "start": 14.005226737001067,
+    "ms": 2.3932849981065374,
+    "status": 200
+  },
+  {
+    "visitor": 57,
+    "stage": "page",
+    "start": 14.251848329000495,
+    "ms": 5.734839000069769,
+    "status": 200
+  },
+  {
+    "visitor": 57,
+    "stage": "decision",
+    "start": 14.257587624000735,
+    "ms": 3.559275999577949,
+    "status": 200
+  },
+  {
+    "visitor": 58,
+    "stage": "page",
+    "start": 14.50249046799945,
+    "ms": 6.061872998543549,
+    "status": 200
+  },
+  {
+    "visitor": 58,
+    "stage": "decision",
+    "start": 14.508557236000343,
+    "ms": 2.5502120006422047,
+    "status": 200
+  },
+  {
+    "visitor": 59,
+    "stage": "page",
+    "start": 14.751572655997734,
+    "ms": 5.075869001302635,
+    "status": 200
+  },
+  {
+    "visitor": 59,
+    "stage": "decision",
+    "start": 14.756652757998381,
+    "ms": 3.307537001091987,
+    "status": 200
+  },
+  {
+    "visitor": 60,
+    "stage": "page",
+    "start": 15.00144552599886,
+    "ms": 4.230724000080954,
+    "status": 200
+  },
+  {
+    "visitor": 60,
+    "stage": "decision",
+    "start": 15.005680800997652,
+    "ms": 3.4624670006451197,
+    "status": 200
+  },
+  {
+    "visitor": 61,
+    "stage": "page",
+    "start": 15.25165087699861,
+    "ms": 3.8701199991919566,
+    "status": 200
+  },
+  {
+    "visitor": 61,
+    "stage": "decision",
+    "start": 15.25552560199867,
+    "ms": 4.220065999106737,
+    "status": 200
+  },
+  {
+    "visitor": 62,
+    "stage": "page",
+    "start": 15.5023675070006,
+    "ms": 3.979157998401206,
+    "status": 200
+  },
+  {
+    "visitor": 62,
+    "stage": "decision",
+    "start": 15.506351364998409,
+    "ms": 4.008411000540946,
+    "status": 200
+  },
+  {
+    "visitor": 63,
+    "stage": "page",
+    "start": 15.754624738998245,
+    "ms": 38.26386600121623,
+    "status": 200
+  },
+  {
+    "visitor": 63,
+    "stage": "decision",
+    "start": 15.79290031599885,
+    "ms": 8.912352001061663,
+    "status": 200
+  },
+  {
+    "visitor": 64,
+    "stage": "page",
+    "start": 16.0024656889982,
+    "ms": 5.866213999979664,
+    "status": 200
+  },
+  {
+    "visitor": 64,
+    "stage": "decision",
+    "start": 16.00833754499763,
+    "ms": 3.92660000215983,
+    "status": 200
+  },
+  {
+    "visitor": 65,
+    "stage": "page",
+    "start": 16.252735268000833,
+    "ms": 4.273016998922685,
+    "status": 200
+  },
+  {
+    "visitor": 65,
+    "stage": "decision",
+    "start": 16.257013050999376,
+    "ms": 4.248862998792902,
+    "status": 200
+  },
+  {
+    "visitor": 66,
+    "stage": "page",
+    "start": 16.502429226999084,
+    "ms": 3.8990649991319515,
+    "status": 200
+  },
+  {
+    "visitor": 66,
+    "stage": "decision",
+    "start": 16.50633321499845,
+    "ms": 5.868390999239637,
+    "status": 200
+  },
+  {
+    "visitor": 67,
+    "stage": "page",
+    "start": 16.752825724001013,
+    "ms": 7.121473998267902,
+    "status": 200
+  },
+  {
+    "visitor": 67,
+    "stage": "decision",
+    "start": 16.75995214499926,
+    "ms": 5.255789001239464,
+    "status": 200
+  },
+  {
+    "visitor": 68,
+    "stage": "page",
+    "start": 17.002652807997947,
+    "ms": 6.709214001602959,
+    "status": 200
+  },
+  {
+    "visitor": 68,
+    "stage": "decision",
+    "start": 17.009367066999403,
+    "ms": 5.720000001019798,
+    "status": 200
+  },
+  {
+    "visitor": 69,
+    "stage": "page",
+    "start": 17.252621920997626,
+    "ms": 5.480933003127575,
+    "status": 200
+  },
+  {
+    "visitor": 69,
+    "stage": "decision",
+    "start": 17.25810750099845,
+    "ms": 2.629549002449494,
+    "status": 200
+  },
+  {
+    "visitor": 0,
+    "stage": "refresh",
+    "start": 30.03914713499762,
+    "ms": 10.611279001750518,
+    "status": 200
+  },
+  {
+    "visitor": 1,
+    "stage": "refresh",
+    "start": 30.26423936699939,
+    "ms": 5.07413399827783,
+    "status": 200
+  },
+  {
+    "visitor": 2,
+    "stage": "refresh",
+    "start": 30.523788209000486,
+    "ms": 4.019058997073444,
+    "status": 200
+  },
+  {
+    "visitor": 3,
+    "stage": "refresh",
+    "start": 30.801561676998972,
+    "ms": 9.093912001844728,
+    "status": 200
+  },
+  {
+    "visitor": 4,
+    "stage": "refresh",
+    "start": 31.0194430929987,
+    "ms": 4.679101999499835,
+    "status": 200
+  },
+  {
+    "visitor": 5,
+    "stage": "refresh",
+    "start": 31.264499447999697,
+    "ms": 8.465863000310492,
+    "status": 200
+  },
+  {
+    "visitor": 6,
+    "stage": "refresh",
+    "start": 31.515405813999678,
+    "ms": 5.439429998659762,
+    "status": 200
+  },
+  {
+    "visitor": 7,
+    "stage": "refresh",
+    "start": 31.763338450000447,
+    "ms": 4.363308999018045,
+    "status": 200
+  },
+  {
+    "visitor": 8,
+    "stage": "refresh",
+    "start": 32.01863646499987,
+    "ms": 4.349801998614566,
+    "status": 200
+  },
+  {
+    "visitor": 9,
+    "stage": "refresh",
+    "start": 32.260441586000525,
+    "ms": 3.8228859993978404,
+    "status": 200
+  },
+  {
+    "visitor": 10,
+    "stage": "refresh",
+    "start": 32.51772858500044,
+    "ms": 4.468825998628745,
+    "status": 200
+  },
+  {
+    "visitor": 11,
+    "stage": "refresh",
+    "start": 32.86874444999921,
+    "ms": 17.457986999943387,
+    "status": 200
+  },
+  {
+    "visitor": 12,
+    "stage": "refresh",
+    "start": 33.01991571200051,
+    "ms": 4.682077997131273,
+    "status": 200
+  },
+  {
+    "visitor": 13,
+    "stage": "refresh",
+    "start": 33.26245908000055,
+    "ms": 7.649086997844279,
+    "status": 200
+  },
+  {
+    "visitor": 14,
+    "stage": "refresh",
+    "start": 33.51456460699774,
+    "ms": 7.432318001519889,
+    "status": 200
+  },
+  {
+    "visitor": 15,
+    "stage": "refresh",
+    "start": 33.76703661200008,
+    "ms": 3.962500999477925,
+    "status": 200
+  },
+  {
+    "visitor": 16,
+    "stage": "refresh",
+    "start": 34.01145576699855,
+    "ms": 4.321717002312653,
+    "status": 200
+  },
+  {
+    "visitor": 17,
+    "stage": "refresh",
+    "start": 34.26333892999901,
+    "ms": 3.9863800011517014,
+    "status": 200
+  },
+  {
+    "visitor": 18,
+    "stage": "refresh",
+    "start": 34.516921874997934,
+    "ms": 5.032461001974298,
+    "status": 200
+  },
+  {
+    "visitor": 19,
+    "stage": "refresh",
+    "start": 34.8042621200002,
+    "ms": 21.7534949988476,
+    "status": 200
+  },
+  {
+    "visitor": 20,
+    "stage": "refresh",
+    "start": 35.08352774499872,
+    "ms": 7.889329001045553,
+    "status": 200
+  },
+  {
+    "visitor": 21,
+    "stage": "refresh",
+    "start": 35.27498648599794,
+    "ms": 6.109133002610179,
+    "status": 200
+  },
+  {
+    "visitor": 22,
+    "stage": "refresh",
+    "start": 35.51966203399934,
+    "ms": 4.111900998395868,
+    "status": 200
+  },
+  {
+    "visitor": 23,
+    "stage": "refresh",
+    "start": 35.76127049899878,
+    "ms": 4.186242000287166,
+    "status": 200
+  },
+  {
+    "visitor": 24,
+    "stage": "refresh",
+    "start": 36.01090489499984,
+    "ms": 4.08309799968265,
+    "status": 200
+  },
+  {
+    "visitor": 25,
+    "stage": "refresh",
+    "start": 36.26044296699911,
+    "ms": 4.16683900039061,
+    "status": 200
+  },
+  {
+    "visitor": 26,
+    "stage": "refresh",
+    "start": 36.519374894000066,
+    "ms": 4.561260000627954,
+    "status": 200
+  },
+  {
+    "visitor": 27,
+    "stage": "refresh",
+    "start": 36.759389451999596,
+    "ms": 6.8880590006301645,
+    "status": 200
+  },
+  {
+    "visitor": 28,
+    "stage": "refresh",
+    "start": 37.01210222900045,
+    "ms": 14.740185997652588,
+    "status": 200
+  },
+  {
+    "visitor": 29,
+    "stage": "refresh",
+    "start": 37.31042650100062,
+    "ms": 3.9636080000491347,
+    "status": 200
+  },
+  {
+    "visitor": 30,
+    "stage": "refresh",
+    "start": 37.512864369000454,
+    "ms": 4.6857989982527215,
+    "status": 200
+  },
+  {
+    "visitor": 31,
+    "stage": "refresh",
+    "start": 37.76406918999783,
+    "ms": 6.443056001444347,
+    "status": 200
+  },
+  {
+    "visitor": 32,
+    "stage": "refresh",
+    "start": 38.01698424499773,
+    "ms": 5.47635000111768,
+    "status": 200
+  },
+  {
+    "visitor": 33,
+    "stage": "refresh",
+    "start": 38.262959469000634,
+    "ms": 6.751281998731429,
+    "status": 200
+  },
+  {
+    "visitor": 34,
+    "stage": "refresh",
+    "start": 38.518189357000665,
+    "ms": 3.9129919969127513,
+    "status": 200
+  },
+  {
+    "visitor": 35,
+    "stage": "refresh",
+    "start": 38.76643045200035,
+    "ms": 3.8999680000415538,
+    "status": 200
+  },
+  {
+    "visitor": 36,
+    "stage": "refresh",
+    "start": 39.01981638399957,
+    "ms": 16.472518000227865,
+    "status": 200
+  },
+  {
+    "visitor": 37,
+    "stage": "refresh",
+    "start": 39.3879525989978,
+    "ms": 5.423710001196014,
+    "status": 200
+  },
+  {
+    "visitor": 38,
+    "stage": "refresh",
+    "start": 39.51370771999791,
+    "ms": 5.346895002730889,
+    "status": 200
+  },
+  {
+    "visitor": 39,
+    "stage": "refresh",
+    "start": 39.76452221499858,
+    "ms": 4.446936000022106,
+    "status": 200
+  },
+  {
+    "visitor": 40,
+    "stage": "refresh",
+    "start": 40.01342690800084,
+    "ms": 8.126613000058569,
+    "status": 429
+  },
+  {
+    "visitor": 41,
+    "stage": "refresh",
+    "start": 40.26335959100106,
+    "ms": 7.29456099725212,
+    "status": 429
+  },
+  {
+    "visitor": 42,
+    "stage": "refresh",
+    "start": 40.51712846299779,
+    "ms": 7.811919000232592,
+    "status": 429
+  },
+  {
+    "visitor": 43,
+    "stage": "refresh",
+    "start": 40.7633874029998,
+    "ms": 3.9480289997300133,
+    "status": 429
+  },
+  {
+    "visitor": 44,
+    "stage": "refresh",
+    "start": 41.01164145399889,
+    "ms": 22.03956700031995,
+    "status": 429
+  },
+  {
+    "visitor": 45,
+    "stage": "refresh",
+    "start": 41.25976331600032,
+    "ms": 4.8250119980366435,
+    "status": 429
+  },
+  {
+    "visitor": 46,
+    "stage": "refresh",
+    "start": 41.55510124400098,
+    "ms": 2.7735159965232015,
+    "status": 429
+  },
+  {
+    "visitor": 47,
+    "stage": "refresh",
+    "start": 41.760523236000154,
+    "ms": 3.6997989991505165,
+    "status": 429
+  },
+  {
+    "visitor": 48,
+    "stage": "refresh",
+    "start": 42.01466047199938,
+    "ms": 3.432180001254892,
+    "status": 429
+  },
+  {
+    "visitor": 49,
+    "stage": "refresh",
+    "start": 42.266525495997485,
+    "ms": 6.0205620029591955,
+    "status": 429
+  },
+  {
+    "visitor": 50,
+    "stage": "refresh",
+    "start": 42.51742348799962,
+    "ms": 3.819043999101268,
+    "status": 429
+  },
+  {
+    "visitor": 51,
+    "stage": "refresh",
+    "start": 42.763677030998224,
+    "ms": 2.5341670007037465,
+    "status": 429
+  },
+  {
+    "visitor": 52,
+    "stage": "refresh",
+    "start": 43.012143568998,
+    "ms": 14.090611002757214,
+    "status": 429
+  },
+  {
+    "visitor": 53,
+    "stage": "refresh",
+    "start": 43.263693901000806,
+    "ms": 4.281120000086958,
+    "status": 429
+  },
+  {
+    "visitor": 54,
+    "stage": "refresh",
+    "start": 43.5167276989996,
+    "ms": 4.258231998392148,
+    "status": 429
+  },
+  {
+    "visitor": 55,
+    "stage": "refresh",
+    "start": 43.798813966001035,
+    "ms": 5.184990997804562,
+    "status": 429
+  },
+  {
+    "visitor": 56,
+    "stage": "refresh",
+    "start": 44.00845242599826,
+    "ms": 3.046765999897616,
+    "status": 429
+  },
+  {
+    "visitor": 57,
+    "stage": "refresh",
+    "start": 44.26193658600096,
+    "ms": 2.723811998293968,
+    "status": 429
+  },
+  {
+    "visitor": 58,
+    "stage": "refresh",
+    "start": 44.51241951100019,
+    "ms": 2.624016000481788,
+    "status": 429
+  },
+  {
+    "visitor": 59,
+    "stage": "refresh",
+    "start": 44.76148367099813,
+    "ms": 2.8688740021607373,
+    "status": 429
+  },
+  {
+    "visitor": 60,
+    "stage": "refresh",
+    "start": 45.0098728189987,
+    "ms": 3.079934998822864,
+    "status": 429
+  },
+  {
+    "visitor": 61,
+    "stage": "refresh",
+    "start": 45.26073269599874,
+    "ms": 5.461898999783443,
+    "status": 429
+  },
+  {
+    "visitor": 62,
+    "stage": "refresh",
+    "start": 45.51186289399993,
+    "ms": 5.870835000678198,
+    "status": 429
+  },
+  {
+    "visitor": 63,
+    "stage": "refresh",
+    "start": 45.80426537499807,
+    "ms": 4.447911000170279,
+    "status": 429
+  },
+  {
+    "visitor": 64,
+    "stage": "refresh",
+    "start": 46.01311585000076,
+    "ms": 2.874755999073386,
+    "status": 429
+  },
+  {
+    "visitor": 65,
+    "stage": "refresh",
+    "start": 46.26242954999907,
+    "ms": 2.8213289988343604,
+    "status": 429
+  },
+  {
+    "visitor": 66,
+    "stage": "refresh",
+    "start": 46.51270108400058,
+    "ms": 5.22922999880393,
+    "status": 429
+  },
+  {
+    "visitor": 67,
+    "stage": "refresh",
+    "start": 46.766375900999265,
+    "ms": 2.710493001359282,
+    "status": 429
+  },
+  {
+    "visitor": 68,
+    "stage": "refresh",
+    "start": 47.016991638000036,
+    "ms": 2.7009490004274994,
+    "status": 429
+  },
+  {
+    "visitor": 69,
+    "stage": "refresh",
+    "start": 47.26379728599932,
+    "ms": 5.841878999490291,
+    "status": 429
+  }
+]

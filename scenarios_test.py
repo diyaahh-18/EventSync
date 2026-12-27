@@ -1,0 +1,65 @@
+from playwright.sync_api import sync_playwright,expect
+import os
+url=os.getenv('URL','http://127.0.0.1:3000')
+cases=[('venue','North Lawn','Central Arena'),('date','Oct 24, 2026','Oct 31, 2026'),('time','6:00 PM','7:30 PM')]
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv("CHROMIUM","/usr/bin/chromium"),args=['--no-sandbox','--no-proxy-server'])
+ for width in (1360,390):
+  p=b.new_page(viewport={'width':width,'height':850}, reduced_motion='reduce' if width==390 else 'no-preference')
+  p.set_default_timeout(8000)
+  p.goto(url+'/organizer')
+  p.wait_for_selector('.meter')
+  initial=p.request.get(url+'/api').json()
+  ids=set()
+  p.click('.demo button')
+  for key,old,new in cases:
+   p.check(f'input[value="{key}"]')
+   p.click('dialog .primary')
+   expect(p.locator('.guide h2')).to_have_text('All four channels agree')
+   p.reload()
+   expect(p.locator('.guide')).to_contain_text(new)
+   ident=p.evaluate("sessionStorage.getItem('judge')")
+   assert ident not in ids and ident!=initial['id']
+   ids.add(ident)
+   def score(n):
+    expect(p.locator('.meter b')).to_have_text(str(n)+'%')
+    expect(p.locator('.irysNet [data-result=matched]')).to_have_count(n//25)
+    expect(p.locator('.irysNet g.stale')).to_have_count(4-n//25)
+    if width==390:assert p.locator('.packet').first.evaluate('el=>getComputedStyle(el).animationName')=='none'
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   score(100)
+   p.click('.guide .primary')
+   expect(p.locator('dialog')).to_contain_text(old)
+   p.click('dialog .primary')
+   score(0)
+   assert p.locator('article mark').all_text_contents()==[old]*4
+   p.click('.guide .primary')
+   score(100)
+   p.click('.guide .primary')
+   score(75)
+   expect(p.locator('.decision del')).to_have_text(old)
+   expect(p.locator('.decision strong')).to_have_text(new)
+   p.reload()
+   score(75)
+   expect(p.locator('.facts')).to_contain_text(new)
+   expect(p.locator('article mark')).to_have_text(old)
+   p.click('.guide .primary')
+   expect(p.locator('dialog h2')).to_have_text('Persistence verified', timeout=30000)
+   expect(p.locator('dialog')).to_contain_text(new)
+   row=p.locator('.keyChange')
+   assert row.locator('b').all_text_contents()==[new,new]
+   expect(p.locator('.remembered del')).to_have_text(old)
+   expect(p.locator('.proofCounts')).to_contain_text('8 history records')
+   assert p.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth")
+   p.screenshot(path=f'/tmp/proof{width}.png')
+   if key=='venue':
+    first=p.locator('.memory details').text_content()
+    p.click('text=Run again')
+    expect(p.locator('dialog h2')).to_have_text('Persistence verified', timeout=30000)
+    assert first!=p.locator('.memory details').text_content()
+   p.click('dialog .primary')
+   print('PASS',width,key,ident,flush=True)
+   p.click('.guide .primary' if key=='time' else '.guideActions button:last-child')
+  p.wait_for_selector('.guide',state='detached')
+  assert initial==p.request.get(url+'/api').json()
+  p.close()

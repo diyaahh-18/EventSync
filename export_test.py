@@ -1,0 +1,40 @@
+import os
+from playwright.sync_api import sync_playwright
+from PIL import Image
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv("CHROMIUM","/usr/bin/chromium"),args=['--no-sandbox','--no-proxy-server'])
+ for w in (1360,390):
+  p=b.new_page(viewport=dict(width=w,height=850),permissions=['clipboard-read','clipboard-write'])
+  p.set_default_timeout(4500)
+  url=os.getenv('URL','http://127.0.0.1:3000')
+  p.goto(url+'/organizer')
+  p.wait_for_selector('article')
+  state=p.request.get(url+'/api').json()
+  p.click('article .bottom button')
+  p.click('.copyText')
+  venue=state['approved']['venue']
+  assert venue in p.evaluate('navigator.clipboard.readText()')
+  with p.expect_download() as download:p.click('.png')
+  im=Image.open(download.value.path())
+  assert im.size==(1080,1350)
+  im.resize((324,405)).save('/tmp/preview.png')
+  p.keyboard.press('Escape')
+  p.click('.scanOpen')
+  p.click('.example')
+  p.click('.scan .primary')
+  p.click('.report summary')
+  p.click('.copyCorrection')
+  assert venue in p.evaluate('navigator.clipboard.readText()')
+  p.keyboard.press('Escape')
+  p.click('.demo button')
+  p.click('dialog .primary')
+  p.click('.guide button')
+  p.click('dialog .primary')
+  p.click('article:has(.bad) .bottom button')
+  assert p.locator('.compare .art').count()==2
+  p.locator('.templateCompare input').fill('82')
+  assert '82%' in p.locator('.slideFrame canvas').last.evaluate('el=>el.style.clipPath')
+  assert p.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth")
+  assert state==p.request.get(url+'/api').json()
+  print('PASS',w)
+  p.close()

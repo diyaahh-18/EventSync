@@ -1,0 +1,352 @@
+[
+  {
+    "i": 1,
+    "channel": "WhatsApp",
+    "expected": "=",
+    "text": "See you at Central Arena on 24 October 2026 at 6 PM IST!",
+    "ocr_ms": null
+  },
+  {
+    "i": 2,
+    "channel": "WhatsApp",
+    "expected": "v",
+    "text": "Rain or shine! Join us at North Lawn on Oct 24, 2026 at 6 pm.",
+    "ocr_ms": null
+  },
+  {
+    "i": 3,
+    "channel": "WhatsApp",
+    "expected": "d",
+    "text": "\ud83c\udfa4 Pulse Fest \u2022 Central Arena \u2022 25th October 2026 \u2022 6:00 pm",
+    "ocr_ms": null
+  },
+  {
+    "i": 4,
+    "channel": "WhatsApp",
+    "expected": "t",
+    "text": "\ud83d\udccd Central Arena\n24 Oct 2026\nDoors at 5:45 PM",
+    "ocr_ms": null
+  },
+  {
+    "i": 5,
+    "channel": "WhatsApp",
+    "expected": "vt",
+    "text": "Where: West Hall\nWhen: Oct 24 2026, 7.30pm",
+    "ocr_ms": null
+  },
+  {
+    "i": 6,
+    "channel": "WhatsApp",
+    "expected": "dt",
+    "text": "Central Arena | 26/10/2026 | 19:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 7,
+    "channel": "WhatsApp",
+    "expected": "vdt",
+    "text": "Venue: North Lawn\nOctober 28, 2026 at 8PM",
+    "ocr_ms": null
+  },
+  {
+    "i": 8,
+    "channel": "WhatsApp",
+    "expected": "?",
+    "text": "Central Arena tonight 6pm",
+    "ocr_ms": null
+  },
+  {
+    "i": 9,
+    "channel": "WhatsApp",
+    "expected": "?",
+    "text": "Central Arena on 24 Oct 2026. Doors 5pm, stage 6pm.",
+    "ocr_ms": null
+  },
+  {
+    "i": 10,
+    "channel": "WhatsApp",
+    "expected": "?",
+    "text": "North Lawn or Central Arena? 24 Oct 2026, 6 PM",
+    "ocr_ms": null
+  },
+  {
+    "i": 11,
+    "channel": "WhatsApp",
+    "expected": "=",
+    "text": "CENTRAL ARENA \u2022 2026-10-24 \u2022 18:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 12,
+    "channel": "WhatsApp",
+    "expected": "?",
+    "text": "At Central Arena on 24 Oct 2026 at 6 PM GMT",
+    "ocr_ms": null
+  },
+  {
+    "i": 13,
+    "channel": "WhatsApp",
+    "expected": "v",
+    "text": "New spot! \ud83d\udccdRiverside Pavilion | 24 Oct 2026 | 6pm",
+    "ocr_ms": null
+  },
+  {
+    "i": 14,
+    "channel": "WhatsApp",
+    "expected": "?",
+    "text": "Venue: Central Arena\n24 October\n6pm",
+    "ocr_ms": null
+  },
+  {
+    "i": 15,
+    "channel": "Website",
+    "expected": "=",
+    "text": "Main stage\nVenue: Central Arena\nDate: 2026/10/24\nTime: 18:00 IST",
+    "ocr_ms": null
+  },
+  {
+    "i": 16,
+    "channel": "Website",
+    "expected": "v",
+    "text": "Where \u2014 West Field\n24.10.2026 \u2022 18:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 17,
+    "channel": "Website",
+    "expected": "d",
+    "text": "Central Arena / 10/29/2026 / 6 p.m.",
+    "ocr_ms": null
+  },
+  {
+    "i": 18,
+    "channel": "Website",
+    "expected": "t",
+    "text": "Location: Central Arena\n24 October 2026 | 00:15",
+    "ocr_ms": null
+  },
+  {
+    "i": 19,
+    "channel": "Website",
+    "expected": "vd",
+    "text": "Venue: Room 102 | 2026-10-23 | 6:00 PM",
+    "ocr_ms": null
+  },
+  {
+    "i": 20,
+    "channel": "Website",
+    "expected": "=",
+    "text": "central arena\nOctober 24th, 2026\n18:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 21,
+    "channel": "Website",
+    "expected": "?",
+    "text": "Venue: Central Arena\n03/04/2026\n18:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 22,
+    "channel": "Website",
+    "expected": "?",
+    "text": "Central Arena | 31 September 2026 | 18:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 23,
+    "channel": "Website",
+    "expected": "?",
+    "text": "Central Arena / 2026-10-24 / TBA",
+    "ocr_ms": null
+  },
+  {
+    "i": 24,
+    "channel": "Website",
+    "expected": "v",
+    "text": "Central Arena, Block D | 24 Oct 2026 | 18:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 25,
+    "channel": "Website",
+    "expected": "t",
+    "text": "Venue: Central Arena\n24 October 2026 at noon",
+    "ocr_ms": null
+  },
+  {
+    "i": 26,
+    "channel": "Website",
+    "expected": "dt",
+    "text": "Central Arena \u2022 25 October 2026 \u2022 12:00 AM IST",
+    "ocr_ms": null
+  },
+  {
+    "i": 27,
+    "channel": "Website",
+    "expected": "=",
+    "text": "Registration open! Central Arena | 24 Oct 2026 | 6pm IST",
+    "ocr_ms": null
+  },
+  {
+    "i": 28,
+    "channel": "Email",
+    "expected": "=",
+    "text": "Dear club,\nPlease join us at the Central Arena on October 24, 2026 at 6:00 pm.\nRegards, Crew",
+    "ocr_ms": null
+  },
+  {
+    "i": 29,
+    "channel": "Email",
+    "expected": "v",
+    "text": "Subject: Venue notice\nLocation: Grand Plaza\n24 Oct 2026, 6 pm",
+    "ocr_ms": null
+  },
+  {
+    "i": 30,
+    "channel": "Email",
+    "expected": "d",
+    "text": "Venue: Central Arena\n24 October 2027\n18:00 IST",
+    "ocr_ms": null
+  },
+  {
+    "i": 31,
+    "channel": "Email",
+    "expected": "t",
+    "text": "You are invited to Central Arena on 24 October 2026. Starts at 12 PM IST.",
+    "ocr_ms": null
+  },
+  {
+    "i": 32,
+    "channel": "Email",
+    "expected": "vt",
+    "text": "Meet at North Lawn on October 24 2026 at 5:30 p.m.",
+    "ocr_ms": null
+  },
+  {
+    "i": 33,
+    "channel": "Email",
+    "expected": "vd",
+    "text": "Venue: East Hall\nDate: 23 October 2026\nTime: 18:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 34,
+    "channel": "Email",
+    "expected": "vdt",
+    "text": "Venue: Old Theatre\n23 Oct 2025\n7 PM",
+    "ocr_ms": null
+  },
+  {
+    "i": 35,
+    "channel": "Email",
+    "expected": "?",
+    "text": "Venue: Central Arena\n24 Oct 2026 or 25 Oct 2026\n6pm",
+    "ocr_ms": null
+  },
+  {
+    "i": 36,
+    "channel": "Email",
+    "expected": "?",
+    "text": "Please arrive on 24 October 2026 at 6:00 PM. Venue to follow.",
+    "ocr_ms": null
+  },
+  {
+    "i": 37,
+    "channel": "Email",
+    "expected": "=",
+    "text": "CENTRAL ARENA \u2014 24 OCT 2026 \u2014 06:00 P.M.",
+    "ocr_ms": null
+  },
+  {
+    "i": 38,
+    "channel": "Email",
+    "expected": "?",
+    "text": "Venue: Central Arena\n24 October 2026 at 25:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 39,
+    "channel": "Email",
+    "expected": "v",
+    "text": "Venue: Hall 4B, Science Block\n24 October 2026\n18:00",
+    "ocr_ms": null
+  },
+  {
+    "i": 40,
+    "channel": "Email",
+    "expected": "d",
+    "text": "Central Arena\nEvent date: 2028-02-29\nStart: 6pm",
+    "ocr_ms": null
+  },
+  {
+    "i": 41,
+    "channel": "Poster",
+    "expected": "=",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nCentral Arena\n\n24 October 2026\n\n6:00 PM",
+    "ocr_ms": 2993.39
+  },
+  {
+    "i": 42,
+    "channel": "Poster",
+    "expected": "v",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nNorth Lawn\n\n24 October 2026\n\n6:00 PM",
+    "ocr_ms": 1335.61
+  },
+  {
+    "i": 43,
+    "channel": "Poster",
+    "expected": "d",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nCentral Arena\n\n25 October 2026\n\n6:00 PM",
+    "ocr_ms": 1820.24
+  },
+  {
+    "i": 44,
+    "channel": "Poster",
+    "expected": "t",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nCentral Arena\n\n24 October 2026\n\n7:00 PM",
+    "ocr_ms": 1398.64
+  },
+  {
+    "i": 45,
+    "channel": "Poster",
+    "expected": "vt",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nNorth Lawn\n\n24 October 2026\n\n8:30 PM",
+    "ocr_ms": 1276.13
+  },
+  {
+    "i": 46,
+    "channel": "Poster",
+    "expected": "dt",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nCentral Arena\n\n23 October 2026\n\n5:00 PM",
+    "ocr_ms": 1560.01
+  },
+  {
+    "i": 47,
+    "channel": "Poster",
+    "expected": "vdt",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nWest Hall\n\n21 October 2026\n\n4:00 PM",
+    "ocr_ms": 1262.86
+  },
+  {
+    "i": 48,
+    "channel": "Poster",
+    "expected": "?",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nCentral Arena\n\n24 October 2026\n\nTime TBA",
+    "ocr_ms": 1527.96
+  },
+  {
+    "i": 49,
+    "channel": "Poster",
+    "expected": "?",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nCentral Arena\n\n24 October\n\n6 PM",
+    "ocr_ms": 1238.59
+  },
+  {
+    "i": 50,
+    "channel": "Poster",
+    "expected": "=",
+    "text": "CAMPUS / SYNTHETIC\n\nPULSE FEST\n\nCENTRAL ARENA\n\n24 OCT 2026\n\n18:00",
+    "ocr_ms": 1175.05
+  }
+]

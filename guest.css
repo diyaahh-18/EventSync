@@ -1,0 +1,220 @@
+body.attendee {
+  --text: #192137;
+  --gray: #555f70;
+  --brand: #2548cd;
+  --border: #dadad4;
+  --success: #096651;
+  background: #f8f7f2;
+  color: var(--text);
+  color-scheme: light;
+  margin: 0;
+  font:
+    15px/1.55 Inter,
+    system-ui,
+    sans-serif;
+}
+body.attendee .wrap {
+  max-width: 640px;
+  width: 92%;
+  margin: auto;
+}
+body.attendee header {
+  background: #fffefa;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
+}
+.attendee .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+.attendee .bar strong {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  letter-spacing: -1px;
+  gap: 8px;
+}
+.attendee .bar img {
+  filter: none;
+}
+.attendee .bar b,
+body.attendee a,
+body.attendee small {
+  color: var(--brand);
+}
+body.attendee .pass,
+body.attendee #attendScan,
+.attendee .inviteBox {
+  background: #fffefa;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(16px, 4vw, 26px);
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+body.attendee h1,
+body.attendee h2 {
+  color: var(--text);
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  margin: 0 0 12px;
+}
+.attendee #decision h1 {
+  font-size: 32px;
+  margin: 10px 0;
+}
+.attendee #decision p,
+.attendee p {
+  color: var(--gray);
+  margin: 8px 0 14px;
+}
+.attendee #decision p:first-of-type {
+  color: var(--text);
+  font-size: 18px;
+}
+.attendee .attendeeActions {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.attendee .inviteBox textarea {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  resize: vertical;
+  background: #f8f7f2;
+  border: 1px solid #a7afbc;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+body.attendee button:not(.primary) {
+  color: var(--text);
+  background: #f1efe9;
+  border: 1px solid var(--border);
+}
+body.attendee button {
+  cursor: pointer;
+  font:
+    600 14px Inter,
+    system-ui,
+    sans-serif;
+  padding: 10px 16px;
+  border-radius: 7px;
+  min-height: 44px;
+}
+body.attendee button.primary {
+  color: white;
+  background: var(--brand);
+  border: 0;
+}
+body.attendee button.primary:hover {
+  background: #1c36ad;
+}
+.attendee button:disabled {
+  opacity: 0.55;
+}
+.attendee :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.attendee #inviteResult:not(:empty) {
+  margin-top: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.attendee #inviteResult p {
+  color: var(--text);
+}
+body.attendee del,
+.attendee .mismatch {
+  color: #ad3327;
+}
+.attendee ins,
+.attendee .confirmed {
+  color: var(--success);
+  text-decoration: none;
+}
+.attendee .partial {
+  color: #89520a;
+}
+.attendee :is(del, ins) {
+  font-weight: 600;
+  padding: 1px 3px;
+  background: #f8f7f2;
+}
+body.attendee .attendeeActions a {
+  color: var(--brand);
+}
+
+body.attendee #decision h1 {
+  font:
+    normal clamp(36px, 6vw, 50px)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 16px 0 22px;
+}
+body.attendee #verified {
+  color: var(--success);
+  font-weight: 600;
+  letter-spacing: 0;
+  font-size: 13px;
+}
+body.attendee small {
+  font:
+    600 11px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+body.attendee .bar small {
+  max-width: 11ch;
+  text-align: right;
+}
+body.attendee .bar strong {
+  color: var(--text);
+  letter-spacing: -1.1px;
+}
+.attendee #changes p {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.attendee #changes b {
+  display: block;
+  color: var(--text);
+  font-size: 12px;
+}
+body.attendee .inviteBox label {
+  color: var(--gray);
+  display: block;
+  text-transform: none;
+  margin: 8px 0;
+}
+body.attendee .inviteBox textarea::placeholder {
+  color: var(--gray);
+}
+.attendee #decision {
+  min-height: 265px;
+  display: flow-root;
+}
+.attendee #decision:empty {
+  background:
+    linear-gradient(#eadfd9 0 0) 0 18px/53% 32px,
+    linear-gradient(#eadfd9 0 0) 0 95px/74% 26px,
+    linear-gradient(#eadfd9 0 0) 0 150px/89% 18px,
+    linear-gradient(#eadfd9 0 0) 0 192px/62% 18px;
+  background-repeat: no-repeat;
+}
+@media (max-width: 520px) {
+  .attendee #decision {
+    min-height: 310px;
+  }
+}
+/* The retry control can move under the pointer when status text wraps. */
+body.attendee #refresh {
+  transform: none;
+}

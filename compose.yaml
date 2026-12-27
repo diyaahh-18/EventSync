@@ -1,0 +1,42 @@
+name: eventsync
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 1m
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    environment:
+      PUBLIC_ORIGIN: https://${EVENTSYNC_DOMAIN:?Set the domain}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:?Set the support mailbox}
+      ACCESS_MODE: personal
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set the Google Web client ID}
+      TRUST_PROXY: "1"
+      BACKUP_KEY: ${BACKUP_KEY:?Set a unique encryption key}
+      BACKUP_DIR: /backups
+      BACKUP_KEEP: "14"
+      METRICS_TOKEN: ${METRICS_TOKEN:?Set a separate metrics token}
+    volumes:
+      - state:/data
+      - snapshots:/backups
+    logging:
+      options: {max-size: "10m", max-file: "3"}
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      EVENTSYNC_DOMAIN: ${EVENTSYNC_DOMAIN:?Set the domain}
+    depends_on:
+      app:
+        condition: service_healthy
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+volumes:
+  state:
+  snapshots:
+  certificates:
+  caddy_config:

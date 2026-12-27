@@ -1,0 +1,54 @@
+{
+  "name": "eventsync",
+  "version": "1.0.0",
+  "description": "Local event announcement consistency checks with Irys Blackboard",
+  "scripts": {
+    "test": "node security_runner.mjs --all",
+    "start": "node startup.mjs",
+    "lint": "eslint . && prettier --check \"*.js\" \"*.mjs\" style.css",
+    "format": "prettier --write \"*.js\" \"*.mjs\" style.css",
+    "verify": "npm run build && npm run lint && npm test && python verify.py",
+    "build": "esbuild ui/main.jsx --bundle --minify --outfile=dist/studio.js && tailwindcss -i ui/studio.css -o dist/studio.css --minify",
+    "test:security": "node security_runner.mjs",
+    "audit:security": "npm audit --omit=dev --audit-level=high",
+    "security": "npm run test:security && python verify.py --security && npm run audit:security"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@iqidis/blackboard-mcp": "0.2.4",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "fflate": "^0.8.4",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.96.0",
+    "proper-lockfile": "^4.1.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^6.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/cli": "^4.3.5",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true,
+  "overrides": {
+    "@iqidis/blackboard-mcp": {
+      "zod": "$zod"
+    }
+  }
+}
