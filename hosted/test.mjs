@@ -1,3 +1,4 @@
+import { hostedConfig, serviceHeaders } from "./config.mjs";
 // Supabase HTTP contract fixture. All board operations use the actual local MCP.
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -10,6 +11,23 @@ Object.assign(process.env, {
   SUPABASE_SECRET_KEY: "server-fixture",
   SITE_ORIGIN: origin,
 });
+const integration = hostedConfig({
+  NEXT_PUBLIC_SUPABASE_URL: host + "/",
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon",
+  SUPABASE_SERVICE_ROLE_KEY: "eyJfixture",
+});
+assert.equal(integration.enabled, true);
+assert.equal(integration.url, host);
+assert.equal(
+  serviceHeaders(integration.secret).Authorization,
+  "Bearer eyJfixture",
+);
+assert.equal(serviceHeaders("sb_secret_fixture").Authorization, undefined);
+assert.equal(
+  hostedConfig({ SUPABASE_URL: host, SUPABASE_PUBLISHABLE_KEY: "anon" })
+    .enabled,
+  false,
+);
 const users = new Map(),
   rows = [],
   objects = new Map();

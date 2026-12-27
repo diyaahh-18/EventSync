@@ -1,3 +1,4 @@
+import { hostedConfig, serviceHeaders } from "../hosted/config.mjs";
 import { z } from "zod";
 import { randomUUID, createHash } from "node:crypto";
 import { command, boardId, Failure } from "../schemas.mjs";
@@ -47,20 +48,12 @@ export default async function handler(req, res) {
         age,
     );
   try {
-    const {
-      SUPABASE_URL: url,
-      SUPABASE_PUBLISHABLE_KEY: key,
-      SUPABASE_SECRET_KEY: secret,
-      SITE_ORIGIN = "https://eventsync-snowy.vercel.app",
-    } = process.env;
+    const { url, key, secret, enabled } = hostedConfig();
+    const SITE_ORIGIN = (
+      process.env.SITE_ORIGIN || "https://eventsync-snowy.vercel.app"
+    ).replace(/\/$/, "");
     const op = req.query.op;
-    if (
-      !url ||
-      !secret ||
-      !key ||
-      !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)
-    )
-      fail(503, "Organizer accounts are not configured yet.");
+    if (!enabled) fail(503, "Organizer accounts are not configured yet.");
     const post = req.method === "POST";
     if (!post && req.method !== "GET") fail(405, "Unsupported method.");
     if (
@@ -80,7 +73,7 @@ export default async function handler(req, res) {
         redirect: "error",
         signal: AbortSignal.timeout(10000),
         headers: {
-          apikey: token !== null ? key : secret,
+          ...(token !== null ? { apikey: key } : serviceHeaders(secret)),
           ...(token ? { Authorization: "Bearer " + token } : {}),
           ...options.headers,
         },

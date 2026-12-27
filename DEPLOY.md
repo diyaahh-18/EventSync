@@ -24,7 +24,10 @@ following configuration enables the private workspace at `/workspace`.
    `https://eventsync-snowy.vercel.app/workspace` or your equivalent.
    Configure SMTP before inviting external users. The default email service
    restricts delivery to authorized project team addresses.
-3. In Vercel → EventSync → Settings → Environment Variables, add
+3. If you connected Supabase through Vercel Marketplace, EventSync also
+   recognizes the integration’s `SUPABASE_ANON_KEY` and
+   `SUPABASE_SERVICE_ROLE_KEY`. Check that they belong to this project.
+   Otherwise, in Vercel → EventSync → Settings → Environment Variables, add
    `SUPABASE_URL` (project HTTPS origin without a trailing slash),
    `SUPABASE_PUBLISHABLE_KEY` (sb_publishable_…) and
    `SUPABASE_SECRET_KEY` (sb_secret_…, mark Sensitive) for Production.

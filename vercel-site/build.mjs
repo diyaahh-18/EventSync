@@ -1,3 +1,4 @@
+import { hostedConfig, serviceHeaders } from "../hosted/config.mjs";
 import { presentation } from "../presentation.mjs";
 const origin = new URL(
   process.env.SITE_ORIGIN || "https://eventsync-snowy.vercel.app",
@@ -33,11 +34,26 @@ const assets = {
 for (const [name, source] of Object.entries(assets))
   await copyFile(join(root, source), join(out, name));
 
-const enabled = Boolean(
-  process.env.SUPABASE_URL &&
-  process.env.SUPABASE_PUBLISHABLE_KEY &&
-  process.env.SUPABASE_SECRET_KEY,
-);
+const { enabled, url, key, secret } = hostedConfig();
+if (enabled && process.env.VERCEL_ENV === "production") {
+  // Only promote a configured deployment if its database and email provider work.
+  const [db, auth] = await Promise.all([
+    fetch(url + "/rest/v1/eventsync_boards?select=id&limit=0", {
+      headers: serviceHeaders(secret),
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    }),
+    fetch(url + "/auth/v1/settings", {
+      headers: { apikey: key },
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    }),
+  ]);
+  if (!db.ok || !auth.ok || !(await auth.json()).external?.email)
+    throw new Error(
+      "Check EventSync database grants, Supabase keys and email authentication.",
+    );
+}
 const signIn = enabled ? '<a href="/workspace">Sign in</a>' : "";
 const footer = `<footer class="wrap"><a class="logo" href="/"><img src="/eventsync.svg" width="43" height="43" alt="">EventSync</a><div>${signIn}<a href="/about">About</a><a href="/checker">Invite checker</a></div></footer>`;
 const memory = `<section class="memory" id="memory"><div class="wrap">
