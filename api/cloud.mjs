@@ -3,7 +3,8 @@ import { z } from "zod";
 import { randomUUID, createHash } from "node:crypto";
 import { command, boardId, Failure } from "../schemas.mjs";
 import { decodePoster } from "../poster-data.mjs";
-import { openBoard } from "../hosted/ledger.mjs";
+import { demo, attendee, projection, view } from "../hosted/features.mjs";
+import { openBoard, prove } from "../hosted/ledger.mjs";
 
 const credentials = z
   .object({
@@ -75,7 +76,7 @@ export default async function handler(req, res) {
         req.headers["x-vercel-forwarded-for"]?.split(",")[0].trim()) ||
       req.socket?.remoteAddress ||
       "unknown";
-    throttle(ip, 120);
+    throttle(ip, op === "live" ? 1500 : 120);
     const call = (path, options = {}, token = null) =>
       fetch(url + path, {
         ...options,
@@ -188,6 +189,28 @@ export default async function handler(req, res) {
       }
       return startSession(result);
     }
+    if (op === "live")
+      return await attendee({ req, res, checked, send, origin: SITE_ORIGIN });
+    const cmd = post ? command.parse(req.body) : null;
+    if (
+      cmd?.action === "judge" ||
+      (cmd?.action !== "create" &&
+        ["board", "history", "current", "workspace"].includes(op) &&
+        (req.query.judge !== undefined ||
+          req.query.event === undefined ||
+          req.query.event === "tech"))
+    ) {
+      return await demo({
+        req,
+        res,
+        op,
+        cmd,
+        checked,
+        json,
+        send,
+        limit: (key, max) => throttle(key + ":" + ip, max),
+      });
+    }
     const session = token ? await call("/auth/v1/user", {}, token) : null;
     if (session && !session.ok && ![401, 403].includes(session.status))
       throw Error("auth");
@@ -209,15 +232,35 @@ export default async function handler(req, res) {
     if (!post && op === "events")
       return send(
         await (
-          await checked(mine + "&select=id,name&order=updated_at.desc")
+          await checked(mine + "&select=id,name,archived&order=updated_at.desc")
         ).json(),
       );
-    if (!["board", "current", "history", "poster", "events"].includes(op))
+    if (
+      ![
+        "board",
+        "current",
+        "history",
+        "poster",
+        "events",
+        "workspace",
+      ].includes(op)
+    )
       fail(404, "Unknown route.");
     if (post && !["events", "board"].includes(op))
       fail(405, "Unsupported method.");
-    const cmd = post ? command.parse(req.body) : null;
-    if (cmd && !["create", "manage", "check"].includes(cmd.action))
+    if (
+      cmd &&
+      ![
+        "create",
+        "manage",
+        "check",
+        "share",
+        "unshare",
+        "archive",
+        "restore",
+        "proof",
+      ].includes(cmd.action)
+    )
       fail(400, "Invalid operation.");
     const creating = cmd?.action === "create";
     if (post) throttle("write:" + owner, 30);
@@ -230,7 +273,9 @@ export default async function handler(req, res) {
             await checked(
               target +
                 "&select=" +
-                (op === "poster" ? "poster" : "snapshot,revision,poster"),
+                (op === "poster"
+                  ? "poster"
+                  : "snapshot,revision,poster,archived"),
             )
           ).json()
         )[0];
@@ -244,6 +289,9 @@ export default async function handler(req, res) {
     }
     if (cmd && !creating && (cmd.id !== id || cmd.revision !== row.revision))
       fail(409, "Reload the latest decision.");
+    if (cmd?.action === "proof") return send(await prove(row.snapshot));
+    if (row?.archived && cmd && !["restore", "unshare"].includes(cmd.action))
+      fail(400, "Restore this event before editing.");
     if (cmd?.action === "check" && (cmd.index === 0) !== Boolean(cmd.poster))
       fail(400, "Check the poster upload.");
     if (creating && cmd.samples && !cmd.poster) fail(400, "Attach the poster.");
@@ -252,21 +300,7 @@ export default async function handler(req, res) {
       cmd.asset = createHash("sha256").update(image).digest("hex");
     if (row && row.snapshot?.id !== id) throw Error("state");
     const { board, snapshot } = await openBoard(row?.snapshot, cmd);
-    if (!cmd) {
-      if (op === "current")
-        return send({ id, approved: board.approved, revision: board.revision });
-      if (op === "history")
-        return send({
-          id,
-          revision: board.revision,
-          items: board.events
-            .filter((e) => ["approval", "original"].includes(e.kind))
-            .reverse(),
-          before: null,
-          previous: null,
-        });
-      return send(board);
-    }
+    if (!cmd) return send(view(board, op, req.query.before));
     if (JSON.stringify(snapshot).length > 900000)
       fail(413, "Board history is full. Create a new event.");
     let poster = row?.poster || null;
@@ -279,6 +313,8 @@ export default async function handler(req, res) {
       });
     }
     const record = {
+      ...projection(board),
+      archived: board.archived,
       name: board.profile.name,
       revision: board.revision,
       snapshot,

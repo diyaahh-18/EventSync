@@ -109,6 +109,7 @@ async function sync(action, params = {}) {
       return sync();
     }
     if (r.status === 401) {
+      if (document.documentElement.hasAttribute("data-hosted")) selectEvent("");
       location.reload();
       return;
     }
@@ -212,7 +213,7 @@ async function sync(action, params = {}) {
   } catch {
     if (!s) return fallback();
     if (modal.open) modal.close();
-    toast("Could not sync. Check your local server and reload.");
+    toast("Could not sync. Check your connection and reload.");
   }
 }
 function art(i, d, compare = true) {
@@ -399,7 +400,7 @@ for (const [id, key, fn] of [
     () =>
       show(
         "Reset demo?",
-        "<p>Start a fresh board with the original four announcements. The previous board stays on disk.</p>",
+        `<p>Start a fresh board with the original four announcements. ${document.documentElement.hasAttribute("data-hosted") ? "This replaces the current demo and its active link." : "The previous board stays on disk."}</p>`,
         "Reset demo",
         () => {
           timeline = false;
@@ -533,6 +534,10 @@ if (focused) {
 if (window.hostedWorkspace) window.hostedWorkspace();
 else
   sync().then(() => {
+    if (!focused && s && location.hash === "#judge") {
+      history.replaceState(null, "", location.pathname);
+      return startJudge();
+    }
     if (!focused || !s) return;
     const entry = location.hash;
     if (entry) history.replaceState(null, "", location.pathname);

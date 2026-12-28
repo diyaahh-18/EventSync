@@ -87,6 +87,7 @@ function renderFocus() {
   focusMenu();
   main.innerHTML = `<section class="intro reference" aria-label="Approved event"></section>
  <div id=liveTools></div>
+ ${document.documentElement.hasAttribute("data-hosted") ? `<div class="hostedTools"><a href="/organizer#judge">Judge demo</a><a href="/organizer">Timeline & tools</a><a href="/studio">Studio</a><button data-action="proof">Persistence proof</button><button data-action="inspect">Inspector</button>${s.checks && !s.archived ? '<button data-action="archive">Archive</button>' : ""}</div>` : ""}
  <section id=channels aria-labelledby=channelTitle></section>
  <h2 id=draftTitle>Check a message or poster</h2>
  <div class=checker id=checker><section class=compose>
@@ -94,7 +95,7 @@ function renderFocus() {
  <textarea id=draft maxlength=8000 placeholder="Paste a WhatsApp message or email here…"></textarea>
  <div class=postActions><input type=file hidden id=scanImage accept="image/jpeg,image/png,image/webp">${s.events.some((e) => ["original", "approval"].includes(e.kind) && e.details.venue !== s.approved.venue) ? "<button id=tryContext>Try two venues</button>" : ""}<button id=pickImage>${ic("upload")} Upload poster</button>${s.posterFile ? '<button data-action="poster">Saved poster</button>' : ""}<button id=jump hidden></button><span id=localNote aria-live=polite></span></div>
  </section><section id=result aria-live=polite tabindex="-1"></section></div>
- <div class=footnote><span>${ic("db")} Irys Blackboard</span><span>Local copies only</span><button id=quickDemo>${ic("play")} Judge demo</button><button id=brief>Project brief</button></div>`;
+ <div class=footnote><span>${ic("db")} Irys Blackboard</span><span>Local copies only</span><button id=quickDemo>${ic("play")} ${document.documentElement.hasAttribute("data-hosted") ? "Quick demo" : "Judge demo"}</button><button id=brief>Project brief</button></div>`;
   reference();
 
   const input = $("#draft");
@@ -104,12 +105,14 @@ function renderFocus() {
     $("#result").scrollIntoView({ block: "start" });
   };
   input.oninput = () => queueCheck(350);
-  if (window.hostedWorkspace) {
-    $("#quickDemo").remove();
-    $("#brief").remove();
-    $(".footnote span:nth-child(2)").textContent =
-      "Private event · Nothing is published";
-  } else $("#quickDemo").onclick = quickDemo;
+  $("#quickDemo").onclick = quickDemo;
+  if (document.documentElement.hasAttribute("data-hosted")) {
+    $(".footnote span:nth-child(2)").textContent = s.checks
+      ? liveToken()
+        ? "Live link enabled"
+        : "Private event"
+      : "Synthetic data";
+  }
   $("#tryDemo").onclick = () => {
     const run = () => {
       modal.close();

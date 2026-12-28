@@ -1,7 +1,7 @@
 {
   "framework": null,
   "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
-  "buildCommand": "node vercel-site/build.mjs",
+  "buildCommand": "npm run build && node vercel-site/build.mjs",
   "outputDirectory": "vercel-site/dist",
   "rewrites": [
     {
@@ -47,6 +47,26 @@
     {
       "source": "/api/poster",
       "destination": "/api/cloud?op=poster"
+    },
+    {
+      "source": "/api/workspace",
+      "destination": "/api/cloud?op=workspace"
+    },
+    {
+      "source": "/live/:link",
+      "destination": "/attendee/index.html"
+    },
+    {
+      "source": "/api/live/:link",
+      "destination": "/api/cloud?op=live&link=:link"
+    },
+    {
+      "source": "/api/live/:link/qr",
+      "destination": "/api/cloud?op=live&link=:link&format=png"
+    },
+    {
+      "source": "/api/live/:link/qr.svg",
+      "destination": "/api/cloud?op=live&link=:link&format=svg"
     }
   ],
   "functions": {

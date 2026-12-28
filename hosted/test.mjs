@@ -30,6 +30,7 @@ assert.equal(
 );
 const users = new Map(),
   rows = [],
+  demoRows = [],
   objects = new Map();
 globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
   const { origin: base, pathname, searchParams: q } = new URL(url);
@@ -78,13 +79,15 @@ globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
     if (method === "DELETE") objects.delete(pathname);
     return new Response(objects.get(pathname));
   }
-  assert.equal(pathname, "/rest/v1/eventsync_boards");
+  const table = pathname === "/rest/v1/eventsync_demos" ? demoRows : rows;
+  if (table === rows) assert.equal(pathname, "/rest/v1/eventsync_boards");
+  if (method === "DELETE") return new Response(null, { status: 204 });
   if (method === "POST") {
-    rows.push(JSON.parse(body));
+    table.push(JSON.parse(body));
     return Response.json([{}]);
   }
-  const found = rows.filter((row) =>
-    ["id", "owner", "revision"].every(
+  const found = table.filter((row) =>
+    ["id", "owner", "revision", "slot", "live_hash"].every(
       (k) => !q.has(k) || q.get(k) === "eq." + row[k],
     ),
   );
@@ -104,7 +107,7 @@ globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
 async function run(op, cookie = "", event, body, status = 200, overrides = {}) {
   const req = {
     method: body ? "POST" : "GET",
-    query: { op, event },
+    query: { op, ...(typeof event === "object" ? event : { event }) },
     body,
     headers: {
       origin,
@@ -129,6 +132,8 @@ async function run(op, cookie = "", event, body, status = 200, overrides = {}) {
     if (headers["Set-Cookie"])
       assert.match(headers["Set-Cookie"], /Max-Age=0$/);
   }
+  if (headers["Set-Cookie"]?.startsWith("__Host-es-demo="))
+    return { ...result, cookie: headers["Set-Cookie"].split(";")[0] };
   return headers["Set-Cookie"] || result;
 }
 const signup = (name) =>
@@ -239,4 +244,74 @@ for (let i = 0; i < 2; i++)
 await run("account/verify", "", null, { ...pending, code: "111111" }, 429);
 process.stdout.write(
   "PASS simulated Supabase HTTP, owner isolation, private poster, stale write, real MCP fresh reads and late invitation\n",
+);
+const pulse = await run("board");
+assert.ok(pulse.cookie && pulse.cards.length === 4);
+const action = (b, action, values = {}) => ({
+  action,
+  id: b.id,
+  revision: b.revision,
+  ...values,
+});
+const judge = await run(
+  "board",
+  pulse.cookie,
+  null,
+  action(pulse, "judge", { scenario: "date" }),
+);
+const scope = { judge: judge.id };
+await run("board", "__Host-es-demo=" + "1".repeat(48), scope, null, 410);
+const moved = await run(
+  "board",
+  pulse.cookie,
+  scope,
+  action(judge, "approve", {
+    details: { ...judge.approved, date: "2026-10-31" },
+  }),
+);
+const fixed = await run("board", pulse.cookie, scope, action(moved, "all"));
+const late = await run("board", pulse.cookie, scope, action(fixed, "late"));
+assert.equal(late.approved.date, "2026-10-31");
+assert.equal(late.cards[2].date, "2026-10-24");
+assert.equal(
+  (await run("board", pulse.cookie, scope, action(late, "proof"))).match,
+  true,
+);
+assert.equal((await run("board", pulse.cookie)).id, pulse.id);
+assert.notEqual(
+  (await run("board", pulse.cookie, null, action(pulse, "reset"))).id,
+  pulse.id,
+);
+assert.ok((await run("workspace", pulse.cookie, "tech")).fingerprint);
+await run("board", other, id, action(again, "share"), 404);
+const shared = await run("board", owner, id, action(again, "share"));
+const link = shared.events.at(-1).link;
+const attendee = await run("live", "", { link });
+assert.deepEqual(Object.keys(attendee).sort(), [
+  "approved",
+  "approvedAt",
+  "name",
+  "verifiedAt",
+]);
+assert.equal(
+  (await run("live", "", { link, format: "png" })).subarray(1, 4).toString(),
+  "PNG",
+);
+const changed = await run(
+  "board",
+  owner,
+  id,
+  action(shared, "manage", { profile, details }),
+);
+assert.equal((await run("live", "", { link })).approved.venue, details.venue);
+const revoked = await run("board", owner, id, action(changed, "unshare"));
+await run("live", "", { link }, null, 404);
+const archived = await run("board", owner, id, action(revoked, "archive"));
+await run("board", owner, id, action(archived, "share"), 400);
+assert.equal(
+  (await run("board", owner, id, action(archived, "restore"))).archived,
+  false,
+);
+process.stdout.write(
+  "PASS isolated demos, reset, ID-only proof, live QR, revocation and archive\n",
 );

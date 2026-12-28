@@ -37,6 +37,10 @@ function accountDialog(create = false, signup = false) {
     );
     return;
   }
+  if (document.documentElement.hasAttribute("data-hosted")) {
+    location.assign("/workspace" + (create ? "#create" : ""));
+    return;
+  }
   show(
     signup ? "Create a private account" : "Sign in",
     `<p>${create ? "Sign in to create your private event." : "Open your private events on this device."} Pulse Fest is available to everyone.</p>

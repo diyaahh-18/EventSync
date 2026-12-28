@@ -4,16 +4,25 @@ function sessionChanged() {
   forgetView();
 }
 window.hostedWorkspace = async function workspaceStart() {
-  if (location.hash) history.replaceState(null, "", location.pathname);
+  const create = location.hash === "#create";
+  if (location.hash && !create)
+    history.replaceState(null, "", location.pathname);
   try {
     await loadAccount();
     if (!personalName) return hostedLogin(false);
+    if (create) history.replaceState(null, "", location.pathname);
     await refreshEvents();
-    if (!catalog.some((e) => e.id === selectedEvent))
-      selectEvent(catalog[0]?.id || "");
-    if (selectedEvent) return sync();
+    if (!catalog.some((e) => e.id === selectedEvent)) selectEvent("");
+    if (!selectedEvent && catalog.some((e) => !e.demo))
+      selectEvent(catalog.find((e) => !e.demo).id);
+    if (selectedEvent) {
+      await sync();
+      if (create) actions.create();
+      return;
+    }
     main.innerHTML =
-      '<section class="trust workspaceIntro"><h1>Your events</h1><p>Create your first private event to check a poster, website, WhatsApp message and email against one approved decision.</p><button class="primary" data-action="create">Create event</button><button data-action="personal">Account</button></section>';
+      '<section class="trust workspaceIntro"><h1>Your events</h1><p>Create your first private event to check a poster, website, WhatsApp message and email against one approved decision.</p><button class="primary" data-action="create">Create event</button><button data-action="personal">Account</button><p><a href="/checker">Explore Pulse Fest</a> · <a href="/organizer#judge">Judge demo</a></p></section>';
+    if (create) actions.create();
   } catch {
     main.innerHTML =
       '<section class="trust workspaceIntro"><h1>Workspace unavailable</h1><p role="alert">The account service is unavailable. Try again later or check a message without saving it.</p><a href="/checker">Open invite checker</a></section>';
@@ -31,7 +40,7 @@ function hostedLogin(register) {
  <button class="primary">${register ? "Create account" : "Sign in"}</button></form>
  <button id="alternate">${register ? "Already registered? Sign in" : "Create an account"}</button>
  ${register ? "" : '<button id="haveCode">Enter an email code</button>'}
- <p><a href="/checker">Check an invite without signing in</a></p></section>`;
+ <p><a href="/checker">Explore Pulse Fest without signing in</a></p></section>`;
   const form = $("#hostedLogin");
   const other = $("#alternate");
   const haveCode = $("#haveCode");

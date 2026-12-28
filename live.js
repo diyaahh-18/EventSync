@@ -4,6 +4,11 @@ const attendeeURL = (token) =>
 const offlineQR =
   document.querySelector('meta[name="qr-mode"]')?.content === "offline";
 function liveToken(board = s) {
+  if (document.documentElement.hasAttribute("data-hosted"))
+    return board.archived
+      ? null
+      : board.events.findLast((e) => ["sharing", "archive"].includes(e.kind))
+          ?.link;
   if (selectedEvent === "tech") return "tech";
   return board.archived
     ? null
@@ -26,7 +31,7 @@ function liveTools() {
  <div class=liveBar>
  <button id=reviewChanges aria-expanded=false aria-controls=changeReview>${ic("grid")} Review changes</button>
  <button id=historyLive>${ic("history")} Change history</button>
- ${s.archived ? "" : `${s.checks ? "" : `<button id=exportLive>${ic("copy")} Correction pack</button>`}${window.hostedWorkspace ? "" : `<button id=openLive>${ic(liveToken() ? "qr" : "lock")} Attendee QR${liveToken() ? "" : " · Private"}</button>`}`}
+ ${s.archived ? "" : `${s.checks ? "" : `<button id=exportLive>${ic("copy")} Correction pack</button>`}${`<button id=openLive>${ic(liveToken() ? "qr" : "lock")} Attendee QR${liveToken() ? "" : " · Private"}</button>`}`}
 </div><section id=changeReview aria-labelledby=reviewTitle hidden></section>`;
 }
 function bindLive() {
@@ -69,7 +74,7 @@ async function liveDialog() {
       isOffline() ? "Create an offline QR?" : "Enable EventSync Live?",
       isOffline()
         ? "<p>This private preview creates a code with the current name, venue, date and time. It works offline. Print a new copy after each change. Existing copies cannot be revoked.</p>"
-        : `<p>Anyone with the link or QR code can see the event name, approved venue, date, time and approval timestamp, including future changes. The original poster, contact and history stay private. Offline QR codes contain a permanent copy of the details and cannot be revoked.</p><p>Enable only for events you want to share. Nothing is sent automatically.</p>`,
+        : `<p>Anyone with the link or QR code can see the event name, approved venue, date, time and approval timestamp, including future changes. The original poster, contact and history stay private. Offline QR codes contain a permanent copy of the details and cannot be revoked.</p><p>Enable only for events you want to share. Nothing is sent automatically.${document.documentElement.hasAttribute("data-hosted") && !s.checks ? " Synthetic demo links expire after 24 hours of inactivity." : ""}</p>`,
       isOffline() ? "Create offline QR" : "Enable live link",
       async () => {
         modal.querySelector(".primary").disabled = true;
@@ -87,7 +92,7 @@ async function liveDialog() {
     <a href="${token === "pulse" && pulseURL ? pulseURL : route}" target="_blank" rel="noopener noreferrer">${isOffline() ? "Organizer preview · sign-in required" : "Open attendee page"} ↗</a></div></div>
     <p>${isOffline() ? "Offline copy · Scan with a text QR reader. No login required. Download a new code after each change." : "Scans open the latest approved details while the link is active."}</p>
     <div class=liveActions><a download="EventSync-QR.png" href="/api${route}/qr">Download PNG</a><a download="EventSync-QR.svg" href="/api${route}/qr.svg">Download SVG</a><button id=qrPrint>Poster with QR</button><button id=copyLive>${isOffline() ? "Copy details" : "Copy link"}</button></div>
- ${selectedEvent && selectedEvent !== "tech" ? "<button id=stopLive>Revoke link</button>" : ""}`,
+ ${document.documentElement.hasAttribute("data-hosted") || (selectedEvent && selectedEvent !== "tech") ? "<button id=stopLive>Revoke link</button>" : ""}`,
     "Done",
     () => modal.close(),
   );

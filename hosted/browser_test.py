@@ -63,7 +63,7 @@ def check(browser, width):
     context.on("console", lambda msg: errors.append(msg.text) if "content security policy" in msg.text.lower() else None)
     context.set_default_timeout(10000)
     page = context.new_page()
-    for path in ["/", "/checker", "/about", "/workspace"]:
+    for path in ["/", "/invite", "/about", "/workspace"]:
         page.goto(origin + path)
         page.wait_for_selector("h1")
     other = context.new_page()

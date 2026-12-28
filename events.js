@@ -1,9 +1,19 @@
 let selectedEvent = sessionStorage.getItem("selectedEvent") || "",
   catalog = [];
 async function refreshEvents() {
-  const [r] = await Promise.all([fetch("/api/events"), loadAccount()]);
-  if (!r.ok) throw Error();
-  catalog = await r.json();
+  const hosted = document.documentElement.hasAttribute("data-hosted");
+  if (hosted) await loadAccount();
+  if (hosted && !personalName) catalog = [];
+  else {
+    const [r] = await Promise.all([
+      fetch("/api/events"),
+      hosted ? null : loadAccount(),
+    ]);
+    if (!r.ok) throw Error();
+    catalog = await r.json();
+  }
+  if (hosted)
+    catalog.unshift({ id: "pulse", demo: true, name: "Pulse Fest ’26" });
   if (selectedEvent === "tech")
     catalog.unshift({
       id: "tech",
@@ -13,7 +23,7 @@ async function refreshEvents() {
 }
 function eventBar() {
   return `<div class="eventBar"><label for="switchEvent">My events</label><select id="switchEvent" aria-label="Switch event">
- ${catalog.map((e) => `<option value="${e.demo ? "" : e.id}" ${e.tech || e.id === s.id ? "selected" : ""}>${esc(e.name)} · ${e.demo || e.tech ? "Synthetic Demo" : "Your Event"}${e.archived ? " · Archived" : ""}</option>`).join("")}
+ ${catalog.map((e) => `<option value="${e.demo ? "" : e.id}" ${e.demo ? (!selectedEvent ? "selected" : "") : e.tech || e.id === s.id ? "selected" : ""}>${esc(e.name)} · ${e.demo || e.tech ? "Synthetic Demo" : "Your Event"}${e.archived ? " · Archived" : ""}</option>`).join("")}
  </select><button data-action="create">＋ Create Event</button><button class="personal" data-action="personal">${personalName ? ic("lock") + " Account" : "Sign in"}</button></div>`;
 }
 function selectEvent(id) {
@@ -25,7 +35,8 @@ function selectEvent(id) {
 document.addEventListener("change", (e) => {
   if (e.target.id !== "switchEvent") return;
   selectEvent(e.target.value);
-  location.reload();
+  if (window.hostedWorkspace && !selectedEvent) location.assign("/checker");
+  else location.reload();
 });
 const labels = {
   name: "Event name",

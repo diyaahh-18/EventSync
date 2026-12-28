@@ -55,8 +55,10 @@ export async function api(path, body) {
       : {}),
   });
   if (!res.ok) {
-    if (res.status === 401 && path.startsWith("/api/workspace"))
+    if (res.status === 401 && path.startsWith("/api/workspace")) {
+      sessionStorage.removeItem("selectedEvent");
       location.reload();
+    }
     throw Error(
       (await res.json()).error || "Unable to verify the current record.",
     );

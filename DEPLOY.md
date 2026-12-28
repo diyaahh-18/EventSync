@@ -2,10 +2,10 @@
 
 ## Vercel preview
 
-The Vercel configuration builds a static site from `vercel-site/build.mjs`.
+Vercel builds the public pages and runs a serverless API for configured projects.
 It includes the interactive Pulse Fest demo and a text invite checker that
 runs entirely in the browser. Run `npm ci --ignore-scripts` followed by
-`node vercel-site/build.mjs` to generate `vercel-site/dist`.
+`npm run build && node vercel-site/build.mjs` to generate `vercel-site/dist`.
 
 Set `SITE_ORIGIN` to the public HTTPS origin if you use a different domain.
 After building, run `python vercel-site/test_ui.py` with the Playwright
@@ -19,7 +19,7 @@ following configuration enables the private workspace at `/workspace`.
 
 1. Create a **dedicated** Supabase Free project. Use the SQL Editor to run
    [hosted/schema.sql](hosted/schema.sql) once. It creates the boards table
-   and a private poster bucket. Do not add public Storage policies.
+   and a private poster bucket. Run [hosted/restore.sql](hosted/restore.sql) next to add demo isolation, sharing and archive support. Existing installations only need the second script. Do not add public Storage policies.
 2. Under Authentication, enable Email and set Site URL to
    `https://eventsync-snowy.vercel.app/workspace` or your equivalent.
    Configure SMTP before inviting external users. The default email service
@@ -44,8 +44,15 @@ access the database and private bucket. The function scopes reads and writes
 to the verified user ID and conditionally updates the previous revision.
 Each read restores a private snapshot into a temporary directory and runs the
 official Blackboard MCP. A failure returns an error instead of a successful
-verification. The public demo remains synthetic. Live attendee sharing is
-available only on the standalone Node deployment.
+verification. The public demo remains synthetic. The four-channel dashboard is at `/checker`, the quick text tool at
+`/invite`, guided scenarios at `/organizer#judge`, and the comparison studio
+at `/studio`. Demo boards are scoped to a secure browser cookie. They expire
+after 24 hours of inactivity or one hour for guided runs. Expired rows are
+removed on subsequent demo creation. Personal events persist independently.
+Sharing requires explicit opt-in. The public API reads only the approved
+projection, committed alongside the snapshot and removed upon revocation or
+archive. The proof stages the saved MCP file before launching an independent
+reader with only its board ID.
 
 Run `node hosted/test.mjs` to check the API with a simulated Supabase HTTP
 service and the real MCP. This does not test a live database or email delivery.

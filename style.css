@@ -4235,3 +4235,25 @@ button.primary {
 .workspaceIntro [role="alert"] {
   color: var(--danger);
 }
+.hostedTools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 16px;
+}
+.hostedTools a,
+.hostedTools button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

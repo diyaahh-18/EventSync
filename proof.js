@@ -36,7 +36,7 @@ function proofView(saved, result) {
    result
      ? `<div class=proofCounts><span><b>${saved.checks ? saved.checks.filter(Boolean).length : saved.cards.length}/${saved.cards.length}</b> channel copies recovered</span><span><b>${result.count}</b> history records recovered</span></div>
  ${retained ? `<div class=remembered><small>OLD INVITATION · ${retained.toUpperCase()}</small><div><del>${fmt(late.details, retained)}</del> ${ic("arrow")} <strong>${fmt(result.approved, retained)}</strong></div>The old WhatsApp message stayed in history. The organizer’s decision still stands.</div>` : ""}
- <details><summary>How did EventSync check?</summary><p>The dashboard stayed open. A new reader started its own Irys Blackboard MCP server and called bb_get_state. It received no event details or original evidence as input.</p><p>Process ${result.pid} · ${result.elapsed} ms · All decisions, copies and records matched.</p><code>node board.mjs ${result.id}</code></details>`
+ <details><summary>How did EventSync check?</summary><p>The dashboard stayed open. ${document.documentElement.hasAttribute("data-hosted") ? "EventSync restored the saved Blackboard file from Supabase. " : ""}A new reader started its own Irys Blackboard MCP server and called bb_get_state. It received no event details or original evidence as input.</p><p>Process ${result.pid} · ${result.elapsed} ms · All decisions, copies and records matched.</p><code>node board.mjs ${result.id}</code></details>`
      : ""
  }</div>`;
 }

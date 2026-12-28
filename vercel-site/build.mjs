@@ -40,19 +40,27 @@ for (const [name, source] of Object.entries(assets))
 const { enabled, url, key, secret } = hostedConfig();
 if (enabled && process.env.VERCEL_ENV === "production") {
   // Only promote a configured deployment if its database and email provider work.
-  const [db, auth] = await Promise.all([
-    fetch(url + "/rest/v1/eventsync_boards?select=id&limit=0", {
-      headers: serviceHeaders(secret),
-      redirect: "error",
-      signal: AbortSignal.timeout(10000),
-    }),
+  const [db, auth, demos] = await Promise.all([
+    fetch(
+      url + "/rest/v1/eventsync_boards?select=id,live_hash,archived&limit=0",
+      {
+        headers: serviceHeaders(secret),
+        redirect: "error",
+        signal: AbortSignal.timeout(10000),
+      },
+    ),
     fetch(url + "/auth/v1/settings", {
       headers: { apikey: key },
       redirect: "error",
       signal: AbortSignal.timeout(10000),
     }),
+    fetch(url + "/rest/v1/eventsync_demos?select=id&limit=0", {
+      headers: serviceHeaders(secret),
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    }),
   ]);
-  if (!db.ok || !auth.ok || !(await auth.json()).external?.email)
+  if (!demos.ok || !db.ok || !auth.ok || !(await auth.json()).external?.email)
     throw new Error(
       "Check EventSync database grants, Supabase keys and email authentication.",
     );
@@ -160,6 +168,7 @@ let workspace = shell(
 if (enabled) {
   const template = await readFile(join(root, "index.html"), "utf8");
   workspace = template
+    .replace("<html lang=en>", "<html lang=en data-hosted>")
     .replace(
       /<title>.*?<\/title>/,
       presentation(
@@ -191,3 +200,76 @@ if (enabled) {
   }
 }
 await writeFile(join(out, "workspace/index.html"), workspace);
+
+if (enabled) {
+  const { execFileSync } = await import("node:child_process");
+  const pages = JSON.parse(
+    execFileSync(process.execPath, ["vercel-site/pages.mjs"], {
+      cwd: root,
+      encoding: "utf8",
+      env: {
+        PATH: process.env.PATH,
+        PUBLIC_ORIGIN: origin,
+        EVENTSYNC_SKIP_DOTENV: "1",
+      },
+    }),
+  );
+  for (const [url, source] of Object.entries(files)) {
+    if (
+      ![
+        "/studio.js",
+        "/studio.css",
+        "/attend.js",
+        "/verify-invite.js",
+        "/guest.css",
+        "/welcome.js",
+        "/pilot.js",
+        "/pilot.css",
+        "/study.pdf",
+        "/demo.mp4",
+      ].includes(url)
+    )
+      continue;
+    await copyFile(join(root, source), join(out, url));
+  }
+  await mkdir(join(out, "invite"), { recursive: true });
+  await copyFile(
+    join(out, "checker/index.html"),
+    join(out, "invite/index.html"),
+  );
+  for (const [route, html] of Object.entries(pages)) {
+    const dir = join(out, route === "/live" ? "attendee" : route);
+    await mkdir(dir, { recursive: true });
+    let body = html
+      .replace("<html lang=en>", "<html lang=en data-hosted>")
+      .replace("href=style.css", 'href="/style.css"')
+      .replaceAll("<script src=" + "evidence.js", "<script src=/evidence.js")
+      .replace(/<script src=([a-z0-9-]+\.js)>/g, "<script src=/$1>");
+    if (route === "/" || route === "/about")
+      body = body
+        .replace('href="/checker">Open workspace', 'href="/workspace">Sign in')
+        .replace(
+          '<a href="/about"',
+          '<a href="/checker">Dashboard</a><a href="/about"',
+        )
+        .replace(
+          '<a href="/privacy">',
+          '<a href="/studio">Studio</a><a href="/invite">Text checker</a><a href="/privacy">',
+        );
+    if (route === "/privacy")
+      body = body
+        .replace(
+          "on the organizer’s server. Pulse Fest and TechSpark are shared synthetic events.",
+          "in Supabase. Pulse Fest and TechSpark are synthetic examples scoped to a browser.",
+        )
+        .replace(
+          "The server stores usernames and salted password hashes.",
+          "Supabase Auth manages email and password credentials.",
+        )
+        .replace(
+          "The server counts generic interface failures without collecting message bodies or screen contents.",
+          "",
+        );
+    await writeFile(join(dir, "index.html"), body);
+  }
+}

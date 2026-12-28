@@ -507,8 +507,12 @@ function Audit({ b, refresh }) {
               {e.reason ? " · " + e.reason : ""}
             </small>
           </td>
-          <td data-label="Previous">{previous && k !== "profile" ? val(previous, k) : "—"}</td>
-          <td data-label="Approved">{k === "profile" ? e.profile?.name : val(e.details, k)}</td>
+          <td data-label="Previous">
+            {previous && k !== "profile" ? val(previous, k) : "—"}
+          </td>
+          <td data-label="Approved">
+            {k === "profile" ? e.profile?.name : val(e.details, k)}
+          </td>
           <td data-label="Irys hash">
             <details>
               <summary>{short(e.hash)}</summary>
@@ -671,7 +675,14 @@ function App() {
   }, [event]);
   useEffect(() => {
     let timeout;
-    Promise.all([api("/api/events"), api("/api/account")])
+    const hosted = document.documentElement.hasAttribute("data-hosted");
+    api("/api/account")
+      .then(async (u) => {
+        const events = hosted && !u.username ? [] : await api("/api/events");
+        if (hosted)
+          events.unshift({ id: "pulse", demo: true, name: "Pulse Fest ’26" });
+        return [events, u];
+      })
       .then(([events, u]) => {
         options(events);
         account(u.username);
@@ -929,7 +940,9 @@ function App() {
               >
                 <Mark />
                 <span className="navFull">{label}</span>
-                <span className="navShort">{["Review", "Poster QR", "History"][n]}</span>
+                <span className="navShort">
+                  {["Review", "Poster QR", "History"][n]}
+                </span>
               </button>
             );
           })}
