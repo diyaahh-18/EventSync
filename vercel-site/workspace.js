@@ -1,4 +1,8 @@
-/* global forgetView */
+/* global forgetView, accountTabs */
+function sessionChanged() {
+  accountTabs?.postMessage("changed");
+  forgetView();
+}
 window.hostedWorkspace = async function workspaceStart() {
   if (location.hash) history.replaceState(null, "", location.pathname);
   try {
@@ -19,7 +23,7 @@ function hostedLogin(register) {
   main.innerHTML = `<section class="trust workspaceIntro">
  <small>Organizer workspace</small><h1>${register ? "Create your account" : "Sign in"}</h1>
  <p>Keep your events, posters and approved details private. Hosted accounts are separate from local accounts.</p>
- <form id="hostedLogin">
+ <form id="hostedLogin" method="post">
  <label>Email<input name="username" type="email" autocomplete="username" maxlength="254" required></label>
  <label>Password<input name="password" type="password" autocomplete="${register ? "new" : "current"}-password" minlength="12" maxlength="128" required></label>
  ${register ? "<p>Use at least 12 characters. Check your email to confirm your account.</p>" : ""}
@@ -60,7 +64,8 @@ function hostedLogin(register) {
         verifyEmail(form.elements.username.value);
         return;
       }
-      forgetView();
+      if (result.ok !== true) throw Error("Session unavailable");
+      sessionChanged();
     } catch {
       message.textContent =
         "Could not sign in. Check your connection and try again.";
@@ -74,8 +79,8 @@ function hostedLogin(register) {
 function verifyEmail(email) {
   main.innerHTML = `<section class="trust workspaceIntro">
  <small>Organizer workspace</small><h1>Verify your email</h1>
- <p>Enter the code from your EventSync email. If you received a link instead, open it once, then return here to sign in.</p>
- <form id="hostedLogin">
+ <p>Enter the code from your EventSync email. Already verified? Sign in with your password. Existing accounts won’t receive a new signup code.</p>
+ <form id="hostedLogin" method="post">
  <label>Email<input name="username" type="email" autocomplete="email" maxlength="254" required></label>
  <label>Verification code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" title="Enter the 6 to 10 digits from your email" required></label>
  <p role="alert"></p><p role="status"></p>
@@ -117,7 +122,10 @@ function verifyEmail(email) {
         error.textContent = result.error || "Please try again.";
         return;
       }
-      if (!resend) return forgetView();
+      if (!resend) {
+        if (result.ok !== true) throw Error("Session unavailable");
+        return sessionChanged();
+      }
       status.textContent = "Check your inbox for the latest message.";
       code.value = "";
     } catch {

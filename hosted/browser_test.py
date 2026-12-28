@@ -1,0 +1,98 @@
+"""Test the Vercel build and CSP without contacting a real mailbox or API."""
+import json
+import os
+import subprocess
+import time
+import tempfile
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+origin = "https://workspace.invalid"
+sandbox = tempfile.TemporaryDirectory()
+assets = Path(sandbox.name).resolve() / "test-site"
+headers = {h["key"]: h["value"] for h in json.loads(Path("vercel.json").read_text())["headers"][0]["headers"]}
+subprocess.run(["node", str(Path("vercel-site/build.mjs").resolve()), "--fixture"], cwd=sandbox.name, check=True, env={
+    "PATH": os.environ["PATH"], "SITE_ORIGIN": origin,
+    "SUPABASE_URL": "https://fixture.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "fixture-public",
+    "SUPABASE_SECRET_KEY": "fixture-private",
+})
+
+
+def check(browser, width):
+    context = browser.new_context(viewport={"width": width, "height": 850}, service_workers="block")
+    signed_in = False
+    errors = []
+    email = "test@example.org"
+
+    def route(request):
+        nonlocal signed_in
+        req = request.request
+        assert req.url.startswith(origin + "/")
+        path = urlsplit(req.url).path
+        if not path.startswith("/api/"):
+            file = (assets / path.lstrip("/")).resolve()
+            assert file.is_relative_to(assets)
+            if file.is_dir():
+                file /= "index.html"
+            return request.fulfill(path=file, headers=headers)
+        if path == "/api/account":
+            return request.fulfill(json={"username": email if signed_in else None,
+                                         "expires": int(time.time()+600)*1000})
+        if path == "/api/events":
+            assert signed_in
+            return request.fulfill(json=[])
+        assert req.method == "POST" and not urlsplit(req.url).query
+        data = req.post_data_json
+        assert data["username"] == email
+        if path == "/api/account/register":
+            return request.fulfill(json={"confirmation": True})
+        if path == "/api/account/resend":
+            assert set(data) == {"username"}
+            return request.fulfill(json={"confirmation": True})
+        assert path == "/api/account/verify" and set(data) == {"username", "code"}
+        if data["code"] != "012345":
+            return request.fulfill(status=400, json={"error": "Expired code"})
+        signed_in = True
+        request.fulfill(json={"ok": True})
+
+    context.route("**/*", route)
+    context.on("weberror", lambda error: errors.append(str(error.error)))
+    context.on("console", lambda msg: errors.append(msg.text) if "content security policy" in msg.text.lower() else None)
+    context.set_default_timeout(10000)
+    page = context.new_page()
+    for path in ["/", "/checker", "/about", "/workspace"]:
+        page.goto(origin + path)
+        page.wait_for_selector("h1")
+    other = context.new_page()
+    other.goto(origin + "/workspace")
+    other.wait_for_selector("#hostedLogin")
+    page.click("#alternate")
+    assert page.locator("#hostedLogin").get_attribute("method") == "post"
+    page.fill("[name=username]", email)
+    page.fill("[name=password]", "fixture-only-password")
+    page.click("#hostedLogin .primary")
+    page.click("[value=resend]")
+    page.wait_for_selector("text=Check your inbox")
+    page.fill("[name=code]", "111111")
+    page.click("#hostedLogin .primary")
+    page.wait_for_selector("text=Expired code")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.fill("[name=code]", "012345")
+    page.click("#hostedLogin .primary")
+    for tab in [page, other]:
+        tab.wait_for_selector(".workspaceIntro [data-action=create]")
+        assert tab.url == origin + "/workspace"
+    assert not errors, errors
+    context.close()
+    print("PASS hosted CSP, signup, resend, expired code and cross-tab login", width)
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM", "/usr/bin/chromium"))
+    for width in (320, 1440):
+        check(browser, width)
+    browser.close()
+sandbox.cleanup()

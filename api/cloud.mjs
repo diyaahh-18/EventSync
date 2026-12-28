@@ -62,8 +62,17 @@ export default async function handler(req, res) {
         req.headers["content-type"]?.split(";")[0] !== "application/json")
     )
       fail(403, "Open EventSync directly and try again.");
+    if (post) {
+      const limit = ["events", "board"].includes(op) ? 4 * 1024 * 1024 : 4096;
+      if (
+        Number(req.headers["content-length"]) > limit ||
+        Buffer.byteLength(JSON.stringify(req.body ?? null)) > limit
+      )
+        fail(413, "Request too large.");
+    }
     const ip =
-      req.headers["x-vercel-forwarded-for"] ||
+      (process.env.VERCEL === "1" &&
+        req.headers["x-vercel-forwarded-for"]?.split(",")[0].trim()) ||
       req.socket?.remoteAddress ||
       "unknown";
     throttle(ip, 120);
@@ -91,6 +100,17 @@ export default async function handler(req, res) {
       if (r.status === 409) fail(409, "Event changed. Reload and retry.");
       if (!r.ok) throw Error("storage");
       return r;
+    };
+    const startSession = (result) => {
+      if (
+        !result.user?.email_confirmed_at ||
+        !result.access_token ||
+        !Number.isSafeInteger(result.expires_in) ||
+        result.expires_in <= 0
+      )
+        fail(401, "Confirm your email and sign in again.");
+      setSession(result.access_token, Math.min(3600, result.expires_in));
+      return send({ ok: true });
     };
     const token = req.headers.cookie?.match(
       /(?:^|; *)__Host-es-account=([A-Za-z0-9._-]+)/,
@@ -142,8 +162,7 @@ export default async function handler(req, res) {
       if (resend) return send({ confirmation: true });
       const result = await auth.json();
       if (!result.access_token) fail(401, "Sign in again to continue.");
-      setSession(result.access_token, Math.min(3600, result.expires_in));
-      return send({ ok: true });
+      return startSession(result);
     }
     if (post && ["account/register", "account/login"].includes(op)) {
       throttle("auth:" + ip, 10);
@@ -167,13 +186,14 @@ export default async function handler(req, res) {
         if (!signup) fail(401, "Please sign in again.");
         return send({ confirmation: true });
       }
-      setSession(result.access_token, Math.min(3600, result.expires_in));
-      return send({ ok: true });
+      return startSession(result);
     }
     const session = token ? await call("/auth/v1/user", {}, token) : null;
     if (session && !session.ok && ![401, 403].includes(session.status))
       throw Error("auth");
-    const user = session?.ok ? await session.json() : null;
+    const identity = session?.ok ? await session.json() : null;
+    const user = identity?.email_confirmed_at ? identity : null;
+    if (token && !user) setSession("", 0);
     if (!post && op === "account") {
       if (!user) return send({ username: null, expires: null });
       const { exp } = JSON.parse(Buffer.from(token.split(".")[1], "base64url"));
@@ -181,6 +201,10 @@ export default async function handler(req, res) {
     }
     if (!user) fail(401, "Please sign in.");
     const owner = z.string().uuid().parse(user.id);
+    const isOwnPoster = (path) =>
+      typeof path === "string" &&
+      path.startsWith(owner + "/") &&
+      /^[0-9a-f-]{36}\.webp$/.test(path.slice(owner.length + 1));
     const mine = table + "?owner=eq." + owner;
     if (!post && op === "events")
       return send(
@@ -212,8 +236,7 @@ export default async function handler(req, res) {
         )[0];
     if (!creating && !row) fail(404, "Event not found.");
     if (!post && op === "poster") {
-      if (!row.poster || !row.poster.startsWith(owner + "/"))
-        fail(404, "Poster unavailable.");
+      if (!isOwnPoster(row.poster)) fail(404, "Poster unavailable.");
       const file = await checked(bucket + row.poster);
       res.setHeader("Content-Type", "image/webp");
       res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
@@ -273,7 +296,7 @@ export default async function handler(req, res) {
         await call(bucket + poster, { method: "DELETE" }).catch(() => {});
       fail(409, "Another edit was saved. Reload.");
     }
-    if (image && row?.poster?.startsWith(owner + "/"))
+    if (image && isOwnPoster(row?.poster))
       await call(bucket + row.poster, { method: "DELETE" }).catch(() => {});
     return send(board);
   } catch (e) {

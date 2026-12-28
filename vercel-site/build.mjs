@@ -10,8 +10,11 @@ import { fileURLToPath } from "node:url";
 import { welcome } from "../welcome.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const out = join(root, "vercel-site", "dist");
-await rm(out, { recursive: true, force: true });
+const fixture = process.argv.includes("--fixture");
+const out = fixture
+  ? join(process.cwd(), "test-site")
+  : join(root, "vercel-site", "dist");
+if (!fixture) await rm(out, { recursive: true, force: true });
 await mkdir(join(out, "checker"), { recursive: true });
 await mkdir(join(out, "about"), { recursive: true });
 

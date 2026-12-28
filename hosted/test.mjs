@@ -41,6 +41,10 @@ globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
   if (auth) {
     if (pathname.endsWith("/user"))
       return Response.json(users.get(headers.Authorization) || null);
+    if (pathname.endsWith("/logout")) {
+      users.delete(headers.Authorization);
+      return new Response(null, { status: 204 });
+    }
     const { email } = JSON.parse(body);
     if (pathname.endsWith("/signup") && email === "pending@example.org")
       return Response.json({ id: randomUUID() });
@@ -60,8 +64,14 @@ globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
       ).toString("base64url") +
       "." +
       randomUUID();
-    users.set("Bearer " + token, { email, id: randomUUID() });
-    return Response.json({ access_token: token, expires_in: 3600 });
+    const user = {
+      email,
+      id: randomUUID(),
+      email_confirmed_at:
+        email === "unconfirmed@example.org" ? null : new Date().toISOString(),
+    };
+    users.set("Bearer " + token, user);
+    return Response.json({ user, access_token: token, expires_in: 3600 });
   }
   if (pathname.startsWith("/storage/")) {
     if (method === "POST") objects.set(pathname, body);
@@ -91,12 +101,17 @@ globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
     ),
   );
 };
-async function run(op, cookie = "", event, body, status = 200) {
+async function run(op, cookie = "", event, body, status = 200, overrides = {}) {
   const req = {
     method: body ? "POST" : "GET",
     query: { op, event },
     body,
-    headers: { origin, cookie, "content-type": "application/json" },
+    headers: {
+      origin,
+      cookie,
+      "content-type": "application/json",
+      ...overrides,
+    },
   };
   const headers = {};
   let result;
@@ -107,6 +122,13 @@ async function run(op, cookie = "", event, body, status = 200) {
   };
   await handler(req, res);
   assert.equal(res.statusCode, status, JSON.stringify(result)?.slice(0, 130));
+  assert.equal(headers["Cache-Control"], "private, no-store");
+  assert.equal(headers["X-Content-Type-Options"], "nosniff");
+  if (status >= 400) {
+    assert.ok(result.error && !result.stack);
+    if (headers["Set-Cookie"])
+      assert.match(headers["Set-Cookie"], /Max-Age=0$/);
+  }
   return headers["Set-Cookie"] || result;
 }
 const signup = (name) =>
@@ -115,6 +137,34 @@ const signup = (name) =>
     password: randomUUID(),
   });
 const pending = { username: "pending@example.org" };
+const credentials = { ...pending, password: randomUUID() };
+for (const header of [
+  { origin: "https://other.example" },
+  { origin: undefined },
+  { "content-type": "text/plain" },
+])
+  await run("account/login", "", null, credentials, 403, header);
+await run(
+  "account/register",
+  "",
+  null,
+  { ...credentials, password: "X".repeat(4097) },
+  413,
+);
+await run(
+  "account/login",
+  "",
+  null,
+  { ...credentials, username: "unconfirmed@example.org" },
+  401,
+);
+await run(
+  "account/verify",
+  "",
+  null,
+  { ...pending, code: "012345", type: "recovery" },
+  400,
+);
 assert.deepEqual(await signup("pending"), { confirmation: true });
 assert.deepEqual(await run("account/resend", "", null, pending), {
   confirmation: true,
@@ -130,6 +180,8 @@ const verified = await run("account/verify", "", null, {
 });
 assert.match(verified, /Secure; HttpOnly; SameSite=Strict/);
 assert.equal((await run("account", verified)).username, pending.username);
+assert.match(await run("account/logout", verified, null, {}), /Max-Age=0$/);
+await run("events", verified, null, null, 401);
 const owner = await signup("one"),
   other = await signup("two");
 assert.match(owner, /Secure; HttpOnly; SameSite=Strict/);
@@ -162,6 +214,13 @@ const update = {
   profile,
   details: { ...details, venue: "Central Arena" },
 };
+await run("board", other, id, update, 404);
+await run("history", other, id, null, 404);
+await run("current", other, id, null, 404);
+const originalPoster = rows[0].poster;
+rows[0].poster = rows[0].owner + "/../other.webp";
+await run("poster", owner, id, null, 404);
+rows[0].poster = originalPoster;
 const current = await run("board", owner, id, update);
 await run("board", owner, id, update, 409);
 await run("board", owner, id, {
@@ -175,6 +234,9 @@ const again = await run("board", owner, id);
 assert.equal(again.approved.venue, "Central Arena");
 assert.equal(again.cards[2].venue, "North Lawn");
 assert.equal(again.events.length, 4);
+for (let i = 0; i < 2; i++)
+  await run("account/verify", "", null, { ...pending, code: "111111" }, 400);
+await run("account/verify", "", null, { ...pending, code: "111111" }, 429);
 process.stdout.write(
   "PASS simulated Supabase HTTP, owner isolation, private poster, stale write, real MCP fresh reads and late invitation\n",
 );

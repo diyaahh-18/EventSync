@@ -20,6 +20,21 @@ The tests start disposable loopback services on ports 4196, 4198, 4201 and 4202.
 
 The Verify workflow runs the production audit and the test groups through `npm run verify` on pushes and pull requests. Require the verify job in repository branch protection if merges must be blocked. The local checks use temporary accounts and the installed local Irys Blackboard MCP for event state.
 
+## Hosted account checks
+
+Both test commands include the hosted API suite. It simulates Supabase HTTP
+responses and uses the installed Blackboard MCP. Browser checks build a separate
+Vercel site with fixture keys, intercept requests and exercise the configured
+content security policy at 320 and 1440 pixels. They never send real email.
+Run `node hosted/test.mjs` or `python hosted/browser_test.py` separately to
+isolate failures. Live SMTP delivery and provider session revocation require
+separate checks with a dedicated test account.
+
+The API's local request counters reset on cold start and are per instance.
+Keep provider limits enabled and configure shared limits at the deployment
+edge before opening registration at scale. Logout clears the cookie and
+requests Supabase logout. An issued access token can remain valid until expiry.
+
 ## Dependency maintenance
 
 The lockfile uses Zod 4.6.7 for [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5). Blackboard MCP 0.2.4 declares a Zod 3 range, so an npm override directs that dependency to the app's patched version. Review the override on every MCP upgrade and remove it when the upstream range supports the fixed version. Run `npm ls zod`, `npm run security` and `npm run verify` after changes. Exercise ID-only recovery before deploying.

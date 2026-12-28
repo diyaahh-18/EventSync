@@ -31,3 +31,5 @@ if sys.argv[1:]==['--security']:
 elif os.getenv("DECODE_QR"): groups.append(["offline_test"])
 with ThreadPoolExecutor(max_workers=2) as pool:
     list(pool.map(run_group,range(4201,4201+len(groups)),groups))
+
+subprocess.run([sys.executable, "hosted/browser_test.py"], check=True, timeout=150)
