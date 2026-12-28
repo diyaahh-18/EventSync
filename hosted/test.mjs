@@ -32,11 +32,21 @@ const users = new Map(),
   rows = [],
   demoRows = [],
   objects = new Map();
+let verdict = 200;
 globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
   const { origin: base, pathname, searchParams: q } = new URL(url);
   assert.equal(base, host);
   const auth = pathname.startsWith("/auth/");
   assert.equal(headers.apikey, auth ? "fixture" : "server-fixture");
+  if (pathname === "/rest/v1/rpc/eventsync_guard") {
+    const input = JSON.parse(body);
+    for (const b of input.buckets) assert.match(b.key, /^[a-f0-9]{64}$/);
+    return Response.json(verdict);
+  }
+  if (pathname === "/auth/v1/recover") {
+    assert.equal(q.get("redirect_to"), origin + "/workspace");
+    return Response.json({});
+  }
   if (pathname === "/auth/v1/signup")
     assert.equal(q.get("redirect_to"), origin + "/workspace");
   if (auth) {
@@ -61,7 +71,11 @@ globalThis.fetch = async (url, { headers, body, method = "GET" }) => {
     const token =
       "t." +
       Buffer.from(
-        JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }),
+        JSON.stringify({
+          session_id: randomUUID(),
+          amr: [{ method: pathname.endsWith("/verify") ? "otp" : "password" }],
+          exp: Math.floor(Date.now() / 1000) + 3600,
+        }),
       ).toString("base64url") +
       "." +
       randomUUID();
@@ -185,6 +199,22 @@ const verified = await run("account/verify", "", null, {
 });
 assert.match(verified, /Secure; HttpOnly; SameSite=Strict/);
 assert.equal((await run("account", verified)).username, pending.username);
+await run("account/recover", "", null, pending);
+verdict = 429;
+await run("account/recover", "", null, pending, 429);
+verdict = 401;
+await run("events", verified, null, null, 401);
+verdict = 200;
+const resetCookie = await run("account/verify", "", null, {
+  ...pending,
+  code: "012345",
+});
+const resetBody = {
+  access: resetCookie.split(";")[0].split("=")[1],
+  password: randomUUID(),
+};
+await run("account/reset", "", null, resetBody);
+await run("account/reset", "", null, resetBody, 401);
 assert.match(await run("account/logout", verified, null, {}), /Max-Age=0$/);
 await run("events", verified, null, null, 401);
 const owner = await signup("one"),
@@ -239,8 +269,7 @@ const again = await run("board", owner, id);
 assert.equal(again.approved.venue, "Central Arena");
 assert.equal(again.cards[2].venue, "North Lawn");
 assert.equal(again.events.length, 4);
-for (let i = 0; i < 2; i++)
-  await run("account/verify", "", null, { ...pending, code: "111111" }, 400);
+await run("account/verify", "", null, { ...pending, code: "111111" }, 400);
 await run("account/verify", "", null, { ...pending, code: "111111" }, 429);
 process.stdout.write(
   "PASS simulated Supabase HTTP, owner isolation, private poster, stale write, real MCP fresh reads and late invitation\n",

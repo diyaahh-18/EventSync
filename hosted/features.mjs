@@ -157,12 +157,12 @@ export async function demo({ req, res, op, cmd, checked, json, send, limit }) {
   if (cmd && !starting && (cmd.id !== row.id || cmd.revision !== row.revision))
     fail(409, "Reload the latest decision.");
   if (cmd?.action === "proof") {
-    limit("proof", 8);
+    await limit("proof", 8);
     return send(await prove(row.snapshot));
   }
   const seed = expired || cmd?.action === "reset";
-  if (seed) limit("seed", 12);
-  if (cmd) limit("demo-write", 45);
+  if (seed) await limit("seed", 12);
+  if (cmd) await limit("demo-write", 45);
   if (!seed && cmd && row.revision >= 256)
     fail(400, "Reset the demo to continue.");
   const { board, snapshot } = seed

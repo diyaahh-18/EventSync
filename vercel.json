@@ -17,6 +17,14 @@
       "destination": "/api/cloud?op=account"
     },
     {
+      "source": "/api/account/recover",
+      "destination": "/api/cloud?op=account/recover"
+    },
+    {
+      "source": "/api/account/reset",
+      "destination": "/api/cloud?op=account/reset"
+    },
+    {
       "source": "/api/account/login",
       "destination": "/api/cloud?op=account/login"
     },

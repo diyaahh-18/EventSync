@@ -1,3 +1,5 @@
+if (new URLSearchParams(location.hash.slice(1)).get("type") === "recovery")
+  location.replace("/workspace" + location.hash);
 const menu = document.querySelector("header button");
 if (menu) {
   menu.onclick = () =>

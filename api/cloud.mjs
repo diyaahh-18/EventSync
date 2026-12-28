@@ -1,3 +1,4 @@
+import { guardFor } from "../hosted/guard.mjs";
 import { hostedConfig, serviceHeaders } from "../hosted/config.mjs";
 import { z } from "zod";
 import { randomUUID, createHash } from "node:crypto";
@@ -76,7 +77,11 @@ export default async function handler(req, res) {
         req.headers["x-vercel-forwarded-for"]?.split(",")[0].trim()) ||
       req.socket?.remoteAddress ||
       "unknown";
-    throttle(ip, op === "live" ? 1500 : 120);
+    const budget = [
+      (op === "live" ? "live:" : "app:") + ip,
+      op === "live" ? 1500 : 120,
+    ];
+    throttle(...budget);
     const call = (path, options = {}, token = null) =>
       fetch(url + path, {
         ...options,
@@ -102,6 +107,70 @@ export default async function handler(req, res) {
       if (!r.ok) throw Error("storage");
       return r;
     };
+    const guard = guardFor({ checked, json, secret, fail });
+    const limit = async (value, max) => {
+      throttle(value, max);
+      await guard([[value, max]]);
+    };
+    await guard([budget]);
+    if (post && op === "account/recover") {
+      const email = credentials.shape.username
+        .parse(
+          z
+            .object({ username: credentials.shape.username })
+            .strict()
+            .parse(req.body).username,
+        )
+        .toLowerCase();
+      await guard([
+        ["forgot:" + ip, 5],
+        ["forgot-email:" + email, 2],
+      ]);
+      const r = await call(
+        "/auth/v1/recover?redirect_to=" +
+          encodeURIComponent(SITE_ORIGIN + "/workspace"),
+        json("POST", { email }),
+        "",
+      );
+      if (r.status >= 500) throw Error("recovery unavailable");
+      return send({ ok: true });
+    }
+    if (post && op === "account/reset") {
+      await limit("reset:" + ip, 6);
+      const { password, access } = z
+        .object({
+          password: credentials.shape.password,
+          access: z
+            .string()
+            .max(3500)
+            .regex(/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+$/),
+        })
+        .strict()
+        .parse(req.body);
+      const r = await call("/auth/v1/user", {}, access);
+      const user = r.ok ? await r.json() : null;
+      if (!user?.email_confirmed_at || !(await guard([], access, user, true)))
+        fail(401, "This link is invalid or expired. Request another one.");
+      const update = await call(
+        "/auth/v1/user",
+        json("PUT", { password }),
+        access,
+      );
+      if (!update.ok)
+        fail(400, "Use a different, strong password or request another link.");
+      setSession("", 0);
+      const out = await call(
+        "/auth/v1/logout?scope=global",
+        { method: "POST" },
+        access,
+      ).catch(() => null);
+      if (!out?.ok)
+        fail(
+          503,
+          "Password changed. Sign in again and check your active sessions.",
+        );
+      return send({ ok: true });
+    }
     const startSession = (result) => {
       if (
         !result.user?.email_confirmed_at ||
@@ -118,24 +187,27 @@ export default async function handler(req, res) {
     )?.[1];
     if (post && op === "account/logout") {
       setSession("", 0);
-      if (token)
-        await call(
+      if (token) {
+        const out = await call(
           "/auth/v1/logout?scope=local",
           { method: "POST" },
           token,
-        ).catch(() => {});
+        );
+        if (!out.ok && ![401, 403, 404].includes(out.status))
+          throw Error("logout unavailable");
+      }
       return send({ ok: true });
     }
     if (post && ["account/verify", "account/resend"].includes(op)) {
       const resend = op === "account/resend";
-      throttle(op + ":" + ip, resend ? 2 : 6);
+      await limit(op + ":" + ip, resend ? 2 : 6);
       const fields = { username: credentials.shape.username };
       const schema = resend
         ? z.object(fields)
         : z.object({ ...fields, code: z.string().regex(/^[0-9]{6,10}$/) });
       const input = schema.strict().parse(req.body);
       const email = input.username.toLowerCase();
-      throttle(
+      await limit(
         op + ":email:" + createHash("sha256").update(email).digest("hex"),
         resend ? 1 : 6,
       );
@@ -166,7 +238,7 @@ export default async function handler(req, res) {
       return startSession(result);
     }
     if (post && ["account/register", "account/login"].includes(op)) {
-      throttle("auth:" + ip, 10);
+      await limit("auth:" + ip, 10);
       const { username: email, password } = credentials.parse(req.body);
       const signup = op === "account/register";
       const path = signup
@@ -208,14 +280,17 @@ export default async function handler(req, res) {
         checked,
         json,
         send,
-        limit: (key, max) => throttle(key + ":" + ip, max),
+        limit: (key, max) => limit(key + ":" + ip, max),
       });
     }
     const session = token ? await call("/auth/v1/user", {}, token) : null;
     if (session && !session.ok && ![401, 403].includes(session.status))
       throw Error("auth");
     const identity = session?.ok ? await session.json() : null;
-    const user = identity?.email_confirmed_at ? identity : null;
+    const user =
+      identity?.email_confirmed_at && (await guard([], token, identity))
+        ? identity
+        : null;
     if (token && !user) setSession("", 0);
     if (!post && op === "account") {
       if (!user) return send({ username: null, expires: null });
@@ -263,7 +338,7 @@ export default async function handler(req, res) {
     )
       fail(400, "Invalid operation.");
     const creating = cmd?.action === "create";
-    if (post) throttle("write:" + owner, 30);
+    if (post) await limit("write:" + owner, 30);
     const id = creating ? null : boardId.parse(req.query.event);
     const target = mine + "&id=eq." + id;
     const row = creating

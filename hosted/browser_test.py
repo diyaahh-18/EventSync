@@ -46,7 +46,12 @@ def check(browser, width):
             return request.fulfill(json=[])
         assert req.method == "POST" and not urlsplit(req.url).query
         data = req.post_data_json
+        if path == "/api/account/reset":
+            assert data == {"password":"fixture-only-password","access":"fixture.token.demo"}
+            return request.fulfill(json={"ok":True})
         assert data["username"] == email
+        if path == "/api/account/recover":
+            return request.fulfill(json={"ok":True})
         if path == "/api/account/register":
             return request.fulfill(json={"confirmation": True})
         if path == "/api/account/resend":
@@ -66,6 +71,22 @@ def check(browser, width):
     for path in ["/", "/invite", "/about", "/workspace"]:
         page.goto(origin + path)
         page.wait_for_selector("h1")
+    page.click("#forgot")
+    page.fill("[name=username]", email)
+    page.click("#recovery button")
+    page.wait_for_selector("text=check your inbox")
+    page.goto(origin + "/workspace#type=recovery&access_token=fixture.token.demo")
+    page.reload()
+    page.wait_for_selector("#recovery")
+    assert "#" not in page.url
+    page.fill("[name=password]", "fixture-only-password")
+    page.fill("[name=repeat]", "mismatch")
+    page.click("#recovery button")
+    page.wait_for_selector("text=Passwords must match")
+    page.fill("[name=repeat]", "fixture-only-password")
+    page.click("#recovery button")
+    page.wait_for_selector("text=Password updated")
+    page.click("#backLogin")
     other = context.new_page()
     other.goto(origin + "/workspace")
     other.wait_for_selector("#hostedLogin")

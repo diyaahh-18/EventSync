@@ -13,13 +13,21 @@ EventSync gives organizers one place to approve the change, check four announcem
 
 ## Try the rain plan
 
-[Start EventSync locally](docs/LOCAL.md) and open Pulse Fest on the homepage. This synthetic demo runs separately from personal events.
+[Open the guided demo](https://eventsync-snowy.vercel.app/organizer#judge) or [start EventSync locally](docs/LOCAL.md). This synthetic demo runs separately from personal events.
 
 1. **Move to Central Arena.** Approve the change and watch the Instagram poster, website, WhatsApp invite and email flag North Lawn.
 2. **Fix all four.** Review the corrected copies. In a personal event, Fix All downloads a ZIP. Verify the actual replacements separately.
 3. **Test the old invite.** A late forward claims North Lawn. A fresh process reads the board and checks which venue still stands.
 
 ![Four outdated invitations with North Lawn struck out and Central Arena suggested](docs/review.png)
+
+## Check your own event
+
+[Sign in to the workspace](https://eventsync-snowy.vercel.app/workspace) and create an event. Upload an English poster and review the OCR suggestions. Paste the other three sources, then change the approved details. Here is a synthetic event after all three details changed.
+
+![Nova Night poster, website, WhatsApp and email flagged after a change](docs/private-check.png)
+
+**Fix All** packages a PNG, HTML page and two text files. Full pasted messages stay in this tab until reload. After a reload, paste them again to preserve your wording or use the generated drafts. Exporting never sends messages or marks them verified.
 
 ## What Irys remembers
 
@@ -28,6 +36,8 @@ EventSync records organizer approvals and incoming announcements as different ki
 ![Irys replay showing the original plan, the move, a late WhatsApp forward and the recovered approval](docs/replay.png)
 
 The server uses the [Irys Blackboard MCP](https://github.com/dl1683/irys-stateful-swarms) locally through `@iqidis/blackboard-mcp`. To reproduce the restart test, run `node perf/context.mjs`. A new reader gets the board ID and access to the same persistent storage. It recovers the approval without importing the original invites again. Keep that storage intact. The displayed fingerprint identifies content and provides no independent on-chain guarantee.
+
+[See the hosted restart check](docs/recovery.png) · [Deploy your own workspace](DEPLOY.md)
 
 ### Same sentence, two different verdicts
 

@@ -30,10 +30,14 @@ Run `node hosted/test.mjs` or `python hosted/browser_test.py` separately to
 isolate failures. Live SMTP delivery and provider session revocation require
 separate checks with a dedicated test account.
 
-The API's local request counters reset on cold start and are per instance.
-Keep provider limits enabled and configure shared limits at the deployment
-edge before opening registration at scale. Logout clears the cookie and
-requests Supabase logout. An issued access token can remain valid until expiry.
+Vercel combines local request caps with shared Supabase counters keyed by HMAC.
+Only the service role can invoke the guard. Counters reset after 60 seconds,
+with periodic cleanup of inactive rows. Keep provider and edge limits enabled.
+Private reads and writes check the verified identity against auth.sessions.
+After successful provider logout, replay of the old cookie fails even before
+JWT expiry. Recovery requires a recent OTP session and a recovery request.
+Successful password reset requests global logout. Use HTTPS and never log
+passwords, reset URLs, OTPs, bearer tokens or raw authentication request bodies.
 
 ## Dependency maintenance
 

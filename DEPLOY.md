@@ -19,10 +19,10 @@ following configuration enables the private workspace at `/workspace`.
 
 1. Create a **dedicated** Supabase Free project. Use the SQL Editor to run
    [hosted/schema.sql](hosted/schema.sql) once. It creates the boards table
-   and a private poster bucket. Run [hosted/restore.sql](hosted/restore.sql) next to add demo isolation, sharing and archive support. Existing installations only need the second script. Do not add public Storage policies.
+   and a private poster bucket. Run [hosted/restore.sql](hosted/restore.sql) next to add demo isolation, sharing and archive support. Apply [hosted/guard.sql](hosted/guard.sql) before deploying the API, including on existing installations. It adds the service-only request and session guard. Do not add public Storage policies.
 2. Under Authentication, enable Email and set Site URL to
    `https://eventsync-snowy.vercel.app/workspace` or your equivalent.
-   Configure SMTP before inviting external users. The default email service
+   Allow the exact HTTPS workspace URL as a redirect. Keep the password recovery template link set to `{{ .ConfirmationURL }}`. The browser clears recovery fragments before rendering the new password form. Open the link promptly and finish within 15 minutes. Configure SMTP before inviting external users. The default email service
    restricts delivery to authorized project team addresses.
 3. If you connected Supabase through Vercel Marketplace, EventSync also
    recognizes the integration’s `SUPABASE_ANON_KEY` and
@@ -57,7 +57,7 @@ reader with only its board ID.
 Run `node hosted/test.mjs` to check the API with a simulated Supabase HTTP
 service and the real MCP. This does not test a live database or email delivery.
 The hosted version has a 2 MiB poster limit and a snapshot size guard.
-Rate limits are per function instance. Monitor project usage and configure
+Hashed per-minute counters are shared across functions. Monitor project usage and configure
 provider limits before inviting a large audience. Ensure backups and review
 orphaned poster objects after interrupted uploads. Free quotas can change.
 
