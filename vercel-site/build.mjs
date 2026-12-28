@@ -1,3 +1,4 @@
+import { finalizeSEO } from "./seo.mjs";
 import { hostedConfig, serviceHeaders } from "../hosted/config.mjs";
 import { presentation } from "../presentation.mjs";
 const origin = new URL(
@@ -273,3 +274,10 @@ if (enabled) {
     await writeFile(join(dir, "index.html"), body);
   }
 }
+
+await finalizeSEO({
+  out,
+  origin,
+  enabled,
+  preview: process.env.VERCEL_ENV === "preview",
+});

@@ -1,0 +1,65 @@
+.hero .lead em {
+  font-size: 0.73em;
+}
+.guide {
+  background: var(--paper);
+  padding: clamp(42px, 6vw, 88px) 0 0;
+}
+.guide h2 {
+  text-align: left;
+  font-size: clamp(34px, 4vw, 56px);
+  margin: 18px 0 24px;
+  text-wrap: balance;
+}
+.guide p {
+  max-width: 65ch;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+}
+.guide h3 {
+  font:
+    680 clamp(21px, 1.85vw, 25px)/1.28 Inter,
+    sans-serif;
+  margin: 0 0 12px;
+  letter-spacing: -0.035em;
+}
+.guide-steps,
+.guide-faq {
+  display: grid;
+  gap: clamp(28px, 4vw, 60px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 42px 0 54px;
+}
+.guide-steps > div {
+  border-top: 2px solid var(--berry);
+  padding-top: 22px;
+}
+.guide-faq {
+  border-top: 1px solid var(--line);
+  grid-template-columns: 2fr 3fr;
+}
+.guide-faq h2 {
+  margin: 0;
+}
+.guide-faq p + h3 {
+  margin-top: 32px;
+}
+.guide a {
+  color: var(--wine);
+  font-weight: 630;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.guide a:hover {
+  color: var(--berry);
+}
+@media (max-width: 900px) {
+  .guide-steps,
+  .guide-faq {
+    grid-template-columns: 1fr;
+  }
+  .guide p {
+    max-width: none;
+  }
+}

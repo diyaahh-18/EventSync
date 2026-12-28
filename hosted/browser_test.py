@@ -1,4 +1,5 @@
 """Test the Vercel build and CSP without contacting a real mailbox or API."""
+import xml.etree.ElementTree as ET
 import json
 import os
 import subprocess
@@ -19,6 +20,21 @@ subprocess.run(["node", str(Path("vercel-site/build.mjs").resolve()), "--fixture
     "SUPABASE_PUBLISHABLE_KEY": "fixture-public",
     "SUPABASE_SECRET_KEY": "fixture-private",
 })
+
+
+routes = ["/", "/about", "/checker", "/contact", "/invite", "/privacy", "/studio", "/terms", "/workspace"]
+urls = [n.text for n in ET.parse(assets / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+assert urls == [origin + path for path in routes]
+robots = (assets / "robots.txt").read_text()
+assert "User-agent: *\nAllow: /" in robots and "Sitemap: " + origin + "/sitemap.xml" in robots
+for path in routes:
+    html = (assets / path.lstrip("/") / "index.html").read_text()
+    assert html.count('name="robots"') == 1 and 'content="index, follow"' in html and 'noindex' not in html
+    assert html.count('rel="canonical"') == 1 and f'rel="canonical" href="{origin}{path}"' in html
+    assert f'property="og:url" content="{origin}{path}"' in html
+    assert f'({origin}{path})' in (assets / "llms.txt").read_text()
+for private in ["attendee/index.html", "organizer/index.html", "pilot/index.html", "404.html"]:
+    assert "noindex" in (assets / private).read_text()
 
 
 def check(browser, width):
@@ -71,6 +87,17 @@ def check(browser, width):
     for path in ["/", "/invite", "/about", "/workspace"]:
         page.goto(origin + path)
         page.wait_for_selector("h1")
+        if path == "/":
+            assert 50 <= len(page.title()) <= 60
+            assert 120 <= len(page.locator('meta[name=description]').get_attribute('content')) <= 160
+            graph = json.loads(page.locator('head script[type="application/ld+json"]').text_content())
+            assert {item["@type"] for item in graph["@graph"]} == {"Organization", "WebApplication"}
+            assert page.locator("h1").count() == 1 and page.locator("h3").count() >= 3
+            assert 500 <= len(page.locator("body").inner_text().split()) <= 750
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert page.evaluate("[...document.images].every(i=>i.hasAttribute('alt') && i.width && i.height)")
+            assert page.locator('link[rel=stylesheet]').count() == 1
+            assert page.locator("script[src]:not([defer]):not([async])").count() == 0
     page.click("#forgot")
     page.fill("[name=username]", email)
     page.click("#recovery button")
